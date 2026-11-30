@@ -169,7 +169,7 @@ if __name__ == "__main__":
             if args[2:] == ["anchor"]:
                 procs.append(start(run_anchor_sim, TERRALINGUA_LOG, name=name, ticks=ticks))
             else:  # flags after "villages" go to the runner, for a short trial calendar
-                extra = (*VILLAGE_SIM_ARGS, *args[3:]) if args[2:3] == ["villages"] else ()
+                extra = tuple(replace_flags(VILLAGE_SIM_ARGS, tuple(args[3:]))) if args[2:3] == ["villages"] else ()
                 procs.append(start(run_hou_sim, TERRALINGUA_LOG, name=name, ticks=ticks, extra=extra))
         # Wait until the sim exits (or Ctrl+C); the proxy runs until stopped
         while procs[1].is_alive():
