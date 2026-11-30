@@ -321,14 +321,26 @@ code/terralingua/.venv/bin/python scripts/rescued_cards.py $L/newengine_2 $L/new
 People grade one list (`judging.tasks`). It is built to be finished:
 
 - **Newer engine only.** The manifest records each world's engine and only the newer engine's cards are handed out (`judging.gradable`).
-- **One card per scene.** People standing together live the same turns, so their cards read almost alike. Moments in one world, at most 4 turns apart, that share 6 in 10 of their words are one scene (`judging.scenes`). The 179 moments in the set are 133 scenes. A scene is graded once.
+- **Busy worlds only (2026-11-30).** A memory can only help where something is at stake. The card builder counts, for each world, how many turns in 100 are something other than a step: a gift, a theft, a note, a child request. Under 5 (`judging.BUSY`) the world is quiet: its cards stay in the set with their ids and any grades, and are not handed out (`judging.quiet`).
+
+  | World | Turns in 100 that are not a step | Gifts, thefts, child requests | Returns after 20+ turns | On the list |
+  |---|---|---|---|---|
+  | `newengine_2` | 9.6 | 26, 28, 30 | 6 | yes |
+  | `newengine_1` | 3.1 | 1, 13, 0 | 10 | no |
+  | `newengine_3` | 3.1 | 3, 21, 0 | 4 | no |
+  | `returning_1` | 18.4 | 104, 30, 49 | 6 | yes |
+  | `returning_2` | 10.4 | 72, 39, 27 | 8 | yes |
+  | `villages_1` | 0.1 | 1, 0, 0 | 88 | no |
+
+  This cuts the list from 115 cards to 62. It also drops 11 of the 15 pair cards whose linked memory is more than 20 turns old, 7 of them from `villages_1`. The world with the reunions is the one where nothing was at stake.
+- **One card per scene.** People standing together live the same turns, so their cards read almost alike. Moments in one world, at most 4 turns apart, that share 6 in 10 of their words are one scene (`judging.scenes`). The 112 moments in the three busy worlds are 77 scenes. A scene is graded once.
 - **A swap is a pair card.** When a linked memory pushed another out, the card shows the moment and the two memories as A and B, with the question "Which memory helps this person more right now?" and four answers (A, B, both about the same, neither). The grader is not told which memory links brought. The order is fixed per grader and pair, no age is shown, and nothing in the story is marked. Answers go to `pairs_<name>.csv` by memory (`linked`, `pushed`, `both`, `neither`), never by letter. A scene with several swaps asks the one the most formulas made. Two memories that share 73 in 100 of their words (`judging.NEAR_COPY`) tie and nobody is asked.
-- **A scene with no swap is a single card,** with the old three answers, for a linked memory that pushed nothing out. If the card already shows that memory as one of its last four turns, it is not asked. That leaves out 21 cards that all ask the same thing.
-- **The list is 115 cards:** 110 pair cards and 5 single cards. By world, the pair cards are 13 from `newengine_2`, 13 from `newengine_1`, 20 from `newengine_3`, 16 from `returning_1`, 28 from `returning_2` and 20 from `villages_1`. In 15 of them the linked memory is more than 20 turns old: ACT-R made 9 of those and `returning` 6. Of the 28 from `returning_2`, ACT-R made 25 and `returning` made 2. Of the 20 from `villages_1`, ACT-R made 19, and 7 have a linked memory more than 20 turns old.
+- **A scene with no swap is a single card,** with the old three answers, for a linked memory that pushed nothing out. If the card already shows that memory as one of its last four turns, it is not asked. That leaves out 20 cards that all ask the same thing.
+- **The list is 62 cards:** 57 pair cards and 5 single cards. By world, the pair cards are 13 from `newengine_2`, 16 from `returning_1` and 28 from `returning_2`. ACT-R made 40 of the swaps, chained 12, `returning` 5 and learned 3 (some swaps were made by two formulas). In 4 of them the linked memory is more than 20 turns old, and `returning` made 3 of those.
 - **Asked once.** A grade stays with its card, the same memory at the same moment, for good. Rewording a card no longer drops its grades: they count and the report says how many were given on an earlier wording. Before handing anything out, the page reads every set's grade files (`judging.graded_before`). A scene the person graded before, on any card of any set, is not asked again. A swap whose two memories they graded one at a time uses those two grades: the better grade wins.
 - **It grows, it does not restart.** To add a world or a formula, run the command above with it added, `--keep` on the set itself and `--anchor` raised by the number of new moments. A moment already in the set is always kept, so every card keeps its id and text, finished cards stay finished, and the new scenes are added to the end of what is left. A new formula can change which swap a scene shows (adding `returning` changed one). An answer stays with its scene, so that scene is not asked again.
 - **The page remembers.** The grader's name is kept in the browser, so the page opens on their next card. The top line counts what is done and what is left, with the minutes left. When the list is done it says so.
-- **Head to head.** The Compare tab counts, for each formula, the scenes where the linked memory won, where the pushed-out one won, and the ties. "So far" stays at "Too close to call" until the wins are unlikely to be luck (a sign test on the scenes that were not ties, under 1 in 20). With 110 scenes, one side needs 65 wins if nobody ties.
+- **Head to head.** The Compare tab counts, for each formula, the scenes where the linked memory won, where the pushed-out one won, and the ties. "So far" stays at "Too close to call" until the wins are unlikely to be luck (a sign test on the scenes that were not ties, under 1 in 20). With 57 scenes, one side needs 36 wins if nobody ties.
 
 A pair card:
 
@@ -447,7 +459,16 @@ What to hold against it:
 - **Nothing is at stake.** With food to spare there was 1 gift and no theft, so the memories are beings calling out which food they are walking to. An old memory of someone has little in it that could help.
 - **The reunions are staged.** The beings did not choose to part or to return.
 
-The next world to try is this one with half the food (`--food_spawn_rate 1`), so that beings give, take and owe across a parting.
+**Half the food did not help (2026-11-30).** Two more tries, both stopped early and deleted:
+
+| Try | Change | What happened |
+|---|---|---|
+| 71 turns, $0.82 | One piece of food a turn | The calendar and the stray rule worked: every being saw 7 others, then 3, then 7, then 3. But beings set down on food stay fed. One being fell to 20 energy, there was no gift and no theft. Stopped as flat. |
+| 57 turns, $0.69 | The same, and room for 4 children | 1 child, 4 thefts: 1.3 turns in 100 were not a step. The OpenAI credits ran out at turn 57. |
+
+Why the busy worlds are busy, from their logs: beings are under 20 energy on a quarter of their turns (27, 25 and 30 in 100), and they have children. Of the 201 gifts in the three busy worlds, 95 went to a child and 104 left the receiver still under 20. In those worlds beings start scattered and far from food. Setting beings down on food takes the hunger away, and a full world takes the children away.
+
+So `villages_1` is not on the grading list, and no staged world is yet. A staged world needs both: the calendar that makes beings part and return, and the hunger and children that give a memory something to be about. Not tried: the calendar on the base world's own settings (10 beings, 100-turn lives, up to 20 beings, so old beings are told that only children carry on).
 
 Replay under another formula first puts back what the run's own formula set. So `learned` on a run made with `chained` is one step at 0.8 again, and a stock condition on a run made with `actr` gets the stock cutoff back.
 

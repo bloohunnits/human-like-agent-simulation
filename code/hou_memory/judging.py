@@ -40,6 +40,7 @@ ANCHOR_SET = "anchor_v4"  # the set classmates grade: the newer engine's rescues
 # A world's first turns are not graded. In the seven graded worlds fewer than
 # 1 turn in 100 before turn 30 is anything but a step, and about 6 in 100 after.
 WARMUP_TURNS = 30
+BUSY = 5  # a world's cards are graded when at least this many turns in 100 are a gift, a theft, a note or a child request
 # Worlds are marked by engine, and people grade the newer one's cards only.
 # Only its worlds have gifts, thefts and births as well as notes.
 NEWER_ENGINE = "terralingua-relational-memory"
@@ -121,6 +122,15 @@ def engines(card_set: str) -> dict[str, str]:
     path = set_dir(card_set) / "manifest.json"
     runs = json.loads(path.read_text()).get("runs", []) if path.exists() else []
     return {r["run"]: "newer" if r["engine"] == NEWER_ENGINE else "older" for r in runs if r.get("engine")}
+
+
+def quiet(card_set: str) -> set[str]:
+    """Worlds where too little happens for a memory to matter: under BUSY turns
+    in 100 are anything but a step. Their cards stay in the set and are not
+    handed out. A world built before this was measured counts as busy."""
+    path = set_dir(card_set) / "manifest.json"
+    runs = json.loads(path.read_text()).get("runs", []) if path.exists() else []
+    return {r["run"] for r in runs if r.get("not_step_per_100", BUSY) < BUSY}
 
 
 def split_of(card: dict) -> str:
@@ -563,9 +573,10 @@ def carry_ratings(old_set: str, new_set: str) -> int:
 
 
 def gradable(card_set: str) -> list[dict]:
-    """The cards people grade. Once a set marks its worlds, the newer engine's only."""
-    mark = engines(card_set)
-    return [c for c in load_cards(card_set) if mark.get(c.get("sealed", {}).get("run"), "newer") == "newer"]
+    """The cards people grade: the newer engine's, from worlds that are not quiet."""
+    mark, off = engines(card_set), quiet(card_set)
+    return [c for c in load_cards(card_set)
+            if mark.get(c.get("sealed", {}).get("run"), "newer") == "newer" and c.get("sealed", {}).get("run") not in off]
 
 
 # ---------- the grading list ----------
@@ -848,8 +859,8 @@ def compare(card_set: str) -> dict:
     mark = engines(card_set)
     card_of = {(c["sealed"]["run"], c["sealed"]["agent_tag"], c["sealed"]["tick"], c["sealed"]["memory_id"]): c["card_id"]
                for c in load_cards(card_set)}
-    moments = []
-    for m in data["moments"]:
+    moments, off = [], quiet(card_set)
+    for m in (m for m in data["moments"] if m["run"] not in off):
         who, picks = m["agent_name"], m["picks"]
         rows = []
         for mem_id, mem in m["memories"].items():

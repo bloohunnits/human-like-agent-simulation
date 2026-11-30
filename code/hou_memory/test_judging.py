@@ -198,6 +198,18 @@ class Grades(unittest.TestCase):
             {"run": "new", "engine": judging.NEWER_ENGINE}, {"run": "old", "engine": "terralingua"}]}))
         self.assertEqual([i["card_id"] for i in judging.queue("s", "andre")], ["card-0"])
 
+    def test_a_quiet_world_is_not_handed_out_and_its_grades_stay(self):
+        cards = [self.old("card-0", run="busy"), self.old("card-1", run="quiet"), self.old("card-2", run="unmeasured")]
+        self.path.write_text("".join(json.dumps(c) + "\n" for c in cards))
+        (self.path.parent / "manifest.json").write_text(json.dumps({"runs": [
+            {"run": "busy", "engine": judging.NEWER_ENGINE, "not_step_per_100": 9.6},
+            {"run": "quiet", "engine": judging.NEWER_ENGINE, "not_step_per_100": 3.1},
+            {"run": "unmeasured", "engine": judging.NEWER_ENGINE}]}))
+        judging.save_rating("s", "andre", "card-1", "belongs")  # graded before the world was taken off the list
+        self.assertEqual(sorted(i["card_id"] for i in judging.queue("s", "andre")), ["card-0", "card-2"])
+        self.assertEqual(judging.ratings("s")["andre"]["card-1"]["label"], "belongs")
+        self.assertEqual(judging.graded_before("andre")[1], 1)
+
     def test_a_memory_the_card_already_shows_is_not_asked(self):
         self.assertEqual(judging.tasks("s"), [])  # each card's memory is one of its last turns
         self.path.write_text(json.dumps(self.old("card-9")) + "\n")

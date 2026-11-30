@@ -345,7 +345,7 @@ def load_run(run_dir, min_age, include_repeats=False, variant=None, warmup=0):
         with ProcessPoolExecutor() as pool:
             replays = dict(zip(tags, pool.map(replayed, repeat(logs), tags, repeat(variant))))
 
-    turns, picks, ticks_total, rescues_total, per_agent = [], {}, 0, 0, {}
+    turns, picks, ticks_total, rescues_total, per_agent, deeds = [], {}, 0, 0, {}, Counter()
     for tag in tags:
         records = replays[tag] if variant else load_jsonl(logs / f"{tag}_memory_audit.jsonl")
         dump = load_json(logs / f"{tag}_hou_memory.json", {})
@@ -353,6 +353,7 @@ def load_run(run_dir, min_age, include_repeats=False, variant=None, warmup=0):
         by_id = {m.get("memory_id"): m for m in memories}
         name = names.get(tag) or dump.get("agent_name") or tag
         steps = agent_steps(logs, tag)
+        deeds.update((s.get("action") or {}).get("action") for s in steps.values())
         per_agent[tag] = 0
         previous = set()
         for rec in records:
@@ -385,7 +386,9 @@ def load_run(run_dir, min_age, include_repeats=False, variant=None, warmup=0):
     info = {"run": run, "run_dir": str(run_dir), "engine": mem_cfg.get("engine") or "terralingua",
             "actor_model": mem_cfg.get("actor_model") or (params.get("agent") or {}).get("model"),
             "actor_effort": mem_cfg.get("effort", "low"), "plan_notes": mem_cfg.get("plan_notes", not mem_cfg.get("paper_prompt", False)),
-            "memory_window": (mem_cfg.get("memory") or {}).get("working_history")}
+            "memory_window": (mem_cfg.get("memory") or {}).get("working_history"),
+            # how much happens in the world: judging.quiet keeps a quiet world's cards off the grading list
+            "not_step_per_100": round(100 * (1 - deeds["move"] / max(1, sum(deeds.values()))), 1)}
     return turns, info, picks
 
 
