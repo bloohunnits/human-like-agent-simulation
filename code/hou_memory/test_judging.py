@@ -247,7 +247,7 @@ class Grades(unittest.TestCase):
         """One moment where chained brought m1 to mind and pushed m3 out, and
         ACT-R brought m4 to mind and pushed nothing out."""
         at = dict(run="w", agent_tag="a", agent_name="Ada", tick=40)
-        cards = [card("card-0", memory_id="m1", kind="rescued", **at), card("card-1", memory_id="m3", kind="displaced", **at),
+        cards = [self.old("card-0", memory_id="m1", kind="rescued", **at), card("card-1", memory_id="m3", kind="displaced", **at),
                  self.old("card-2", memory_id="m4", kind="rescued", **at)]
         cards[1]["memory"] = {"ticks_ago": 12, "text": 'Chose action give: {"amount": 5, "target": "Ben"}.'}
         self.path.write_text("".join(json.dumps(c) + "\n" for c in cards))
@@ -266,10 +266,18 @@ class Grades(unittest.TestCase):
         self.assertNotIn("turns ago [", only["text"])  # nothing marks which memory is which
         self.assertNotIn("12 turns ago", only["text"])
 
+    def test_a_swap_that_brings_back_a_turn_the_card_shows_is_not_asked(self):
+        self.swap()
+        cards = [json.loads(line) for line in self.path.read_text().splitlines()]
+        cards[0]["memory"] = card("x")["memory"]  # the linked memory is now one of the card's last turns
+        self.path.write_text("".join(json.dumps(c) + "\n" for c in cards))
+        self.assertEqual(judging.queue("s", "andre"), [])
+        self.assertEqual(judging.head_to_head("s"), [])  # and it is not counted as a tie
+
     def test_a_pair_answer_is_stored_by_memory_not_by_letter(self):
         pair = self.swap()
         text = judging.queue("s", "andre")[0]["text"]
-        linked_is_a = text.index("Ada moves up.", text.index("Memory A:")) < text.index("Memory B:")
+        linked_is_a = text.index("Ben 9 energy", text.index("Memory A:")) < text.index("Memory B:")
         judging.save_pair("s", "Andre", pair["pair_id"], "a" if linked_is_a else "b")
         self.assertEqual(judging.pair_ratings("s")["andre"][pair["pair_id"]]["answer"], "linked")
         self.assertEqual(judging.queue("s", "andre")[0]["mine"]["label"], "a" if linked_is_a else "b")

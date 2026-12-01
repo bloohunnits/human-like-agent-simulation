@@ -659,7 +659,9 @@ def tasks(card_set: str) -> list[dict]:
     """The list everyone grades, one item per scene. A scene with a swap gives
     a pair card: the swap the most formulas made, near copies left out. A
     scene without one gives a single card for a linked memory that pushed
-    nothing out, unless the card already shows that memory as a recent turn.
+    nothing out. Either way the linked memory must be older than the turns the
+    card already shows: a swap that brings back a turn from the story only
+    says whether a longer recent window helps, not whether links do.
     Adding worlds to a set adds items. A new formula can change which swap a
     scene shows. An answer stays with its scene, so nobody is asked twice."""
     cards = gradable(card_set)
@@ -669,7 +671,7 @@ def tasks(card_set: str) -> list[dict]:
         swaps[p["scene"]].append(p)
     out = []
     for sid, found in swaps.items():
-        real = [p for p in found if not p["copy"]]
+        real = [p for p in found if not p["copy"] and not _on_card(p["linked"])]
         if real:
             p = min(real, key=lambda p: (-len(p["by"]), p["pair_id"]))
             out.append({"id": p["pair_id"], "scene": sid, "pair": p})
@@ -827,6 +829,8 @@ def head_to_head(card_set: str) -> list[dict]:
             elif both := next((p for p in found if not p["copy"] and p["linked"]["card_id"] in grades
                                and p["pushed"]["card_id"] in grades), None):
                 votes[_implied(grades[both["linked"]["card_id"]]["label"], grades[both["pushed"]["card_id"]]["label"])] += 1
+        if sid not in task and not votes and not all(p["copy"] for p in found):
+            continue  # only swaps of a turn the card already shows: not asked, not counted
         top = votes.most_common(1)
         result = top[0][0] if top and top[0][1] > sum(votes.values()) / 2 else None if sid in task else "same"
         out.append({"scene": sid, "by": found[0]["by"], "engine": mark.get(found[0]["linked"]["sealed"].get("run")),
