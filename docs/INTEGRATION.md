@@ -488,7 +488,7 @@ python code/__main__.py villages_2 160 villages --food_spawn_rate 1 --init_agent
 | Returns after more than 20 turns | 72: 58 at turn 40, 8 at turn 80, 4 at turn 120 |
 | Old memory came to mind at those, replayed | no links 1, chained 1, `returning` 5, ACT-R 7 |
 
-It is under the bar of 5, so it is quiet and off the list. Hunger came back, and thefts with it. The children did not: 5 births in the first gathering and none after, so when the first beings died of old age around turn 60 to 80 the world emptied. One reunion of 13 beings is all it had, and with 9 beings returning at once and three slots, even ACT-R brought an old memory back at only 7 of 72.
+It is under the bar of 5, so it is quiet and off the list. Hunger came back, and thefts with it. The children did not: 5 births by turn 31 and none after, so when the first beings died of old age around turn 60 to 80 the world emptied. One reunion of 13 beings is all it had, and with 9 beings returning at once and three slots, even ACT-R brought an old memory back at only 7 of 72.
 
 Three staged worlds, none busy. What they did settle: the calendar reliably makes beings part and return (88 and 72 returns against 14 in two unstaged worlds), and at those returns the formulas other than ACT-R almost never bring the old memory back.
 
