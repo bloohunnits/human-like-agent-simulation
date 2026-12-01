@@ -8,7 +8,7 @@ select,button,input,textarea{font:inherit;padding:8px 10px;background:white;bord
 .go{background:#17383c;color:white;border-color:#17383c}table{border-collapse:collapse;width:100%}th,td{text-align:left;padding:8px;border-bottom:1px solid #ccd8d4}
 .answers small{display:block;font-size:14px;font-weight:400;margin-top:3px;opacity:.8}.chips{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}.chips button{font-size:14px;padding:5px 9px;border-radius:14px}.chips button.on{background:#17383c;color:white}
 .guide h2{font-size:19px;margin:20px 0 6px}.guide li{margin:5px 0}.guide p{line-height:1.5;margin:6px 0}.example{background:#f7f6f0;border-radius:8px;padding:10px 12px;margin:10px 0;line-height:1.5}.example b{color:#007c80}[hidden]{display:none!important}
-.maps{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 14px}.maps figure{margin:0}.maps figcaption{font-weight:600;margin-bottom:4px}.maps svg{display:block;width:266px;max-width:100%;height:auto}.key{font-size:14px;margin:0 0 12px}.key span{margin-right:12px;white-space:nowrap}
+.maps{display:flex;gap:14px;flex-wrap:wrap;margin:0 0 14px}.maps figure{margin:0}.maps figcaption{font-weight:600;margin-bottom:4px}.maps svg{display:block;width:266px;max-width:100%;height:auto}.key{font-size:14px;margin:0 0 12px}.tip{font-size:14px;margin:0 0 12px;padding:6px 10px;background:#eef4f1;border-radius:6px;color:#33494e}.key span{margin-right:12px;white-space:nowrap}
 .story{line-height:1.5}.story .who{font-size:20px;margin:4px 0 2px}.story h3{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#526b71;margin:22px 0 6px}
 .turn{border-left:3px solid #e3e9e7;padding:6px 0 8px 14px;margin:10px 0}.when{font-size:13px;font-weight:700;color:#526b71;margin-bottom:4px}
 .turn.mem{border-color:#c98a1a;background:#fdf6e7}.tag{background:#c98a1a;color:white;border-radius:10px;padding:1px 8px;font-size:12px;margin-left:8px;font-weight:600}
@@ -52,6 +52,7 @@ select,button,input,textarea{font:inherit;padding:8px 10px;background:white;bord
     <ul>
       <li><b>Turn:</b> one tick of the clock. Everyone acts once per turn. No card comes from a world's first 30 turns, when nothing has happened yet.</li>
       <li><b>Energy:</b> how much fuel they have left. A big number means they are safe.</li>
+      <li><b>"The 8", "a 7", "the 8s":</b> pieces of food. People name food by the energy it gives. Most food gives 8. "Taking the 8", "claiming the 8" or "securing the 8" all mean going to eat it. "Contesting" one means going for food someone else wants.</li>
       <li><b>Steps away:</b> how far something is. 1 step is right next to them.</li>
       <li><b>Turns of life left:</b> when they will die of old age.</li>
       <li><b>Note:</b> a message someone left on the ground.</li>
@@ -95,7 +96,9 @@ select,button,input,textarea{font:inherit;padding:8px 10px;background:white;bord
   <div id="work" hidden>
     <p class="top"><span id="left" class="muted"></span> <button id="helpBtn">Help</button></p>
     <p id="saved" class="muted" hidden></p>
-    <div id="card" class="box" hidden><div id="maps" class="maps"></div><div id="text" class="story"></div>
+    <div id="card" class="box" hidden><div id="maps" class="maps"></div>
+      <p class="tip"><b>"The 8", "a 7", "the 8s"</b> are pieces of food. The number is the energy the food gives, so "taking the 8" means eating food worth 8. Numbers in brackets like (5,-2) are spots on the map. A name like jonas_note_60 is a note someone left on the ground.</p>
+      <div id="text" class="story"></div>
       <p><b id="question"></b></p>
       <div class="answers" id="answers"></div>
       <div class="chips" id="chips"></div>
