@@ -469,7 +469,28 @@ What to hold against it:
 
 Why the busy worlds are busy, from their logs: beings are under 20 energy on a quarter of their turns (27, 25 and 30 in 100), and they have children. Of the 201 gifts in the three busy worlds, 95 went to a child and 104 left the receiver still under 20. In those worlds beings start scattered and far from food. Setting beings down on food takes the hunger away, and a full world takes the children away.
 
-So `villages_1` is not on the grading list, and no staged world is yet. A staged world needs both: the calendar that makes beings part and return, and the hunger and children that give a memory something to be about. Not tried: the calendar on the base world's own settings (10 beings, 100-turn lives, up to 20 beings, so old beings are told that only children carry on).
+So `villages_1` is not on the grading list. A staged world needs both: the calendar that makes beings part and return, and the hunger and children that give a memory something to be about.
+
+**The calendar on the busy worlds' settings (2026-12-01).** `villages_2`: 160 turns, $1.69, kept on disk and not in the card set.
+
+```
+python code/__main__.py villages_2 160 villages --food_spawn_rate 1 --init_agents 10 --max_agents 16 \
+    --agent_lifespan 100 --stagger-ages 0.5 --scenario_options '{"together":10,"apart":30}'
+```
+
+| | `villages_2` |
+|---|---|
+| Being-turns | 1,154 |
+| Turns in 100 that are not a step | 3.6 (21 thefts, 12 child requests, 5 notes, 3 gifts) |
+| Turns under 20 energy, in 100 | 16 |
+| Births, deaths | 5, and 15 (12 of old age, 3 of hunger) |
+| Alive at turn 40, 80, 160 | 13, 5, 2 |
+| Returns after more than 20 turns | 72: 58 at turn 40, 8 at turn 80, 4 at turn 120 |
+| Old memory came to mind at those, replayed | no links 1, chained 1, `returning` 5, ACT-R 7 |
+
+It is under the bar of 5, so it is quiet and off the list. Hunger came back, and thefts with it. The children did not: 5 births by turn 31 and none after, so when the first beings died of old age around turn 60 to 80 the world emptied. One reunion of 13 beings is all it had, and with 9 beings returning at once and three slots, even ACT-R brought an old memory back at only 7 of 72.
+
+Three staged worlds, none busy. What they did settle: the calendar reliably makes beings part and return (88 and 72 returns against 14 in two unstaged worlds), and at those returns the formulas other than ACT-R almost never bring the old memory back.
 
 Replay under another formula first puts back what the run's own formula set. So `learned` on a run made with `chained` is one step at 0.8 again, and a stock condition on a run made with `actr` gets the stock cutoff back.
 
