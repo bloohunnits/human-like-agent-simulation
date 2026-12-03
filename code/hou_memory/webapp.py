@@ -648,6 +648,19 @@ def api_world():
         return _json_error(e)
 
 
+@app.route("/api/world/story", methods=["POST"])
+def api_world_story():
+    """Ask a model what happened in a world and why. About a cent, saved next to the logs."""
+    import world
+    run = (request.get_json(silent=True) or {}).get("run")
+    if run not in world.worlds():
+        return _json_error(ValueError("No such world."))
+    try:
+        return jsonify(world.story(world.LOGS / run))
+    except Exception as e:  # no key, no credit, no network
+        return _json_error(ValueError(f"The model did not answer: {type(e).__name__}. Check the key in code/terralingua/.env and the balance."))
+
+
 @app.route("/judge")
 @app.route("/rescued")
 def judge_page():

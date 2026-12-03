@@ -1086,3 +1086,51 @@ def disagreements(card_set: str, run_name: str) -> list[dict]:
             "judge_reason": row["reason"],
         })
     return out
+
+
+def results(card_set: str) -> dict:
+    """What the grades on the list's pair cards say so far, for make results:
+    each grader's answers, each formula's scenes by the answer most graders gave,
+    how often two graders agree, and the scenes where they split, with reasons."""
+    asked = pair_ratings(card_set)
+    todo = [t for t in tasks(card_set) if "pair" in t]
+    graders = {r: dict(Counter(rows[t["id"]]["answer"] for t in todo if t["id"] in rows)) for r, rows in asked.items()}
+    formulas, split = defaultdict(Counter), []
+    for t in todo:
+        votes = {r: rows[t["id"]] for r, rows in asked.items() if t["id"] in rows}
+        top = Counter(v["answer"] for v in votes.values()).most_common(1)
+        verdict = top[0][0] if top and top[0][1] > len(votes) / 2 else "no majority" if votes else "not answered"
+        for formula in t["pair"]["by"]:
+            formulas[formula][verdict] += 1
+        if len({v["answer"] for v in votes.values()}) > 1:
+            split.append({"id": t["id"], "by": t["pair"]["by"], "world": t["pair"]["linked"]["sealed"].get("run"),
+                          "votes": {r: {"answer": v["answer"], "reason": v["reason"]} for r, v in votes.items()}})
+    agree = []
+    for a, b in ((a, b) for i, a in enumerate(sorted(asked)) for b in sorted(asked)[i + 1:]):
+        both = [(asked[a][t["id"]]["answer"], asked[b][t["id"]]["answer"]) for t in todo if t["id"] in asked[a] and t["id"] in asked[b]]
+        sided = [(x, y) for x, y in both if {x, y} <= {"linked", "pushed"}]
+        agree.append({"a": a, "b": b, "n": len(both), "same": sum(x == y for x, y in both),
+                      "sided": len(sided), "same_side": sum(x == y for x, y in sided)})
+    return {"scenes": len(todo), "graders": graders, "formulas": {f: dict(c) for f, c in formulas.items()}, "agree": agree, "split": split,
+            "left": {r: sum(1 for c in queue(card_set, r) if not c.get("mine")) for r in RATERS}}
+
+
+if __name__ == "__main__":
+    r = results(ANCHOR_SET)
+    names = {"linked": "linked", "pushed": "replaced", "both": "same", "neither": "neither", "no majority": "no majority", "not answered": "not answered"}
+    row = lambda label, counts: print(f"  {label:<12}" + "".join(f"{counts.get(k, 0):>13}" for k in names))
+    print(f"{ANCHOR_SET}: {r['scenes']} scenes with a pair card. Which memory helps more?\n\n  {'':<12}" + "".join(f"{v:>13}" for v in names.values()))
+    print("By grader")
+    for grader, counts in r["graders"].items():
+        row(grader, counts)
+    print("By formula, the answer most graders gave")
+    for formula, counts in r["formulas"].items():
+        row(formula, counts)
+    print("\nCards left: " + ", ".join(f"{k} {v}" for k, v in r["left"].items()))
+    for a in r["agree"]:
+        print(f"{a['a']} and {a['b']}: same answer on {a['same']} of {a['n']}. Both picked a side on {a['sided']}, the same side on {a['same_side']}.")
+    print(f"\n{len(r['split'])} scenes where graders split:")
+    for s in r["split"]:
+        print(f"  {s['id']} ({', '.join(s['by'])}, {s['world']})")
+        for grader, v in s["votes"].items():
+            print(f"    {grader}: {names[v['answer']]}" + (f". {v['reason']}" if v["reason"] else ""))

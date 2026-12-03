@@ -1,5 +1,7 @@
 # Roadmap: from a working engine to a measured believability result
 
+**This is the October plan, kept for the record. For where things stand and the plan for the talk, read [PITCH_PLAN.md](PITCH_PLAN.md).**
+
 Written 2026-10-26. Seven weeks remain if the final report and presentation land the week of 2026-12-07. Adjust the week ranges if the course dates differ. This file replaces the timeline in `proposal/proposal.tex` section 8, whose five milestones are consumed. Read `docs/TEAM_CATCHUP.md` and `HANDOFF.md` for what the engine does. This file says what we do next, who does it, and how we know it worked.
 
 ## 1. Where we are

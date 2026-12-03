@@ -32,10 +32,21 @@ class WorldTest(unittest.TestCase):
         self.assertEqual(r["busy"], round(100 / 33, 1))  # one gift in 33 turns
         self.assertEqual(r["returns"], 1)  # Ada sees Ben again after 31 turns. Ben never saw Ada before.
         self.assertEqual([(e["turn"], e["kind"]) for e in r["feed"]], [(31, "return"), (31, "gift"), (31, "died")])  # seeing comes before doing
-        self.assertIn("Ada sees Ben again after 31 turns.", [e["text"] for e in r["feed"]])
+        self.assertIn("Ada sees Ben again after 31 turns. They have no past.", [e["text"] for e in r["feed"]])
+        self.assertEqual((r["with_past"], r["in_need"], [g["n"] for g in r["gaps"]]), (0, 0, [1, 0, 0]))
         self.assertEqual([(row["from"], row["hungry"], row["gift"], row["return"]) for row in r["table"]], [(0, 10, 0, 0), (20, 0, 1, 1)])
         ben = next(b for b in r["beings"] if b["name"] == "Ben")
         self.assertEqual((ben["died"], ben["why"]), (31, "hunger"))
+
+    def test_a_return_between_beings_with_a_past(self):
+        logs = self.run / "agent_logs"
+        lines = (logs / "being0.jsonl").read_text(encoding="utf-8").splitlines()
+        lines[0] = step(0, "Ada", "take", {"target": "Ben", "amount": 2}, ["Ben"])
+        lines[31] = step(31, "Ada", "move", {"direction": "up"}, ["Ben"], energy=5)
+        (logs / "being0.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        r = world.read(self.run)
+        self.assertEqual((r["returns"], r["with_past"], r["in_need"]), (1, 1, 1))
+        self.assertIn("Ada sees Ben again after 31 turns. Before they parted, on turn 0: Ada tries to take 2 energy from Ben.", [e["text"] for e in r["feed"]])
 
     def test_one_turn_in_plain_words(self):
         t = world.turn(self.run, "being0", 31)

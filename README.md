@@ -8,7 +8,9 @@ CMSC473/673 project: Andre Atkins, Ben Sadorra and Ryan Shechtman. The [course p
 
 - **Built:** a memory engine with ten formulas (`code/hou_memory/variants.py`), a sim that runs them live, a replay that scores any formula on a recorded world for free, and a grading page.
 - **Graded:** all three of us graded cards. So far a linked memory does not beat the recent memory it replaced. The numbers are in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "First grades".
-- **Open:** no world on the newer engine is both busy and full of returns. That is a simulation tuning problem and anyone can work on it. See "Tune a world" below.
+- **Why:** the worlds give the claim almost no chance. Beings who come back after a long time are strangers. At most 4 returns in a world are between beings with a past.
+- **Open:** a world that is busy and has returns between beings with a past. That is a simulation tuning problem and anyone can work on it. See "Tune a world" below.
+- **The final talk:** the plan is in [docs/PITCH_PLAN.md](docs/PITCH_PLAN.md).
 
 ## Run it yourself
 
@@ -38,45 +40,66 @@ make report RUNS=try1
 
 ## Tune a world
 
-The claim needs a world where an old memory of someone can matter. `make report` prints the two numbers that say so:
+The claim needs a world where an old memory of someone can matter. `make report` prints the numbers that say so:
 
-| World | Busy | Returns | What it was |
-| --- | --- | --- | --- |
-| `newengine_2` | 9.6 | 6 | Scarce food, families |
-| `returning_1` | 18.4 | 6 | The same, `returning` formula |
-| `returning_2` | 10.4 | 12 | The same, `returning` formula |
-| `villages_1` | 0.1 | 88 | Two villages that part and meet on a calendar |
-| `villages_2` | 3.6 | 72 | The calendar on the scarce-food settings |
+| World | Busy | Returns | Returns with a past | What it was |
+| --- | --- | --- | --- | --- |
+| `newengine_2` | 9.6 | 6 | 0 | Scarce food, families |
+| `returning_1` | 18.4 | 6 | 0 | The same, `returning` formula |
+| `returning_2` | 10.4 | 12 | 2 | The same, `returning` formula |
+| `villages_1` | 0.1 | 88 | 4 | Two villages that part and meet on a calendar |
+| `villages_2` | 3.6 | 72 | 0 | The calendar on the scarce-food settings |
 
 - **Busy** is how many turns in 100 are a gift, a theft, a note or a child request and not a step. Under 5 the world is too quiet to grade.
 - **Returns** is how many times a being sees someone again after more than 20 turns apart.
+- **Returns with a past** is how many of those are between two beings where one gave to, took from or asked the other for a child before they parted. Only these give an old memory something to say.
 
-Free worlds are busy with few returns. Calendar worlds have many returns and are quiet. **The goal is one world with both: busy at 5 or more and at least 50 returns.**
+That last column is the finding. Beings who deal with each other stay together, and the beings who come back are strangers. **The goal is a world that is busy at 5 or more with at least 20 returns with a past.** No world has more than 4.
 
-A lead: two worlds on the older engine had both. `paper_mini_300` was 6.4 busy with 94 returns and `world_chained_tuned` was 5.8 with 51. Their beings lived 300 turns around one food area. Ours live 100 turns around two. Nobody has tried long lives on the newer engine yet:
+These numbers are fair to pick a world on. They count chances for an old memory to matter. They never look at which formula won or at a grade, and the bars were set before the world was run.
 
-```bash
-make run NAME=longlife1 TICKS=120 FLAGS="--agent_lifespan 300"
-```
+Three ways in, one for each of us to own:
 
-How to try a setting:
+1. **Stage the deal, then the parting.** The village calendar already makes beings part and return (`code/hou_memory/villages.py`). What is missing is hunger at the gathering, so the two villages give and take before they part. Start here:
 
-```bash
-make run NAME=try2 TICKS=60 FLAGS="--food_spawn_rate 2 --init_agents 6"
-make run-villages NAME=try3 TICKS=60 FLAGS="--food_spawn_rate 1"
-make report RUNS="try2 try3"
-```
+   ```bash
+   make run-villages NAME=deal1 TICKS=60 FLAGS="--food_spawn_rate 1"
+   ```
 
+2. **Longer lives.** Two worlds on the older engine had many returns (`paper_mini_300` had 94, `world_chained_tuned` had 51). Their beings lived 300 turns. Ours live 100. Nobody has tried long lives on the newer engine:
+
+   ```bash
+   make run NAME=longlife1 TICKS=120 FLAGS="--agent_lifespan 300"
+   ```
+
+3. **A bigger model.** The beings run on `gpt-5-mini` with low effort and forget instructions. Run the same world on a stronger model and compare the two reports. Check the price first, a bigger model costs more per turn:
+
+   ```bash
+   MODEL_NAME=<model> make run NAME=bigmodel1 TICKS=30
+   ```
+
+How to work on any of them:
+
+- Every run ends with its numbers and a short account of what happened, written by a model for about a cent. `NO_STORY=1` skips the account.
+- Open http://127.0.0.1:5057/world (after `make grade`) to see why a world fell short. Each return line says whether the two have a past and what it was.
 - The settings and why each one is there are in `HOU_SIM_ARGS` and `VILLAGE_SIM_ARGS` in `code/__main__.py`. `FLAGS` changes any of them for one run.
-- The rules of the world are small Python files: families in `code/hou_memory/lineage.py`, the village calendar in `code/hou_memory/villages.py`.
-- What was tried and why it failed is in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "The villages world". The short version: beings that are set down on food never go hungry, and a world with no hunger has no gifts and no children.
-- When a world looks good, tell the team in the group chat. Its cards go on the grading list with `scripts/rescued_cards.py`.
+- What was tried and why it failed is in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "The villages world".
+- When a world passes both bars, tell the team. Its cards go on the grading list with `scripts/rescued_cards.py`.
 
 To compare formulas on a world you already ran, with no model and no cost:
 
 ```bash
 make replay RUNS=try1 VARIANTS="hou chained actr returning"
 ```
+
+## Working with a coding agent
+
+You do not need one, but it helps. Any coding agent that works in a folder (Cursor, Claude Code, Copilot) can run these commands, read a world and change a rule for you. [AGENTS.md](AGENTS.md) tells it what this repo is, which commands cost money and what never to commit. Open the repo in the agent and ask in plain words, for example "run a 30 turn trial with longer lives and tell me how it did".
+
+Two ways to get one for free, as of 2026-12-03. Check the pages for current limits:
+
+- **GitHub Copilot** is free for verified students through [GitHub Education](https://education.github.com/pack) and has an agent mode in VS Code.
+- **Cursor** has a free Hobby plan with a small number of agent requests a month ([pricing](https://cursor.com/pricing)).
 
 ## Grade the cards
 
@@ -95,6 +118,7 @@ Then open http://127.0.0.1:5057/rescued and type your first name (Andre, Ben or 
 - The first start downloads a small language model and takes a minute or two. Wait for the line "Rescued set and judge".
 - The page shows how many cards are left and saves each answer as you go. Stop any time and start the server again later: it opens on your next card.
 - `make grade` starts the same server once `make setup` has run. The same server has the page that reads a world, at `/world`.
+- `make results` prints what the grades say so far: each grader, each formula, how often graders agree, and the scenes where they split with each reason. To add a teammate's grades, put their two files in `output/analysis/rescued/anchor_v4/`.
 - Your answers are saved on your own machine in `output/analysis/rescued/anchor_v4/` as `pairs_<name>.csv` and `ratings_<name>.csv`. They are not in git. When you finish, send those two files to Andre.
 - To pick up new cards later, run `git pull` and start the server again. Finished cards stay finished.
 - Do not open the page with `?admin` until you are done. That view shows which memory is which.

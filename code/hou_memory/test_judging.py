@@ -286,6 +286,17 @@ class Grades(unittest.TestCase):
         with self.assertRaises(ValueError):
             judging.save_pair("s", "andre", pair["pair_id"], "c")
 
+    def test_results_count_each_grader_and_show_where_they_split(self):
+        pair = self.swap()
+        for who, said in (("andre", "linked"), ("ben", "pushed")):
+            a, b = judging._sides(who, pair["pair_id"])
+            judging.save_pair("s", who, pair["pair_id"], "a" if a == said else "b", reason=f"{who} says so")
+        r = judging.results("s")
+        self.assertEqual((r["scenes"], r["graders"], r["formulas"]), (1, {"andre": {"linked": 1}, "ben": {"pushed": 1}}, {"chained": {"no majority": 1}}))
+        self.assertEqual(r["agree"], [{"a": "andre", "b": "ben", "n": 1, "same": 0, "sided": 1, "same_side": 0}])
+        self.assertEqual(r["split"][0]["votes"]["ben"], {"answer": "pushed", "reason": "ben says so"})
+        self.assertEqual(r["left"], {"andre": 0, "ben": 0, "ryan": 1})
+
     def test_two_earlier_single_grades_decide_a_pair_without_asking(self):
         pair = self.swap()
         judging.save_rating("s", "andre", "card-0", "doesnt_matter")

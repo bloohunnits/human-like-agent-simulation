@@ -35,6 +35,19 @@ run-villages: code/__main__.py
 report:
 	cd code/hou_memory && ../terralingua/.venv/bin/python world.py $(RUNS)
 
+# How long a memory lasts on its own and with links, by its age. This is where the bar for a return comes from.
+ages:
+	code/terralingua/.venv/bin/python scripts/memory_by_age.py $(RUNS)
+
+# What the grades say so far: each grader, each formula, how often graders agree, where they split and why.
+# Reads every pairs_<name>.csv in output/analysis/rescued/anchor_v4/. To add someone's grades, put their two files there.
+results:
+	cd code/hou_memory && ../terralingua/.venv/bin/python judging.py
+
+# Same as report, plus a model's short account of what happened in each world (about a cent each)
+story:
+	cd code/hou_memory && ../terralingua/.venv/bin/python world.py $(RUNS) --story
+
 # The pages: what happened in a world at http://127.0.0.1:5057/world, grading at /rescued
 grade:
 	$(PYTHON) code/hou_memory/webapp.py
