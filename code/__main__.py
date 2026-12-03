@@ -142,7 +142,7 @@ def wait_for_proxy(port: int = 9000, timeout: float = 30) -> None:
 
 
 if __name__ == "__main__":
-    # usage: __main__.py [<exp_name> <ticks> [anchor | villages [flags]]]   (or "fork" for the fork's paper_core demo)
+    # usage: __main__.py [<exp_name> <ticks> [anchor | villages [flags] | flags]]   (or "fork" for the fork's paper_core demo)
     try:
         from dotenv import load_dotenv
         load_dotenv(TL_DIR / ".env")
@@ -168,8 +168,8 @@ if __name__ == "__main__":
             ticks = args[1] if len(args) > 1 else "50"
             if args[2:] == ["anchor"]:
                 procs.append(start(run_anchor_sim, TERRALINGUA_LOG, name=name, ticks=ticks))
-            else:  # flags after "villages" go to the runner, for a short trial calendar
-                extra = tuple(replace_flags(VILLAGE_SIM_ARGS, tuple(args[3:]))) if args[2:3] == ["villages"] else ()
+            else:  # flags after the turns, or after "villages", change a setting for this run only
+                extra = tuple(replace_flags(VILLAGE_SIM_ARGS, tuple(args[3:]))) if args[2:3] == ["villages"] else tuple(args[2:])
                 procs.append(start(run_hou_sim, TERRALINGUA_LOG, name=name, ticks=ticks, extra=extra))
         # Wait until the sim exits (or Ctrl+C); the proxy runs until stopped
         while procs[1].is_alive():

@@ -109,7 +109,7 @@ def set_dir(card_set: str) -> Path:
 
 def load_cards(card_set: str) -> list[dict]:
     path = set_dir(card_set) / "cards.jsonl"
-    cards = [json.loads(line) for line in path.read_text().splitlines() if line.strip()]
+    cards = [json.loads(line) for line in path.read_text(encoding="utf-8").splitlines() if line.strip()]
     cards = [c for c in cards if c.get("sealed", {}).get("tick", WARMUP_TURNS) >= WARMUP_TURNS]
     cards.sort(key=lambda c: c["card_id"])
     random.Random(card_set).shuffle(cards)
@@ -120,7 +120,7 @@ def engines(card_set: str) -> dict[str, str]:
     """Each world in a set, marked newer or older by the engine it ran on.
     A set built before worlds were marked gives nothing."""
     path = set_dir(card_set) / "manifest.json"
-    runs = json.loads(path.read_text()).get("runs", []) if path.exists() else []
+    runs = json.loads(path.read_text(encoding="utf-8")).get("runs", []) if path.exists() else []
     return {r["run"]: "newer" if r["engine"] == NEWER_ENGINE else "older" for r in runs if r.get("engine")}
 
 
@@ -129,7 +129,7 @@ def quiet(card_set: str) -> set[str]:
     in 100 are anything but a step. Their cards stay in the set and are not
     handed out. A world built before this was measured counts as busy."""
     path = set_dir(card_set) / "manifest.json"
-    runs = json.loads(path.read_text()).get("runs", []) if path.exists() else []
+    runs = json.loads(path.read_text(encoding="utf-8")).get("runs", []) if path.exists() else []
     return {r["run"] for r in runs if r.get("not_step_per_100", BUSY) < BUSY}
 
 
@@ -457,10 +457,10 @@ def judge_text(card: dict) -> str:
 def prompts() -> dict[str, dict]:
     PROMPTS_ROOT.mkdir(parents=True, exist_ok=True)
     if not (PROMPTS_ROOT / "v1.json").exists():
-        (PROMPTS_ROOT / "v1.json").write_text(json.dumps(V1, indent=2) + "\n")
+        (PROMPTS_ROOT / "v1.json").write_text(json.dumps(V1, indent=2) + "\n", encoding="utf-8")
     found = {}
     for path in PROMPTS_ROOT.glob("*.json"):
-        data = json.loads(path.read_text())
+        data = json.loads(path.read_text(encoding="utf-8"))
         found[data["name"]] = data
     return dict(sorted(found.items(), key=lambda kv: _version_key(kv[0])))
 
@@ -478,7 +478,7 @@ def save_prompt(parent: str, world: str, task: str, definitions: dict, note: str
         raise ValueError("every label needs a definition")
     data = {"name": name, "parent": parent, "note": note.strip(), "world": world.strip(),
             "task": task.strip(), "definitions": {l: str(definitions[l]).strip() for l in LABELS}}
-    (PROMPTS_ROOT / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n")
+    (PROMPTS_ROOT / f"{name}.json").write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
     return data
 
 
@@ -498,7 +498,7 @@ def normalize(label) -> str | None:
 
 
 def _read_ratings(path: Path, key: str = "card_id") -> dict[str, dict]:
-    with open(path, newline="") as f:
+    with open(path, newline="", encoding="utf-8", errors="replace") as f:
         return {r[key]: r for r in csv.DictReader(f)}
 
 
@@ -546,7 +546,7 @@ def _write_ratings(path: Path, rows: dict[str, dict]) -> None:
 
 def _write_rows(path: Path, fields: list[str], rows: dict[str, dict]) -> None:
     tmp = path.with_suffix(".tmp")
-    with open(tmp, "w", newline="") as f:
+    with open(tmp, "w", newline="", encoding="utf-8") as f:
         writer = csv.DictWriter(f, fieldnames=fields, extrasaction="ignore")
         writer.writeheader()
         writer.writerows(rows.values())
@@ -625,7 +625,7 @@ def pairs(card_set: str) -> list[dict]:
     pushed out at that moment. by lists the formulas that made exactly that swap."""
     path = set_dir(card_set) / "moments.json"
     picks = {(m["run"], m["agent_tag"], m["tick"]): m["picks"]
-             for m in (json.loads(path.read_text())["moments"] if path.exists() else [])}
+             for m in (json.loads(path.read_text(encoding="utf-8"))["moments"] if path.exists() else [])}
     cards = gradable(card_set)
     scene = scenes(cards)
     moments = defaultdict(list)
@@ -693,7 +693,7 @@ def graded_before(rater: str) -> tuple[set, int]:
     moments, cards = set(), set()
     for card_set in card_sets() if rater else []:
         folder = set_dir(card_set)
-        where = {c["card_id"]: _moment(c) for c in map(json.loads, (folder / "cards.jsonl").read_text().splitlines())}
+        where = {c["card_id"]: _moment(c) for c in map(json.loads, (folder / "cards.jsonl").read_text(encoding="utf-8").splitlines())}
         if (folder / f"ratings_{rater}.csv").exists():
             for card_id, row in _read_ratings(folder / f"ratings_{rater}.csv").items():
                 if card_id in where and normalize(row.get("label")):
@@ -858,7 +858,7 @@ def compare(card_set: str) -> dict:
     path = set_dir(card_set) / "moments.json"
     if not path.exists():
         return {"formulas": [], "moments": []}
-    data = json.loads(path.read_text())
+    data = json.loads(path.read_text(encoding="utf-8"))
     majority = human_majority(ratings(card_set))
     mark = engines(card_set)
     card_of = {(c["sealed"]["run"], c["sealed"]["agent_tag"], c["sealed"]["tick"], c["sealed"]["memory_id"]): c["card_id"]
@@ -885,7 +885,7 @@ def compare(card_set: str) -> dict:
 def _load_env():
     env_file = ROOT / "code/terralingua/.env"
     if env_file.exists():
-        for line in env_file.read_text().splitlines():
+        for line in env_file.read_text(encoding="utf-8").splitlines():
             if "=" in line and not line.lstrip().startswith("#"):
                 key, value = line.split("=", 1)
                 os.environ.setdefault(key.strip(), value.strip())
@@ -930,7 +930,7 @@ def run_judge(card_set: str, prompt_name: str, model: str, card_ids=None, progre
     out.parent.mkdir(exist_ok=True)
     previous = {}
     if out.exists():
-        for line in out.read_text().splitlines():
+        for line in out.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
             previous[row["card_id"]] = row
     todo = [c for c in cards if previous.get(c["card_id"], {}).get("label") in (None, "unparsed")
@@ -945,7 +945,7 @@ def run_judge(card_set: str, prompt_name: str, model: str, card_ids=None, progre
             if progress:
                 progress(done, len(todo))
     tmp = out.with_suffix(".tmp")
-    tmp.write_text("".join(json.dumps(r) + "\n" for r in previous.values()))
+    tmp.write_text("".join(json.dumps(r) + "\n" for r in previous.values()), encoding="utf-8")
     os.replace(tmp, out)
     return out
 
@@ -957,7 +957,7 @@ def judge_runs(card_set: str) -> dict[str, dict[str, dict]]:
     for path in sorted(folder.glob("*.jsonl")) if folder.exists() else []:
         prompt_name, _, model = path.stem.partition("__")
         rows = {}
-        for line in path.read_text().splitlines():
+        for line in path.read_text(encoding="utf-8").splitlines():
             row = json.loads(line)
             rows[row["card_id"]] = row
         runs[f"{prompt_name} / {model}"] = rows
