@@ -13,8 +13,11 @@ select,button{font:inherit;padding:7px;background:white;border:1px solid #bbc9c7
 <label>World <select id="run"></select></label> <button id="reload">Read again</button> <span class="muted">Works while a world is still running.</span>
 <p id="error"></p><div id="page" hidden>
 <div class="nums" id="nums"></div>
+<p class="muted" id="gaps"></p>
+<h2>What a model made of it</h2><div id="story"></div>
 <h2>How to read it</h2><ul>
 <li><b>Too quiet?</b> Look at the Hungry column. When nobody is hungry, nobody gives, takes or asks for a child.</li>
+<li><b>A past</b> means one of the two gave to, took from or asked the other for a child before they parted. Those are the returns where an old memory has something to say.</li>
 <li><b>Few returns?</b> Beings either stay together or die before they meet again. Look at how long each being lives.</li>
 <li><b>Want to know why a being did something?</b> Click its line under What happened. You see what it saw, what it heard, what came to mind and what it did.</li></ul>
 <h2>Every 20 turns</h2><div class="scroll"><table><thead><tr><th>Turns</th><th>Beings alive</th><th>Hungry</th><th>Busy</th><th>Gifts</th><th>Takes</th><th>Notes</th><th>Child requests</th><th>Born</th><th>Died</th><th>Returns</th></tr></thead><tbody id="table"></tbody></table></div>
@@ -35,20 +38,30 @@ function drawFeed(){const on=new Set([...document.querySelectorAll('#chips input
 function draw(){const d=data,busy=d.busy>=d.busy_bar;$('page').hidden=false;
  $('nums').innerHTML=num(d.turns,`turns, ${d.beings_n} beings`+(d.cost!=null?`, about $${d.cost.toFixed(2)}`:''))
   +num(d.busy,`turns in 100 that are not a step. ${busy?`Busy enough to grade (${d.busy_bar} or more).`:`Too quiet to grade. It needs ${d.busy_bar} or more.`}`,busy?'good':'bad')
-  +num(d.returns,`times a being saw someone again after more than ${d.away} turns apart.`);
+  +num(d.returns,`times a being saw someone again after more than ${d.away} turns apart. ${d.with_past} of them have a past together. ${d.in_need} happened while the being was hungry.`);
+ $('gaps').textContent=d.returns?'Returns by turns apart: '+d.gaps.map(g=>`${g.apart} turns: ${g.n}`).join(', ')+'.':'';
+ drawStory();
  $('table').innerHTML=d.table.map(r=>`<tr><td>${r.from} to ${r.to}</td><td>${r.beings}</td><td>${r.hungry}%</td><td>${r.busy}</td><td>${r.gift}</td><td>${r.take}</td><td>${r.note}</td><td>${r.child}</td><td>${r.born}</td><td>${r.died}</td><td>${r.return}</td></tr>`).join('');
  const have=new Set(d.feed.map(e=>e.kind));$('chips').innerHTML=Object.keys(KINDS).filter(k=>have.has(k)).map(k=>`<label><input type="checkbox" value="${k}" checked> ${KINDS[k]}</label>`).join('');
  $('who').innerHTML='<option value="">Everyone</option>'+d.beings.map(b=>`<option>${esc(b.name)}</option>`).join('');
  $('beings').innerHTML=d.beings.map(b=>`<tr><td>${esc(b.name)}</td><td>${b.born?'Turn '+b.born:'At the start'}</td><td>${esc(b.parents.join(' and ')||'None')}</td><td>${b.died!=null?`Turn ${b.died}, ${esc(b.why||'unknown')}`:'Alive at the end'}</td><td>${b.turns}</td><td>${b.gift}</td><td>${b.take}</td><td>${b.child}</td><td>${b.note}</td></tr>`).join('');
  drawFeed();}
+function drawStory(){const s=data.story,tagOf=Object.fromEntries(data.beings.map(b=>[b.name,b.tag]));
+ if(!s){$('story').innerHTML='<p class="muted">Nobody has asked yet. A model reads every line below and writes what happened, why the world is busy or quiet, and which turns to open.</p><button id="ask">Ask a model (about 1 cent)</button>';
+  $('ask').onclick=async()=>{$('ask').disabled=true;$('ask').textContent='Reading the world...';try{const r=await fetch('/api/world/story',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({run:data.world})});const j=await r.json();if(!r.ok)throw Error(j.error);data.story=j;drawStory();}catch(e){$('error').textContent=e.message;drawStory();}};return;}
+ $('story').innerHTML=`<p>${esc(s.story)}</p><p><b>Why.</b> ${esc(s.why)}</p><p><b>Try next.</b> ${esc(s.try_next)}</p>`
+  +(s.moments.length?'<p><b>Turns to open.</b></p><ul id="moments" style="list-style:none;padding:0">'+s.moments.map(m=>`<li data-tag="${esc(tagOf[m.who]||'')}" data-turn="${esc(m.turn)}" style="cursor:pointer;padding:4px 0"><span class="t">Turn ${esc(m.turn)}</span><b>${esc(m.who)}</b> ${esc(m.why)}</li>`).join('')+'</ul>':'')
+  +`<p class="muted">Written by ${esc(s.model)}${s.cost!=null?' for $'+s.cost.toFixed(3):''}${s.turns!==data.turns?`, when the world had ${s.turns} turns`:''}. It can be wrong. The lines below are the record.</p>`;
+ const ul=$('moments');if(ul)ul.onclick=ev=>{const li=ev.target.closest('li');if(li&&li.dataset.tag)showTurn(li,li.dataset.tag,li.dataset.turn);};}
 async function load(){try{$('error').textContent='';data=await api('?run='+encodeURIComponent($('run').value));draw();}catch(e){$('error').textContent=e.message;}}
-async function openTurn(li){const next=li.nextElementSibling;if(next&&next.classList.contains('more')){next.remove();return;}
- const e=data.feed[li.dataset.i],box=document.createElement('li');box.className='more';box.textContent='Reading that turn...';li.after(box);
- try{const t=await api(`?run=${encodeURIComponent(data.world)}&tag=${encodeURIComponent(e.tag)}&turn=${e.turn}`),ps=a=>a.map(x=>`<p>${esc(x)}</p>`).join('')||'<p class="muted">Nothing.</p>';
+async function showTurn(li,tag,turn){const next=li.nextElementSibling;if(next&&next.classList.contains('more')){next.remove();return;}
+ const box=document.createElement('li');box.className='more';box.textContent='Reading that turn...';li.after(box);
+ try{const t=await api(`?run=${encodeURIComponent(data.world)}&tag=${encodeURIComponent(tag)}&turn=${turn}`),ps=a=>a.map(x=>`<p>${esc(x)}</p>`).join('')||'<p class="muted">Nothing.</p>';
   box.innerHTML=`<b>${esc(t.who)}, turn ${t.turn}, ${esc(t.energy)} energy</b><h3>Sees</h3>${ps(t.saw)}<h3>Hears</h3>${ps(t.heard)}<h3>What came to mind</h3>`
    +(t.mind.map(m=>`<div class="mem ${m.how.includes('link')?(m.how.startsWith('pushed')?'out':'link'):''}"><small>${m.ago!=null?m.ago+' turns ago, ':''}${esc(m.how)}</small>${ps(m.lines)}</div>`).join('')||'<p class="muted">No memory came to mind.</p>')
    +`<h3>Does</h3><p>${esc(t.did)}</p>`+(t.said?`<h3>Says</h3><p>${esc(t.said)}</p>`:'')+(t.plan?`<h3>Note to self</h3><p>${esc(t.plan)}</p>`:'');
  }catch(err){box.textContent=err.message;}}
+function openTurn(li){const e=data.feed[li.dataset.i];showTurn(li,e.tag,e.turn);}
 $('feed').onclick=ev=>{const li=ev.target.closest('li[data-i]');if(li)openTurn(li);};$('chips').onchange=drawFeed;$('who').onchange=drawFeed;$('run').onchange=load;$('reload').onclick=load;
 api('').then(j=>{if(!j.worlds.length){$('error').textContent='No worlds yet. Run one with: make run NAME=try1 TICKS=30';return;}$('run').innerHTML=j.worlds.map(w=>`<option>${esc(w)}</option>`).join('');const want=new URLSearchParams(location.search).get('run');if(j.worlds.includes(want))$('run').value=want;load();}).catch(e=>$('error').textContent=e.message);
 </script></body></html>

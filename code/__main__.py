@@ -191,6 +191,10 @@ if __name__ == "__main__":
         # Wait until the sim exits (or Ctrl+C); the proxy runs until stopped
         while procs[1].is_alive():
             procs[1].join(timeout=0.5)
+        if sys.argv[1:] != ["fork"] and procs[1].exitcode == 0:
+            # How the world did, and a model's short account of what happened (about a cent, NO_STORY=1 skips it)
+            subprocess.run([sys.executable, "world.py", name, *([] if os.environ.get("NO_STORY") else ["--story"])],
+                           cwd=Path(__file__).resolve().parent / "hou_memory")
     except KeyboardInterrupt:
         print("\nKeyboard interrupt received. Terminating processes...")
     finally:

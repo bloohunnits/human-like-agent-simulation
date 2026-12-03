@@ -548,3 +548,55 @@ What to hold against it:
 `code/hou_memory/world.py` turns a recorded world into plain facts, and the page at `/world` shows them (`make grade`, then http://127.0.0.1:5057/world). It has the busy and returns numbers, a table of every 20 turns (beings alive, share hungry, gifts, takes, notes, child requests, births, deaths, returns), a line for every turn that was not a step, and each being's life. Clicking a line opens that being's turn: what it saw and heard, what came to mind and whether a link brought it, what it did and said. `make report` prints the headline numbers from the same code. It reads the step logs only, so a 300-turn world loads in under a second, and it works on both engines and on a world that is still running.
 
 The first thing it turned up: two older-engine worlds had both of the things we want. `paper_mini_300` was 6.4 busy with 94 returns and `world_chained_tuned` was 5.8 with 51. Their beings lived 300 turns around one food area. The newer-engine worlds give beings 100 turns around two areas and have 6 to 12 returns. Long lives on the newer engine have not been run.
+
+### What counts as a return, and numbers that are fair to pick a world on (2026-12-03)
+
+**How long a memory lasts.** `make ages` reads every scored memory in a recorded world and groups it by age:
+
+| Age in turns | Clears the cutoff on its own | Clears it with links | Wins a slot on its own |
+|---|---|---|---|
+| 1 | 100% | 100% | 45% to 75% |
+| 2 | 100% | 100% | 37% to 60% |
+| 3 to 5 | 99% to 100% | 99% to 100% | 20% to 27% |
+| 6 to 10 | 98% to 100% | 99% to 100% | 7% to 9% |
+| 11 to 20 | 95% to 100% | 98% to 100% | 2% to 5% |
+| 21 to 30 | 82% to 99% | 87% to 99% | 1% to 3% |
+| 31 to 40 | 55% to 96% | 61% to 96% | 0.2% to 3% |
+| 41 to 60 | 13% to 49% | 16% to 49% | 0.2% to 2% |
+| 61 to 100 | 3% to 5% | 4% to 5% | 0.1% to 2% |
+
+The ranges are across `newengine_2`, `returning_2` and `villages_1`. Two clocks run at once:
+
+- **The slots run out first.** Only three memories are shown. By 6 to 10 turns a memory wins a slot on its own less than one time in ten, and after 20 turns about one time in fifty. It is still above the cutoff. It just loses to newer memories.
+- **Forgetting comes much later.** A memory clears the cutoff on its own nearly always up to 30 turns, about half the time at 41 to 60, and almost never after 60.
+- **Links barely move the cutoff.** With links counted, a memory clears the cutoff 0 to 6 points more often. So in these worlds links do not keep an old memory alive past its own forgetting. What they can do is win a slot for a memory that is still alive.
+
+**So a return is more than 20 turns apart.** By then the being would not recall the other on its own (a slot one time in fifty) and has not forgotten them. The report splits returns into 21 to 40, 41 to 80 and over 80 turns. The over-40 ones are the strict test of "an association outlives decay", because there the memory itself is fading.
+
+**Returns with a past.** `make report` now also counts the returns where the two beings dealt with each other before they parted (a gift, a theft or a child request), and the ones where the being is hungry:
+
+| World | Busy | Returns | With a past | While hungry | Over 40 turns apart |
+|---|---|---|---|---|---|
+| `newengine_2` | 9.6 | 6 | 0 | 4 | 0 |
+| `returning_1` | 18.4 | 6 | 0 | 3 | 0 |
+| `returning_2` | 10.4 | 12 | 2 | 6 | 2 |
+| `villages_1` | 0.1 | 88 | 4 | 8 | 56 |
+| `villages_2` | 3.6 | 72 | 0 | 12 | 0 |
+| `paper_mini_300` (older engine) | 6.4 | 94 | 0 | 4 | 18 |
+| `world_chained_tuned` (older engine) | 5.8 | 51 | 4 | 7 | 2 |
+
+No world has more than 4 returns with a past. Beings who deal with each other are family and stay together. The beings who come back after a long time are strangers, and an old memory of a stranger has nothing to say. This is the most likely reason the grades are flat: the three graded worlds had 2 such returns between them.
+
+**Why picking worlds on these numbers is fair.** Each one counts chances for the effect. None looks at what a formula picked or at a grade, so a world cannot be chosen because our formula did well in it. The rule that keeps it fair: set the bar before the run, apply it to every world, report the worlds that failed it. The bars are busy at 5 or more and at least 20 returns with a past.
+
+Other numbers of the same kind, not built yet:
+
+- **Memories held at the return.** With 10 memories anything comes back. With 100 the old one has to compete. This is the being's turns lived.
+- **How many others the being has dealt with.** More people means more memories tied to each cue, which is the hard case for links.
+- **A debt at the return.** One of the two gave more than they got back before parting. Then the old memory should change what the being does.
+
+A number that is not fair to pick on: how often a formula's linked memory was picked or graded well in that world. That is the result.
+
+One number that is a fair result, if it is fixed before looking: what a being does after a return with a past. Does it give back to the one who gave, and keep away from the one who took? It comes from the logs, needs no graders, and can be compared between a world run with links and one run without.
+
+**A model's account of a world.** Each run now ends with its numbers and a short account written by a model from the world's events: what happened, why it was busy or quiet, one setting to try next, and up to five turns to open (`make story RUNS=...`, or the button on `/world`). It costs about half a cent a world and is saved in the world's folder as `story.json`. It can be wrong. The lines on the page are the record.
