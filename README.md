@@ -96,6 +96,11 @@ make replay RUNS=try1 VARIANTS="hou chained actr returning"
 
 You do not need one, but it helps. Any coding agent that works in a folder (Cursor, Claude Code, Copilot) can run these commands, read a world and change a rule for you. [AGENTS.md](AGENTS.md) tells it what this repo is, which commands cost money and what never to commit. Open the repo in the agent and ask in plain words, for example "run a 30 turn trial with longer lives and tell me how it did".
 
+Two ways to get one for free, as of 2026-12-03. Check the pages for current limits:
+
+- **GitHub Copilot** is free for verified students through [GitHub Education](https://education.github.com/pack) and has an agent mode in VS Code.
+- **Cursor** has a free Hobby plan with a small number of agent requests a month ([pricing](https://cursor.com/pricing)).
+
 ## Grade the cards
 
 Grading needs no API key, no TerraLingua install and no recorded worlds. Tested on a fresh clone with Python 3.12 on 2026-11-24.
