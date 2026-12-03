@@ -4,13 +4,72 @@ Relational memory for agents in multi-agent simulations. Direct retrieval and as
 
 CMSC473/673 project: Andre Atkins, Ben Sadorra and Ryan Shechtman. The [course proposal](proposal/proposal.pdf) supplies the original research context. The implementation and current design describe the active experiment.
 
-## Start here
+## Where things stand (2026-12-03)
 
-- **[Team catch-up](docs/TEAM_CATCHUP.md):** thesis, worked example, mathematical distinctions, implementation, findings and remaining experiments.
-- **[Current PowerPoint](output/presentations/relational-memory-proposal-v12.pptx)** · **[PDF](output/presentations/relational-memory-proposal-v12.pdf)** · **[Slide text](output/presentations/slide-text-v12.md)** · **[Presenter guide](output/presentations/presenter-guide-v12.md)**.
-- **[Handoff](HANDOFF.md):** current files, commands and validation status.
+- **Built:** a memory engine with ten formulas (`code/hou_memory/variants.py`), a sim that runs them live, a replay that scores any formula on a recorded world for free, and a grading page.
+- **Graded:** all three of us graded cards. So far a linked memory does not beat the recent memory it replaced. The numbers are in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "First grades".
+- **Open:** no world yet is both busy and full of returns. That is a simulation tuning problem and anyone can work on it. See "Tune a world" below.
 
-The deck has 14 main slides and 7 backups. Its TerraLingua GIF plays in PowerPoint Slide Show; the PDF is static. Main slides describe the proposed experiment. The team catch-up distinguishes implemented mechanisms from untested behavioral predictions.
+## Run it yourself
+
+This takes you from a clone to your own world. Mac and Linux work as written. On Windows the grading page works as is. The sim needs WSL there, which nobody has tried yet.
+
+```bash
+git clone https://github.com/bloohunnits/human-like-agent-simulation.git
+cd human-like-agent-simulation
+make setup
+make check
+```
+
+`make setup` builds both engines, each in its own `.venv`. It takes a few minutes and about 3 GB. `make check` runs every test with no key and no cost. Both were tested on a fresh clone on 2026-12-03, with `uv` and with plain Python 3.12.
+
+A world needs a model, so put your OpenAI key in `code/terralingua/.env`. Then:
+
+```bash
+make run NAME=try1 TICKS=30
+make report RUNS=try1
+```
+
+- **Cost.** 30 turns cost about 50 cents with the default model (`gpt-5-mini`). A full 300-turn world costs $1.50 to $2.
+- **If the key is wrong or the account is empty**, the run stops before the world starts and says which.
+- **Where it lands.** The world is saved in `code/terralingua/logs_dev/logs/try1/`. Worlds are not in git, they are a few hundred MB each.
+- **Another model.** Set `MODEL_NAME`, and `OPENAI_BASE_URL` for another provider, before `make run`.
+
+## Tune a world
+
+The claim needs a world where an old memory of someone can matter. `make report` prints the two numbers that say so:
+
+| World | Busy | Returns | What it was |
+| --- | --- | --- | --- |
+| `newengine_2` | 9.6 | 6 | Scarce food, families |
+| `returning_1` | 18.4 | 6 | The same, `returning` formula |
+| `returning_2` | 10.4 | 12 | The same, `returning` formula |
+| `villages_1` | 0.1 | 88 | Two villages that part and meet on a calendar |
+| `villages_2` | 3.6 | 72 | The calendar on the scarce-food settings |
+
+- **Busy** is how many turns in 100 are a gift, a theft, a note or a child request and not a step. Under 5 the world is too quiet to grade.
+- **Returns** is how many times a being sees someone again after more than 20 turns apart.
+
+Free worlds are busy with few returns. Calendar worlds have many returns and are quiet. **The goal is one world with both: busy at 5 or more and at least 50 returns.**
+
+How to try a setting:
+
+```bash
+make run NAME=try2 TICKS=60 FLAGS="--food_spawn_rate 2 --init_agents 6"
+make run-villages NAME=try3 TICKS=60 FLAGS="--food_spawn_rate 1"
+make report RUNS="try2 try3"
+```
+
+- The settings and why each one is there are in `HOU_SIM_ARGS` and `VILLAGE_SIM_ARGS` in `code/__main__.py`. `FLAGS` changes any of them for one run.
+- The rules of the world are small Python files: families in `code/hou_memory/lineage.py`, the village calendar in `code/hou_memory/villages.py`.
+- What was tried and why it failed is in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "The villages world". The short version: beings that are set down on food never go hungry, and a world with no hunger has no gifts and no children.
+- When a world looks good, tell the team in the group chat. Its cards go on the grading list with `scripts/rescued_cards.py`.
+
+To compare formulas on a world you already ran, with no model and no cost:
+
+```bash
+make replay RUNS=try1 VARIANTS="hou chained actr returning"
+```
 
 ## Grade the cards
 
@@ -28,6 +87,7 @@ Then open http://127.0.0.1:5057/rescued and type your first name (Andre, Ben or 
 
 - The first start downloads a small language model and takes a minute or two. Wait for the line "Rescued set and judge".
 - The page shows how many cards are left and saves each answer as you go. Stop any time and start the server again later: it opens on your next card.
+- `make grade` starts the same server once `make setup` has run.
 - Your answers are saved on your own machine in `output/analysis/rescued/anchor_v4/` as `pairs_<name>.csv` and `ratings_<name>.csv`. They are not in git. When you finish, send those two files to Andre.
 - To pick up new cards later, run `git pull` and start the server again. Finished cards stay finished.
 - Do not open the page with `?admin` until you are done. That view shows which memory is which.
@@ -36,26 +96,11 @@ If everyone is on the same wifi, one person can run `.venv/bin/python code/hou_m
 
 How the list is built is in [docs/INTEGRATION.md](docs/INTEGRATION.md), under "The grading list".
 
-## Current system
+## How the memory works
 
-An observed entity can cue a linked episode even when semantic similarity plus ordinary decay leaves that episode below the retrieval cutoff. The connection has its own clock and also fades. Only memories included in the prompt rehearse; only their winning graph routes can learn.
+A being sees someone or something, and that can bring back a linked memory even when the memory has faded too far to come back on its own. The link has its own clock and fades too. Each formula in `code/hou_memory/variants.py` is one way to score that: `hou` uses no links, and `learned`, `chained`, `actr` and `returning` each use links differently. [docs/INTEGRATION.md](docs/INTEGRATION.md) explains each one and what we measured.
 
-The main conditions are `hou`, `independent`, and `learned`. The older `gated` condition remains available for design-history comparisons. ACT-R and partial reinforcement of unselected neighbors are outside the active experiment. The read-only `/audit` UI exposes scores, routes, selection decisions, state updates, the exact prompt and the resulting action.
-
-Better context and human believability remain empirical questions. The [logic audit](docs/PROPOSAL_LOGIC_AUDIT.md) identifies competing memories, crowded cues and other tradeoffs. A weighted lookup can represent the same one-hop associations; this equivalence preserves their relational information.
-
-## Reproduce the worked example
-
-After following [environment setup](docs/ASSOCIATIVE_IMPLEMENTATION.md#first-checkout-and-dependencies):
-
-```bash
-code/terralingua/.venv/bin/python scripts/pinwheel_walkthrough.py
-code/terralingua/.venv/bin/python scripts/logical_memory_audit.py
-```
-
-The Mia–pinwheel fixture includes a hunger-aware query. Under its fixed defaults, both methods retrieve the episode initially, only associative retrieval does so at ticks **33–139**, and neither does from tick 140 onward without rehearsal. These are calculated access windows, not measured human probabilities or observed approach behavior.
-
-Verification on 2026-09-28: **51 tests passed**, and a two-agent, 12-tick TerraLingua smoke passed with save/resume, local MiniLM and scripted generation. No generation API calls were made. See [validation evidence](output/analysis/validation-v12.json).
+The deck and the September write-ups describe the proposal: [team catch-up](docs/TEAM_CATCHUP.md), [PowerPoint](output/presentations/relational-memory-proposal-v12.pptx), [PDF](output/presentations/relational-memory-proposal-v12.pdf), [handoff from September](HANDOFF.md).
 
 ## Repository map
 
@@ -63,9 +108,9 @@ Verification on 2026-09-28: **51 tests passed**, and a two-agent, 12-tick TerraL
 | --- | --- |
 | `code/hou_memory/` | Retrieval engine, simulation wrapper, tests, audit UI and configs |
 | `code/terralingua/` | TerraLingua upstream submodule |
-| `code/terralingua-relational-memory/` | Fork of a newer vesion of TerraLingua |
-| `code/integration-layer/` | Server to mediate between TerraLingua and Model requests |
-| `code/memory-storage/` | Manage the databases to hold chat logs and vector embeddings |
+| `code/terralingua-relational-memory/` | Ben's fork of a newer TerraLingua. Every new world runs on it |
+| `code/integration_layer/` | Ben's proxy between TerraLingua and the model |
+| `code/memory_storage/` | Ben's databases for chat logs and vector embeddings |
 | [Implementation](docs/ASSOCIATIVE_IMPLEMENTATION.md) | Setup, run commands, defaults and integration limits |
 | [Memory design](docs/INDEPENDENT_GRAPH_MEMORY_DESIGN.md) | Equations and design history |
 | `scripts/` | Reproducible examples and logical audit |

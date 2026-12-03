@@ -63,9 +63,9 @@ def _run_model(dir_path: Path):
     try:
         # Runs through the proxy save the model that really answered
         cfg = dir_path.parent / "memory_config.json"
-        if cfg.exists() and (m := _json.load(open(cfg)).get("actor_model")):
+        if cfg.exists() and (m := _json.load(open(cfg, encoding="utf-8")).get("actor_model")):
             return m
-        p = _json.load(open(dir_path.parent / "params.json"))
+        p = _json.load(open(dir_path.parent / "params.json", encoding="utf-8"))
         return p.get("agent", {}).get("model")
     except Exception:
         return None
@@ -83,7 +83,7 @@ def _read_usage(dir_path: Path):
     # re-appends lines for replayed ticks and would double-count.
     latest = {}
     try:
-        for line in open(f):
+        for line in open(f, encoding="utf-8"):
             try:
                 row = _json.loads(line)
             except ValueError:
@@ -108,7 +108,7 @@ def _load_experiment(dir_path: Path):
     names, plans = {}, {}
     for f in dir_path.glob("*_hou_memory.json"):
         try:
-            payload = _json.load(open(f))
+            payload = _json.load(open(f, encoding="utf-8"))
             names[payload["agent_tag"]] = payload.get("agent_name", payload["agent_tag"])
             plans[payload["agent_tag"]] = payload.get("plan", "")
         except Exception:
@@ -202,7 +202,7 @@ def _sim_agents(dir_path: Path):
         tag = f.stem.replace("_hou_memory", "")
         name = tag
         try:
-            name = _json.load(open(f)).get("agent_name", tag)
+            name = _json.load(open(f, encoding="utf-8")).get("agent_name", tag)
         except Exception:
             pass
         out.append({"tag": tag, "name": name})
@@ -322,7 +322,7 @@ def api_live_audit():
         return jsonify({"error": "Select a simulation agent first."}), 400
     path = Path(directory) / f"{tag}_hou_memory.json"
     try:
-        with open(path) as f:
+        with open(path, encoding="utf-8") as f:
             snapshot = json.load(f)
     except (OSError, ValueError):
         return jsonify({"error": "Snapshot temporarily unavailable."}), 409
@@ -337,7 +337,7 @@ def api_live_audit():
     events = {}
     audit_file = Path(directory) / f"{tag}_memory_audit.jsonl"
     if audit_file.exists():
-        with open(audit_file) as f:
+        with open(audit_file, encoding="utf-8") as f:
             for line in f:
                 try:
                     row = json.loads(line)
@@ -639,7 +639,7 @@ def api_judge_meta():
     for agent_logs in {p.parent for p in TERRALINGUA_ROOT.rglob("*_memory_audit.jsonl")}:
         run_dir = agent_logs.parent
         try:  # plain decay runs have the graph off, so they never rescue anything
-            if json.loads((run_dir / "memory_config.json").read_text())["memory"]["mode"] == "hou":
+            if json.loads((run_dir / "memory_config.json").read_text(encoding="utf-8"))["memory"]["mode"] == "hou":
                 continue
         except (OSError, KeyError, ValueError):
             pass

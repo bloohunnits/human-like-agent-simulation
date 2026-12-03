@@ -495,3 +495,50 @@ Three staged worlds, none busy. What they did settle: the calendar reliably make
 Replay under another formula first puts back what the run's own formula set. So `learned` on a run made with `chained` is one step at 0.8 again, and a stock condition on a run made with `actr` gets the stock cutoff back.
 
 Known limits: the God Mode console does its own what-if scoring with the Hou kernel and has not been tried on a run made with `actr`.
+
+### First grades (2026-12-03)
+
+Andre and Ryan finished the list. Ben graded the earlier, longer list, so 5 of his 40 pair answers are on this one and he has 18 cards left, all from `returning_1` and `returning_2`.
+
+What each person said on the pair cards. "Linked" is the memory the links brought in. "Replaced" is the recent memory it pushed out.
+
+| Grader | Answered | Linked helps more | Replaced helps more | Same | Neither |
+|---|---|---|---|---|---|
+| Andre | 23 | 9 | 9 | 5 | 0 |
+| Ryan | 23 | 5 | 14 | 1 | 3 |
+| Ben | 5 | 0 | 1 | 2 | 2 |
+
+Scene by scene, taking the answer more than half the graders gave:
+
+| Of 25 scenes | |
+|---|---|
+| Replaced memory helps more | 7 |
+| Linked memory helps more | 2 |
+| Same | 2 |
+| No majority | 14 |
+
+Two scenes were not asked of Andre or Ryan, because both had graded those moments one memory at a time before. One of them has Ben's vote alone and one has no vote.
+
+By formula, linked wins against replaced wins:
+
+| Formula | Andre | Ryan |
+|---|---|---|
+| ACT-R | 7 to 4 | 4 to 8 |
+| Returning | 1 to 4 | 0 to 5 |
+| Learned | 1 to 0 | 1 to 0 |
+| Chained | 0 to 1 | 0 to 1 |
+
+What this says:
+
+- **No formula passes.** One side needs 18 of 25 scenes. The linked memory has 2. The lean is the other way.
+- **`returning` loses with both graders.** It was built to bring back an old memory of someone who returns, and the graders preferred the recent memory in 9 of its 12 answers.
+- **The graders do not agree.** Andre and Ryan gave the same answer on 9 of 23 scenes (kappa 0.09). When both picked a side, they picked the same one on 9 of 15. On the 5 single cards, no card got the same grade from all three. Over every single card in the set, alpha is about 0.
+- **Recency is easy to spot and easy to prefer.** The cards hide the ages, yet 5 of Ryan's 14 reasons for the replaced memory say it is more recent.
+- **Ben's off-list answers back the cut of 2026-12-01.** When the linked memory was a turn the card already shows, it lost 4 to 11. When it was older, it won 4 to 1.
+
+What to hold against it:
+
+- Most scenes have two votes. Ben's 18 will give every scene three and settle the 14 with no majority.
+- Low agreement means the question is not yet a steady measure. A result in either direction would need the graders to agree first.
+- Ryan graded on Windows, where the page showed dashes as junk characters. The words were the same. Fixed on 2026-12-03 by naming UTF-8 wherever the grader reads a file.
+- The scenes come from three worlds with few returns (6, 6 and 12). `make report` prints that number for any world. A world that is busy and has many returns has not been made yet.

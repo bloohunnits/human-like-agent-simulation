@@ -1,4 +1,5 @@
 import importlib
+import json
 import os
 import subprocess
 import sys
@@ -141,8 +142,23 @@ def wait_for_proxy(port: int = 9000, timeout: float = 30) -> None:
     raise RuntimeError("Proxy did not start, see logs/proxy.log")
 
 
+def check_model(log: str, port: int = 9000) -> None:
+    """One small question before the world starts. With a wrong key or an empty
+    balance the sim still runs to the end, with every being failing every turn."""
+    body = json.dumps({"model": "check", "messages": [{"role": "user", "content": 'Reply with only this JSON: {"ok": true}'}]})
+    request = urllib.request.Request(f"http://127.0.0.1:{port}/v1/chat/completions", body.encode(), {"Content-Type": "application/json"})
+    try:
+        urllib.request.urlopen(request, timeout=120)
+    except OSError:
+        said = Path(log).read_text(encoding="utf-8", errors="replace")
+        why = ("The key was refused. Put a working key in code/terralingua/.env." if "401" in said or "API key" in said
+               else "The account is out of credit: https://platform.openai.com/settings/organization/billing/" if "quota" in said or "credit" in said
+               else f"See {log}.")
+        raise SystemExit(f"The model did not answer, so no world was started. {why}")
+
+
 if __name__ == "__main__":
-    # usage: __main__.py [<exp_name> <ticks> [anchor | villages [flags]]]   (or "fork" for the fork's paper_core demo)
+    # usage: __main__.py [<exp_name> <ticks> [anchor | villages [flags] | flags]]   (or "fork" for the fork's paper_core demo)
     try:
         from dotenv import load_dotenv
         load_dotenv(TL_DIR / ".env")
@@ -160,6 +176,7 @@ if __name__ == "__main__":
 
     try:
         wait_for_proxy()
+        check_model(PROXY_LOG)
         if sys.argv[1:] == ["fork"]:
             procs.append(start(run_terralingua, TERRALINGUA_LOG))
         else:
@@ -168,8 +185,8 @@ if __name__ == "__main__":
             ticks = args[1] if len(args) > 1 else "50"
             if args[2:] == ["anchor"]:
                 procs.append(start(run_anchor_sim, TERRALINGUA_LOG, name=name, ticks=ticks))
-            else:  # flags after "villages" go to the runner, for a short trial calendar
-                extra = tuple(replace_flags(VILLAGE_SIM_ARGS, tuple(args[3:]))) if args[2:3] == ["villages"] else ()
+            else:  # flags after the turns, or after "villages", change a setting for this run only
+                extra = tuple(replace_flags(VILLAGE_SIM_ARGS, tuple(args[3:]))) if args[2:3] == ["villages"] else tuple(args[2:])
                 procs.append(start(run_hou_sim, TERRALINGUA_LOG, name=name, ticks=ticks, extra=extra))
         # Wait until the sim exits (or Ctrl+C); the proxy runs until stopped
         while procs[1].is_alive():
