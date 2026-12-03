@@ -8,7 +8,7 @@ CMSC473/673 project: Andre Atkins, Ben Sadorra and Ryan Shechtman. The [course p
 
 - **Built:** a memory engine with ten formulas (`code/hou_memory/variants.py`), a sim that runs them live, a replay that scores any formula on a recorded world for free, and a grading page.
 - **Graded:** all three of us graded cards. So far a linked memory does not beat the recent memory it replaced. The numbers are in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "First grades".
-- **Open:** no world yet is both busy and full of returns. That is a simulation tuning problem and anyone can work on it. See "Tune a world" below.
+- **Open:** no world on the newer engine is both busy and full of returns. That is a simulation tuning problem and anyone can work on it. See "Tune a world" below.
 
 ## Run it yourself
 
@@ -32,6 +32,7 @@ make report RUNS=try1
 
 - **Cost.** 30 turns cost about 50 cents with the default model (`gpt-5-mini`). A full 300-turn world costs $1.50 to $2.
 - **If the key is wrong or the account is empty**, the run stops before the world starts and says which.
+- **Read what happened.** Run `make grade` and open http://127.0.0.1:5057/world. The page shows the world in plain words: the two numbers, a table of every 20 turns, every gift, theft, note, child request, birth, death and return, and each being's life. Click a line to see what that being saw, heard, remembered and did on that turn. It reads the logs, so it is free and it works while a world is still running.
 - **Where it lands.** The world is saved in `code/terralingua/logs_dev/logs/try1/`. Worlds are not in git, they are a few hundred MB each.
 - **Another model.** Set `MODEL_NAME`, and `OPENAI_BASE_URL` for another provider, before `make run`.
 
@@ -51,6 +52,12 @@ The claim needs a world where an old memory of someone can matter. `make report`
 - **Returns** is how many times a being sees someone again after more than 20 turns apart.
 
 Free worlds are busy with few returns. Calendar worlds have many returns and are quiet. **The goal is one world with both: busy at 5 or more and at least 50 returns.**
+
+A lead: two worlds on the older engine had both. `paper_mini_300` was 6.4 busy with 94 returns and `world_chained_tuned` was 5.8 with 51. Their beings lived 300 turns around one food area. Ours live 100 turns around two. Nobody has tried long lives on the newer engine yet:
+
+```bash
+make run NAME=longlife1 TICKS=120 FLAGS="--agent_lifespan 300"
+```
 
 How to try a setting:
 
@@ -87,7 +94,7 @@ Then open http://127.0.0.1:5057/rescued and type your first name (Andre, Ben or 
 
 - The first start downloads a small language model and takes a minute or two. Wait for the line "Rescued set and judge".
 - The page shows how many cards are left and saves each answer as you go. Stop any time and start the server again later: it opens on your next card.
-- `make grade` starts the same server once `make setup` has run.
+- `make grade` starts the same server once `make setup` has run. The same server has the page that reads a world, at `/world`.
 - Your answers are saved on your own machine in `output/analysis/rescued/anchor_v4/` as `pairs_<name>.csv` and `ratings_<name>.csv`. They are not in git. When you finish, send those two files to Andre.
 - To pick up new cards later, run `git pull` and start the server again. Finished cards stay finished.
 - Do not open the page with `?admin` until you are done. That view shows which memory is which.

@@ -542,3 +542,9 @@ What to hold against it:
 - Low agreement means the question is not yet a steady measure. A result in either direction would need the graders to agree first.
 - Ryan graded on Windows, where the page showed dashes as junk characters. The words were the same. Fixed on 2026-12-03 by naming UTF-8 wherever the grader reads a file.
 - The scenes come from three worlds with few returns (6, 6 and 12). `make report` prints that number for any world. A world that is busy and has many returns has not been made yet.
+
+### Reading a world without digging through logs (2026-12-03)
+
+`code/hou_memory/world.py` turns a recorded world into plain facts, and the page at `/world` shows them (`make grade`, then http://127.0.0.1:5057/world). It has the busy and returns numbers, a table of every 20 turns (beings alive, share hungry, gifts, takes, notes, child requests, births, deaths, returns), a line for every turn that was not a step, and each being's life. Clicking a line opens that being's turn: what it saw and heard, what came to mind and whether a link brought it, what it did and said. `make report` prints the headline numbers from the same code. It reads the step logs only, so a 300-turn world loads in under a second, and it works on both engines and on a world that is still running.
+
+The first thing it turned up: two older-engine worlds had both of the things we want. `paper_mini_300` was 6.4 busy with 94 returns and `world_chained_tuned` was 5.8 with 51. Their beings lived 300 turns around one food area. The newer-engine worlds give beings 100 turns around two areas and have 6 to 12 returns. Long lives on the newer engine have not been run.

@@ -627,6 +627,27 @@ def _json_error(exc, code=400):
     return jsonify({"error": str(exc)}), code
 
 
+@app.route("/world")
+def world_page():
+    return send_from_directory("static", "world.html")
+
+
+@app.route("/api/world")
+def api_world():
+    """A recorded world in plain facts, or the list of worlds when none is named."""
+    import world
+    names = world.worlds()
+    run = request.args.get("run")
+    if run not in names:
+        return jsonify({"worlds": names})
+    try:
+        if request.args.get("tag"):
+            return jsonify(world.turn(world.LOGS / run, request.args["tag"], request.args.get("turn", type=int)))
+        return jsonify({"worlds": names, **world.read(world.LOGS / run)})
+    except (ValueError, OSError) as e:
+        return _json_error(e)
+
+
 @app.route("/judge")
 @app.route("/rescued")
 def judge_page():
@@ -778,7 +799,8 @@ if __name__ == "__main__":
         EXTRA_EXPERIMENTS.append(directory)
     _init_state()
     print(f"\nSimulation audit: http://127.0.0.1:{args.port}/audit")
-    print(f"Rescued set and judge: http://127.0.0.1:{args.port}/rescued\n")
+    print(f"Rescued set and judge: http://127.0.0.1:{args.port}/rescued")
+    print(f"Read a world: http://127.0.0.1:{args.port}/world\n")
     # threaded=False: STATE is a plain dict shared by every request, and it
     # also keeps two graders from saving over each other's ratings file
     app.run(host=args.host, port=args.port, debug=False, threaded=False)
