@@ -33,9 +33,9 @@ run-villages: code/__main__.py
 # How a recorded world did: busy enough to grade, how many returns, what it cost.
 # make report RUNS="try1 returning_2"
 report:
-	cd scripts && ../code/terralingua/.venv/bin/python world_report.py $(RUNS)
+	cd code/hou_memory && ../terralingua/.venv/bin/python world.py $(RUNS)
 
-# The grading page, at http://127.0.0.1:5057/rescued
+# The pages: what happened in a world at http://127.0.0.1:5057/world, grading at /rescued
 grade:
 	$(PYTHON) code/hou_memory/webapp.py
 
