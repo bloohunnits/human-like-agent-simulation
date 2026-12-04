@@ -48,6 +48,23 @@ results:
 story:
 	cd code/hou_memory && ../terralingua/.venv/bin/python world.py $(RUNS) --story
 
+# Recorded worlds are too big for git, so they are kept on the repo's "worlds" release, one file each.
+# Get some: make worlds RUNS="returning_2 villages_2"   (the names are in docs/WORLD_LOG.md)
+WORLDS_DIR = code/terralingua/logs_dev/logs
+WORLDS_URL = https://github.com/bloohunnits/human-like-agent-simulation/releases/download/worlds
+worlds:
+	mkdir -p $(WORLDS_DIR)
+	for w in $(RUNS); do test -d $(WORLDS_DIR)/$$w && { echo "$$w is already here"; continue; }; \
+	  curl -fL --progress-bar $(WORLDS_URL)/$$w.tar.gz | tar -xz -C $(WORLDS_DIR) || exit 1; echo "$$w is in $(WORLDS_DIR)/$$w"; done
+
+# Put a world you ran where the team can get it: make share RUNS=deal1   (needs the gh command, signed in)
+# Leaves out the resume checkpoints. Refuses a name that is already taken. The packed file stays in logs/.
+share:
+	mkdir -p logs
+	for w in $(RUNS); do \
+	  COPYFILE_DISABLE=1 tar --exclude='*.pkl' --exclude='*.pkl.tmp' -czf logs/$$w.tar.gz -C $(WORLDS_DIR) $$w && \
+	  gh release upload worlds logs/$$w.tar.gz -R bloohunnits/human-like-agent-simulation || exit 1; done
+
 # The pages: what happened in a world at http://127.0.0.1:5057/world, grading at /rescued
 grade:
 	$(PYTHON) code/hou_memory/webapp.py
