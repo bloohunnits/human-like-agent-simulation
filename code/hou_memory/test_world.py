@@ -56,6 +56,19 @@ class WorldTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             world.turn(self.run, "being1", 5)
 
+    def test_what_came_to_mind_is_read_from_the_memory_file_when_the_record_has_no_text(self):
+        logs = self.run / "agent_logs"
+        (logs / "being0_hou_memory.json").write_text(json.dumps({"memories": [
+            {"memory_id": "m1", "text": 'Chose action move: {"direction": "up"}. Nearby: Ben.', "t_created": 0},
+            {"memory_id": "m2", "text": "Not this one, the record has its own.", "t_created": 29}]}), encoding="utf-8")
+        record = {"schema_version": 1, "event_id": "being0:retrieval:31", "tick": 31, "selected": ["m1"], "solo_selected": ["m2"],
+                  "rows": [{"id": "m1", "routes": []}, {"id": "m2", "routes": [], "text": 'Chose action move: {"direction": "down"}. Nearby: Cleo.'}]}
+        (logs / "being0_memory_audit.jsonl").write_text(json.dumps(record) + "\n", encoding="utf-8")
+        mind = world.turn(self.run, "being0", 31)["mind"]
+        self.assertEqual([(m["how"], m["ago"]) for m in mind], [("came to mind through a link", 31), ("pushed out by a linked memory", 2)])
+        self.assertIn("(Ben is nearby.)", mind[0]["lines"])
+        self.assertIn("(Cleo is nearby.)", mind[1]["lines"])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -5,7 +5,7 @@ import unittest
 from unittest import mock
 
 from associative_memory import MEMORY_CONDITIONS, MemoryConfig
-from audit_log import slim
+from audit_log import slim, with_text
 from replay import replay_agent
 from test_replay import live_session
 
@@ -34,6 +34,14 @@ class SlimTest(unittest.TestCase):
                     self.assertEqual(saved["routes"], full["routes"][:1])
                     trimmed += len(full["routes"]) > 1
         self.assertGreater(trimmed, 0, "the session should have memories with more than one path")
+
+    def test_text_is_left_to_the_memory_file_and_can_be_put_back(self):
+        for line in self.lines:
+            saved = slim(line)
+            self.assertFalse(any("text" in r for r in saved["rows"]))
+            self.assertEqual([r["text"] for r in with_text(saved, self.memories)["rows"]], [r["text"] for r in line["rows"]])
+            known = {r["id"] for r in line["rows"][:1]}
+            self.assertEqual(["text" in r for r in slim(line, known)["rows"]], [False] + [True] * (len(line["rows"]) - 1) if line["rows"] else [])
 
     def test_the_engine_record_is_not_changed(self):
         before = json.dumps(self.lines)

@@ -11,7 +11,7 @@ from unittest.mock import patch
 import numpy as np
 
 from associative_memory import MemoryConfig
-from audit_log import slim
+from audit_log import slim, with_text
 from entity_tags import extract_entities
 from memory_agent import HouMemoryAgent
 from variants import VARIANTS
@@ -228,6 +228,21 @@ class AgentTests(unittest.TestCase):
             self.assertEqual(client.get('/api/live_audit?agent=../../x').status_code,400)
             with client.get('/audit') as response:
                 self.assertEqual(response.status_code,200)
+
+    def test_audit_endpoint_shows_an_earlier_turn_with_its_text(self):
+        import webapp
+        agent = self.agent()
+        agent.memory_engine.add('Omar showed me the berry patch.', 0, {'entities':{'places':['well']}})
+        self.run_step(agent)
+        first = json.loads(json.dumps(agent.memory_engine.last_event, default=str))
+        self.run_step(agent, tick=101)
+        self.assertNotIn('text', json.loads(agent._audit_path().read_text().splitlines()[0])['rows'][0])
+        with patch.dict(webapp.STATE, {'experiment_dir':agent.logger.log_dir,
+                                      'stores':{'being0':agent.hou_store}, 'tag':'being0'}, clear=True):
+            trace = webapp.app.test_client().get('/api/live_audit?tick=100').get_json()['trace']
+        self.assertEqual(trace, json.loads(json.dumps(with_text(slim(first), agent.hou_store.to_dicts()))))
+        self.assertEqual([r['text'] for r in trace['rows']], [r['text'] for r in first['rows']])
+        self.assertTrue(all(r['text'] for r in trace['rows']))
 
 
 if __name__ == '__main__':

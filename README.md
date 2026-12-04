@@ -36,7 +36,7 @@ make report RUNS=try1
 - **Cost.** 30 turns cost about 50 cents with the default model (`gpt-5-mini`). A full 300-turn world costs $1.50 to $2.
 - **If the key is wrong or the account is empty**, the run stops before the world starts and says which.
 - **Read what happened.** Run `make grade` and open http://127.0.0.1:5057/world. The page shows the world in plain words: the two numbers, a table of every 20 turns, every gift, theft, note, child request, birth, death and return, and each being's life. Click a line to see what that being saw, heard, remembered and did on that turn. It reads the logs, so it is free and it works while a world is still running.
-- **Where it lands.** The world is saved in `code/terralingua/logs_dev/logs/try1/`. Worlds are not in git, they are a few hundred MB each. `make share RUNS=try1` puts yours where the team can get it, and `make worlds RUNS=returning_2` gets one of ours.
+- **Where it lands.** The world is saved in `code/terralingua/logs_dev/logs/try1/`. Worlds are not in git, they are tens to a few hundred MB each. `make share RUNS=try1` puts yours where the team can get it, and `make worlds RUNS=returning_2` gets one of ours.
 - **Another model.** Set `MODEL_NAME`, and `OPENAI_BASE_URL` for another provider, before `make run`.
 
 ## Tune a world

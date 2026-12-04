@@ -16,6 +16,7 @@ from pathlib import Path
 
 from flask import Flask, jsonify, request, send_file, send_from_directory
 
+from audit_log import with_text
 from embedder import SBERTEmbedder
 from explore import (
     DEFAULT_G0,
@@ -348,6 +349,8 @@ def api_live_audit():
     if latest:
         events[latest_tick] = latest  # atomic snapshot is authoritative
     trace = events.get(tick)
+    if trace:
+        trace = with_text(trace, snapshot.get("memories"))  # a saved record leaves the text to the memory file
     prompt = trace.get("agent_step") if trace else None
     return jsonify({"agent": snapshot["agent_name"], "config": engine["config"],
                     "ticks": sorted(events), "trace": trace, "agent_step": prompt,

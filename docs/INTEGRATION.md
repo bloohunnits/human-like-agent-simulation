@@ -161,6 +161,42 @@ The window size is a launch knob: `--max_history N` (default 1). It cannot be a 
 
 Needs Python 3.13, ffmpeg, and an OpenAI key in `code/terralingua/.env`. Logs and memory dumps land under `logs_myrun/logs/myrun/agent_logs/`, and the console picks up new runs automatically.
 
+### What a world saves (2026-12-04)
+
+Each turn the engine makes a record of what it did for one being: every memory it holds, its scores, its text and every link path that reaches it. Until 2026-12-04 the whole record was saved to `<tag>_memory_audit.jsonl` every turn. That file was 90 in 100 of a world, and it grows with the square of how long a being lives. The 30 worlds came to 6.8 GB.
+
+Measured on those worlds, 60 to 84 in 100 of a newer-engine world was link paths, and no tool reads most of them. Another 8 to 22 in 100 was memory text saved again every turn. What is saved now (`code/hou_memory/audit_log.py`):
+
+- **Every memory and every score, as before.** Nothing is rounded, because replay must reproduce the recorded picks exactly.
+- **All link paths for a memory that came to mind,** with links or without. The card builder reads these.
+- **The strongest link path for any other memory.** The audit page shows it.
+- **No memory text.** It is in the being's memory file, `<tag>_hou_memory.json`, which is written every turn. The world page and the audit page read it from there.
+
+The engine and what a being recalls are not touched. The record is trimmed only when it is saved. `make run NAME=x FULL_AUDIT=1` saves it whole.
+
+| World | Before | Now |
+| --- | --- | --- |
+| `villages_1` | 931 MB | 195 MB |
+| `villages_2` | 585 MB | 108 MB |
+| `newengine_2` | 555 MB | 136 MB |
+| `returning_2` | 348 MB | 111 MB |
+| `paper_mini_300` (older engine) | 727 MB | 259 MB |
+| `world_chained_tuned` (older engine) | 204 MB | 158 MB |
+
+Older-engine worlds gain less. Their links go one step, so they have few paths, and what is left is mostly scores.
+
+`python scripts/slim_world.py <world folder> <new folder>` makes a slim copy of a world recorded before the change. Every tool reads both kinds. `make worlds` downloads the slim copies (543 MB packed, 3.4 GB unpacked, down from 825 MB and 6.8 GB). `make worlds WORLDS_TAG=worlds` downloads the worlds as first recorded.
+
+How it was checked, with no model:
+
+- **All 30 worlds, every turn of every being:** 42,034 saved turns and 3.49 million memory rows compared with the originals. Every field a tool reads is the same, and every text left out is in the memory file.
+- **Replay of four formulas** (`hou`, `chained`, `actr`, `returning`) on four worlds. The recorded picks are reproduced on all 6,099 turns, and each formula picks the same memories from the slim copy as from the original.
+- **The grading set rebuilt** from the originals and from the slim copies. `cards.jsonl` and `moments.json` are the same bytes as the set in the repo, all 330 cards.
+- **The world page:** every number for all 30 worlds and about 1,100 opened turns are the same.
+- **The audit page:** what it draws is the same on 3,382 turns.
+- **`make ages`, `make grades`, Ryan's log tool and Ben's store check** give the same output on four worlds.
+- **A live world on each engine with a stand-in model.** What was saved equals the trimmed form of the engine's record on every turn, replay reproduces its picks, and a stopped world resumes.
+
 ## Replaying the memory math
 
 `code/hou_memory/replay.py` feeds a recorded run back through the memory engine under any condition, with no TerraLingua, no embedder and no model. Each audit line already holds every memory's similarity to the cue, and similarity does not depend on the condition. See `docs/MEMORY_REPLAY_BRIEF.md`.

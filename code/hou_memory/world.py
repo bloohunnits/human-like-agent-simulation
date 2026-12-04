@@ -25,6 +25,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 import judging
+from audit_log import with_text
 
 LOGS = judging.ROOT / "code/terralingua/logs_dev/logs"
 AWAY = 20      # turns apart before seeing someone again counts as a return
@@ -252,11 +253,12 @@ def turn(run_dir: Path, tag: str, tick: int) -> dict:
     heard = _literal(obs.get("incoming_broadcasts") or obs.get("message"), {})
     heard = [f'{k}: "{str(v).strip()}"' for k, v in heard.items()] if isinstance(heard, dict) else [str(heard)]
     mind = []
-    created = {m.get("memory_id"): m.get("t_created") for m in _json(logs / f"{tag}_hou_memory.json", {}).get("memories", [])}
+    memories = _json(logs / f"{tag}_hou_memory.json", {}).get("memories", [])
+    created = {m.get("memory_id"): m.get("t_created") for m in memories}
     for line in _json_lines(logs / f"{tag}_memory_audit.jsonl"):
         if f'"tick": {tick},' not in line[:400]:
             continue
-        audit = json.loads(line)
+        audit = with_text(json.loads(line), memories)
         rows, solo, picked = {r["id"]: r for r in audit.get("rows", [])}, set(audit.get("solo_selected", [])), audit.get("selected", [])
         for mem_id in picked + [i for i in audit.get("solo_selected", []) if i not in picked]:
             age = tick - created[mem_id] if created.get(mem_id) is not None else None

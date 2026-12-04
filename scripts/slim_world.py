@@ -28,9 +28,16 @@ def slim_world(src: Path, dest: Path) -> tuple[int, int]:
             shutil.copy2(path, out)
             continue
         before += path.stat().st_size
+        dump = path.with_name(path.name.replace("_memory_audit.jsonl", "_hou_memory.json"))
+        texts = {m["memory_id"]: m["text"] for m in json.loads(dump.read_text(encoding="utf-8")).get("memories", [])} if dump.exists() else {}
         with open(path, encoding="utf-8") as lines, open(out, "w", encoding="utf-8") as saved:
             for line in lines:
-                saved.write(json.dumps(slim(json.loads(line)), allow_nan=False) + "\n" if line.strip() else line)
+                if not line.strip():
+                    saved.write(line)
+                    continue
+                event = json.loads(line)
+                same = {r["id"] for r in event.get("rows", []) if texts.get(r["id"]) == r.get("text")}
+                saved.write(json.dumps(slim(event, same), allow_nan=False) + "\n")
         after += out.stat().st_size
     return before, after
 
