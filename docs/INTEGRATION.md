@@ -193,7 +193,7 @@ How it was checked, with no model:
 - **Replay of four formulas** (`hou`, `chained`, `actr`, `returning`) on four worlds. The recorded picks are reproduced on all 6,099 turns, and each formula picks the same memories from the slim copy as from the original.
 - **The grading set rebuilt** from the originals and from the slim copies. `cards.jsonl` and `moments.json` are the same bytes as the set in the repo, all 330 cards.
 - **The world page:** every number for all 30 worlds and about 1,100 opened turns are the same.
-- **The audit page:** what it draws is the same on 3,382 turns.
+- **The audit page:** the table it draws is the same on 3,382 turns. The one thing you can see change is the raw record folded at the bottom of that page. It lists the other link paths only for a memory that came to mind.
 - **`make ages`, `make grades`, Ryan's log tool and Ben's store check** give the same output on four worlds.
 - **A live world on each engine with a stand-in model.** What was saved equals the trimmed form of the engine's record on every turn, replay reproduces its picks, and a stopped world resumes.
 
