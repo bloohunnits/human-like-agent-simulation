@@ -585,7 +585,7 @@ The ranges are across `newengine_2`, `returning_2` and `villages_1`. Two clocks 
 | `paper_mini_300` (older engine) | 6.4 | 94 | 0 | 4 | 18 |
 | `world_chained_tuned` (older engine) | 5.8 | 51 | 4 | 7 | 2 |
 
-No world has more than 4 returns with a past. Beings who deal with each other are family and stay together. The beings who come back after a long time are strangers, and an old memory of a stranger has nothing to say. This is the most likely reason the grades are flat: the three graded worlds had 2 such returns between them.
+No busy world has more than 4 returns with a past. Measured on all 30 worlds on 2026-12-04, 27 have none and one quiet older world, `world_hou_fixes`, has 26 (two pairs who traded gifts early and kept meeting around one food area). See [WORLD_LOG.md](WORLD_LOG.md). Beings who deal with each other are family and stay together. The beings who come back after a long time are strangers, and an old memory of a stranger has nothing to say. This is the most likely reason the grades are flat: the three graded worlds had 2 such returns between them.
 
 **Why picking worlds on these numbers is fair.** Each one counts chances for the effect. None looks at what a formula picked or at a grade, so a world cannot be chosen because our formula did well in it. The rule that keeps it fair: set the bar before the run, apply it to every world, report the worlds that failed it. The bars are busy at 5 or more and at least 20 returns with a past.
 

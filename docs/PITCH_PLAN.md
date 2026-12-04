@@ -11,7 +11,7 @@ People are reminded of an old moment when they see the person it was about. LLM 
 1. **A working engine.** Ten memory formulas, from no links to ACT-R, all runnable live and all replayable on a recorded world for free.
 2. **A working instrument.** A blind grading page, a list built so nobody grades a card that cannot test the claim, and three graders.
 3. **A measured answer so far: no.** On 25 scenes the linked memory won 2, the recent memory it replaced won 7, and graders split on 14.
-4. **We know why.** The worlds almost never produce the situation the claim is about. A world has 6 to 94 returns, and at most 4 of them are between beings who ever dealt with each other. An old memory of a stranger has nothing to say.
+4. **We know why.** The worlds almost never produce the situation the claim is about. A busy world has 6 to 94 returns, and at most 4 of them are between beings who ever dealt with each other. Of all 30 worlds, 27 have none. An old memory of a stranger has nothing to say.
 5. **We know what the test has to be.** A world with returns between beings with a past, picked by numbers that do not look at the result.
 
 That is a real result. It is a negative finding with a diagnosis and a design for the next test. Present it that way. Do not present it as a win.
