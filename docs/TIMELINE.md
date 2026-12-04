@@ -1,6 +1,6 @@
 # What we tried and what happened
 
-One row per step, in order. Dates are from the repo history. The numbers and how they were measured are in [INTEGRATION.md](INTEGRATION.md).
+One row per step, in order. Dates are from the repo history. The long version, with every world and every change, is [WORLD_LOG.md](WORLD_LOG.md). The numbers and how they were measured are in [INTEGRATION.md](INTEGRATION.md).
 
 ## At a glance
 
@@ -85,7 +85,7 @@ One row per step, in order. Dates are from the repo history. The numbers and how
 ### 11. Dec 3. Asked why
 
 - **Tried:** count reunions between two beings with a past (one gave to, took from or asked the other for a child before they parted). Measure how long a memory lasts.
-- **Result:** every world has 0 to 4 of them. Beings who deal with each other stay together, and the ones who come back are strangers. A memory loses its place among the three that come to mind after about 10 turns and fades under the cutoff after 40 to 60.
+- **Result:** no busy world has more than 4 of them, and 27 of our 30 worlds have none. Beings who deal with each other stay together, and the ones who come back are strangers. A memory loses its place among the three that come to mind after about 10 turns and fades under the cutoff after 40 to 60.
 - **Also built:** one-command setup for teammates, a key check before a run, a page that reads a world in plain words and a model's short account of each run.
 
 ### 12. Next

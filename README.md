@@ -10,7 +10,7 @@ CMSC473/673 project: Andre Atkins, Ben Sadorra and Ryan Shechtman. The [course p
 - **Graded:** all three of us graded cards. So far a linked memory does not beat the recent memory it replaced. The numbers are in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "First grades".
 - **Why:** the worlds give the claim almost no chance. Beings who come back after a long time are strangers. At most 4 returns in a world are between beings with a past.
 - **Open:** a world that is busy and has returns between beings with a past. That is a simulation tuning problem and anyone can work on it. See "Tune a world" below.
-- **What we tried so far:** every step and its result, in order, is in [docs/TIMELINE.md](docs/TIMELINE.md).
+- **What we tried so far:** every step and its result, in order, is in [docs/TIMELINE.md](docs/TIMELINE.md). Every world, every change to the simulation and what we learned is in [docs/WORLD_LOG.md](docs/WORLD_LOG.md).
 - **The final talk:** the plan is in [docs/PITCH_PLAN.md](docs/PITCH_PLAN.md).
 
 ## Run it yourself
@@ -55,7 +55,7 @@ The claim needs a world where an old memory of someone can matter. `make report`
 - **Returns** is how many times a being sees someone again after more than 20 turns apart.
 - **Returns with a past** is how many of those are between two beings where one gave to, took from or asked the other for a child before they parted. Only these give an old memory something to say.
 
-That last column is the finding. Beings who deal with each other stay together, and the beings who come back are strangers. **The goal is a world that is busy at 5 or more with at least 20 returns with a past.** No world has more than 4.
+That last column is the finding. Beings who deal with each other stay together, and the beings who come back are strangers. **The goal is a world that is busy at 5 or more with at least 20 returns with a past.** No busy world has more than 4. One quiet older world has 26, see [docs/WORLD_LOG.md](docs/WORLD_LOG.md).
 
 These numbers are fair to pick a world on. They count chances for an old memory to matter. They never look at which formula won or at a grade, and the bars were set before the world was run.
 
