@@ -2,6 +2,8 @@
 
 This is the long version. The one-page version is [TIMELINE.md](TIMELINE.md). The memory formulas and the grading rules are explained in [INTEGRATION.md](INTEGRATION.md).
 
+All 30 worlds can be downloaded. `make worlds RUNS="returning_2 villages_2"` puts them where `make report` and the world page look.
+
 Every number in the world tables was measured again on 2026-12-04 with the same code (`make report`) on all 30 worlds still on disk. Numbers quoted from a run that was later deleted come from the notes written the day it ran.
 
 ## How to read the numbers
