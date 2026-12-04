@@ -49,7 +49,7 @@ The claim needs a world where an old memory of someone can matter. `make report`
 | `returning_1` | 18.4 | 6 | 0 | The same, `returning` formula |
 | `returning_2` | 10.4 | 12 | 2 | The same, `returning` formula |
 | `villages_1` | 0.1 | 88 | 4 | Two villages that part and meet on a calendar |
-| `villages_2` | 3.6 | 72 | 0 | The calendar on the scarce-food settings |
+| `sectors_1` | not run yet | not run yet | Walled Feast and Famine sectors, and a move every 30 turns |
 
 - **Busy** is how many turns in 100 are a gift, a theft, a note or a child request and not a step. Under 5 the world is too quiet to grade.
 - **Returns** is how many times a being sees someone again after more than 20 turns apart.

@@ -528,6 +528,22 @@ It is under the bar of 5, so it is quiet and off the list. Hunger came back, and
 
 Three staged worlds, none busy. What they did settle: the calendar reliably makes beings part and return (88 and 72 returns against 14 in two unstaged worlds), and at those returns the formulas other than ACT-R almost never bring the old memory back.
 
+### The sectors world (2026-12-03)
+
+`make run-sectors NAME=sectors_1 TICKS=300` runs the same engine and memory with the rule set `code/hou_memory/sectors.py`. It keeps the calendar that made the villages worlds return, and is built to fix what made them quiet. The plan it follows is `feast_or_famine_sectors_scenario_specification.md`.
+
+- **Walled sectors.** A 32 by 32 map with a wall around the edge and between 2 sectors (4 with `{"sectors":4}`). Nobody walks or sees through a wall, and the map does not wrap, so beings stay apart until the world moves them. This fixes the stray beings of `villages_1`.
+- **Feast and Famine.** Food grows about 2 pieces a turn in a Feast sector and 0.25 in a Famine one, never under a being. Beings are not set down on food. This is meant to bring back the hunger, and with it the gifts and thefts, that `villages_1` lacked.
+- **A move every 30 turns.** Five turns before, the world looks at who is in sight of whom and sends such pairs to different sectors, keeping the sectors even. Each being is told where it goes, and set down out of sight of the others, so returns come one at a time and not in a crowd of 9 as in `villages_2`.
+- **Long lives.** About 275 turns, staggered, and at most 16 beings, so the same beings outlast several moves and the world does not empty from old age as `villages_2` did.
+- **Landmarks.** Each sector has a fixed artifact at its centre (a well, a cairn, ...) for memories of a place to link to.
+- **Notes.** On the first turn, a note gives the sector, the walls and the schedule. Then a note at the warning, one on arrival, and one below 20 energy, as in villages.
+
+The settings are `SECTOR_SIM_ARGS` in `code/__main__.py`. Walls that stop sight need the world itself, so `sectors.world_class` gives a grid world that `run_hou_new_engine.py` uses in place of the engine's own. `code/hou_memory/test_sectors.py` runs the rules on the real engine with no model: beings that only go for the nearest food mostly survive 300 turns (at least 8 of 10), and they meet again after more than 20 turns apart at least 50 times. On a 48 by 48 map they met again only 10 to 18 times, which is why the map is 32. The choices made in building it are listed in `things_to_review.md`.
+
+**What `sectors_1` showed.** Not run with a model yet. The results go here: busy and returns from `make report`, being-turns, births and deaths, who was alive at each move, and the replay of each formula at the returns.
+
+
 Replay under another formula first puts back what the run's own formula set. So `learned` on a run made with `chained` is one step at 0.8 again, and a stock condition on a run made with `actr` gets the stock cutoff back.
 
 Known limits: the God Mode console does its own what-if scoring with the Hou kernel and has not been tried on a run made with `actr`.
