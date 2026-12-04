@@ -23,6 +23,7 @@ check:
 # Proxy plus our memory runner on the newer engine: make run NAME=world7 TICKS=300
 # CONDITION=actr runs a formula from code/hou_memory/variants.py in place of chained
 # FLAGS changes a setting for this run only: make run NAME=try1 TICKS=50 FLAGS="--food_spawn_rate 2 --init_agents 6"
+# FULL_AUDIT=1 saves every link path of every memory on every turn, as worlds did before 2026-12-04. Several times the size.
 run: code/__main__.py
 	MEMORY_CONDITION=$(CONDITION) $(PYTHON) $< $(NAME) $(TICKS) $(FLAGS)
 
@@ -48,10 +49,12 @@ results:
 story:
 	cd code/hou_memory && ../terralingua/.venv/bin/python world.py $(RUNS) --story
 
-# Recorded worlds are too big for git, so they are kept on the repo's "worlds" release, one file each.
+# Recorded worlds are too big for git, so they are kept on the repo's "worlds-slim" release, one file each.
+# The 30 worlds as first recorded, with every link path saved, are on the "worlds" release: make worlds WORLDS_TAG=worlds
 # Get some: make worlds RUNS="returning_2 villages_2"   (the names are in docs/WORLD_LOG.md)
 WORLDS_DIR = code/terralingua/logs_dev/logs
-WORLDS_URL = https://github.com/bloohunnits/human-like-agent-simulation/releases/download/worlds
+WORLDS_TAG = worlds-slim
+WORLDS_URL = https://github.com/bloohunnits/human-like-agent-simulation/releases/download/$(WORLDS_TAG)
 worlds:
 	mkdir -p $(WORLDS_DIR)
 	for w in $(RUNS); do test -d $(WORLDS_DIR)/$$w && { echo "$$w is already here"; continue; }; \
@@ -63,7 +66,7 @@ share:
 	mkdir -p logs
 	for w in $(RUNS); do \
 	  COPYFILE_DISABLE=1 tar --exclude='*.pkl' --exclude='*.pkl.tmp' -czf logs/$$w.tar.gz -C $(WORLDS_DIR) $$w && \
-	  gh release upload worlds logs/$$w.tar.gz -R bloohunnits/human-like-agent-simulation || exit 1; done
+	  gh release upload $(WORLDS_TAG) logs/$$w.tar.gz -R bloohunnits/human-like-agent-simulation || exit 1; done
 
 # The pages: what happened in a world at http://127.0.0.1:5057/world, grading at /rescued
 grade:

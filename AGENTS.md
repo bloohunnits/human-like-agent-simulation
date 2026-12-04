@@ -15,7 +15,7 @@ A class project on memory for simulated beings. Beings live in a small survival 
 | `make run NAME=x TICKS=30` | Runs a world. Ends with its numbers and a short account of what happened | About 50 cents for 30 turns, $1.50 to $2 for 300 |
 | `make run ... FLAGS="--food_spawn_rate 2"` | The same with a setting changed for this run | Same |
 | `make run-villages NAME=x TICKS=60` | A world where two villages part and meet on a calendar | Same |
-| `make worlds RUNS="x y"` | Download worlds the team already ran (about 10 to 100 MB each) | Free |
+| `make worlds RUNS="x y"` | Download worlds the team already ran (about 5 to 45 MB each) | Free |
 | `make report RUNS="x y"` | How recorded worlds did: busy, returns, returns with a past, cost | Free |
 | `make story RUNS=x` | The report plus a model's account of what happened | About a cent a world |
 | `make replay RUNS=x VARIANTS="hou actr returning"` | Scores other memory formulas on a recorded world | Free |
@@ -30,6 +30,7 @@ A class project on memory for simulated beings. Beings live in a small survival 
 - `code/hou_memory/world.py`: reads a recorded world into plain facts. `judging.py`: the grading list and results.
 - `code/hou_memory/webapp.py` and `static/`: the pages.
 - `scripts/rescued_cards.py`: builds grading cards from recorded worlds.
+- `code/hou_memory/audit_log.py`: what is saved of a being's memory record each turn. Tools read these files, so check `docs/INTEGRATION.md` "What a world saves" before changing it.
 - `code/terralingua/logs_dev/logs/<name>/`: recorded worlds. Not in git. `make worlds RUNS=name` gets one the team ran, `make share RUNS=name` uploads one you ran.
 - `docs/INTEGRATION.md`: the lab notebook. Every finding with its date. `docs/PITCH_PLAN.md`: the plan for the final talk.
 

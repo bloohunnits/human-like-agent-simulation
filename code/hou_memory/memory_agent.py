@@ -31,6 +31,7 @@ from embedder import SBERTEmbedder  # noqa: E402
 from hou_memory import HouMemoryStore  # noqa: E402
 from associative_memory import AssociativeMemory, MemoryConfig  # noqa: E402
 from entity_tags import extract_entities, heard  # noqa: E402
+from audit_log import slim  # noqa: E402
 
 
 # Plain human names, so memories read "Took 20 energy from Ben" instead of
@@ -204,7 +205,7 @@ class HouMemoryAgent(LLMAgent):
         # against old same-tick log records after a checkpoint replay.
         trace["agent_step"] = self.logger.data_dict[str(time)]
         with open(self._audit_path(), "a") as f:
-            f.write(json.dumps(trace, allow_nan=False, default=str) + "\n")
+            f.write(json.dumps(slim(trace), allow_nan=False, default=str) + "\n")
         self._dump_hou_memory()  # written every tick, not just at close() - a
         # killed/crashed run still leaves a real, loadable snapshot for explore.py
         return action
