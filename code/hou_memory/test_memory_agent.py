@@ -2,6 +2,7 @@
 import copy
 import json
 import math
+import os
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,6 +11,7 @@ from unittest.mock import patch
 import numpy as np
 
 from associative_memory import MemoryConfig
+from audit_log import slim
 from entity_tags import extract_entities
 from memory_agent import HouMemoryAgent
 from variants import VARIANTS
@@ -126,6 +128,22 @@ class AgentTests(unittest.TestCase):
         self.run_step(agent, client=client)
         self.assertEqual(len(client.prompts),1)
         self.assertEqual(agent._memory_payload(),state)
+
+    def test_the_saved_record_is_the_slim_form_and_full_audit_saves_it_whole(self):
+        for full in (False, True):
+            agent = self.agent()
+            for i in range(4):
+                agent.memory_engine.add(f'Ben and Omar met at the well, time {i}.', i, {'entities': {'people': ['Ben'], 'places': ['well']}})
+            with patch.dict(os.environ, {'FULL_AUDIT': '1'} if full else {}):
+                if not full:
+                    os.environ.pop('FULL_AUDIT', None)
+                self.run_step(agent)
+            saved = json.loads(agent._audit_path().read_text().splitlines()[-1])
+            event = json.loads(json.dumps(agent.memory_engine.last_event, default=str))
+            self.assertEqual(saved, event if full else json.loads(json.dumps(slim(event))))
+            self.assertEqual([r['id'] for r in saved['rows']], [r['id'] for r in event['rows']])
+            self.assertEqual(saved['selected'], event['selected'])
+            agent._audit_path().unlink()
 
     def test_world_checkpoint_wins_over_newer_dump(self):
         agent = self.agent()
