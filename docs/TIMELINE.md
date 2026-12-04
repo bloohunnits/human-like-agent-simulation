@@ -1,0 +1,99 @@
+# What we tried and what happened
+
+One row per step, in order. Dates are from the repo history. The numbers and how they were measured are in [INTEGRATION.md](INTEGRATION.md).
+
+## At a glance
+
+| # | When | What we tried | How it went |
+| --- | --- | --- | --- |
+| 1 | Sep 17 to 20 | Read the papers, wrote the proposal | Found the gap |
+| 2 | Sep 23 to 28 | Built the memory with links | Worked in built examples |
+| 3 | Oct 6 to Nov 3 | Ran it inside a real world | Worked after two fixes |
+| 4 | Nov 3 to 10 | First grading by people | The cards were the wrong cards |
+| 5 | Nov 10 to 17 | Newer engine, free replay, ACT-R | Worked |
+| 6 | Nov 18 to 23 | Pair cards, and a look at why links miss | Found a flaw in the formula |
+| 7 | Nov 24 to 27 | The `returning` formula | Worked on replay, too few reunions live |
+| 8 | Nov 28 to Dec 1 | Staged reunions with two villages | Got reunions, lost the reason to care |
+| 9 | Nov 30 to Dec 1 | A shorter, stricter grading list | 115 cards down to 30 |
+| 10 | Dec 1 to 3 | Three people graded | Links did not win |
+| 11 | Dec 3 | Asked why | The beings who come back are strangers |
+| 12 | Next | Stage the deal, then the parting, then the return | Not run yet |
+
+## Step by step
+
+### 1. Sep 17 to 20. The idea and the proposal
+
+- **Tried:** find what agent memory is missing.
+- **Result:** the paper we build on (Hou et al.) forgets by time, similarity and how often a memory was recalled. The ACT-R paper names memory links as future work. One earlier paper added a graph with forgetting and lost to plain search. Nobody lets a link keep a memory alive in a world of many agents.
+- **Next:** the proposal went in on Sep 20.
+
+### 2. Sep 23 to 28. Built the memory
+
+- **Tried:** both forgetting curves (Hou and ACT-R), then links between memories through the people, places and things in them.
+- **Result:** our numbers match the paper's formula, and with links off the memory gives the same answers as the paper. In built examples a link brought back a memory that had faded under the cutoff. The first settings failed: a link never beat plain similarity until we removed a penalty that was applied twice.
+- **Next:** try it in a real world.
+
+### 3. Oct 6 to Nov 3. Ran it inside a real world
+
+- **Tried:** Ben's stand-in server and then his proxy, so the sim can use any model without changes to the sim. One command to run a world.
+- **Result:** the first real worlds. They showed two misfits: a being needed to see its own last turn, and a link needed a second hop to reach anything useful.
+- **Next:** have people judge what the memory brings back.
+
+### 4. Nov 3 to 10. First grading by people
+
+- **Tried:** a page where three people grade whether a memory that came to mind belongs. Ryan wrote the evaluation protocol.
+- **Result:** nobody could read raw logs, so each card became a short script. Many memories counted as brought back by a link were ones the being had seen a turn before. Up to 4 in 10 came from a world's first 30 turns, where nothing happens.
+- **Next:** count only memories the being did not already have, and skip the first 30 turns.
+
+### 5. Nov 10 to 17. Newer engine, free replay, ACT-R
+
+- **Tried:** Ben's newer engine with scarce food, births, gifts and thefts. A replay that runs any formula on a recorded world with no model and no cost. ACT-R as a formula. Ryan's scoring tools and Ben's memory databases.
+- **Result:** replay gives the recorded picks on every turn, so comparing formulas is free. The newer worlds are the first where a being has something at stake.
+- **Next:** ask people a sharper question.
+
+### 6. Nov 18 to 23. Pair cards, and why links miss
+
+- **Tried:** blind pair cards. Each shows a moment and two memories: the one a link brought and the one it pushed out. One card per scene, asked once.
+- **Result:** the two memories on a card often read alike (they share 42 in 100 words). The stock formula has a flaw: the newest memory of a person has the strongest link in 99 of 100 turns, so links bring back what the being just saw. Someone back after 20 turns is 0.2 in 100 of the turns with a person in view. At 114 such moments the old memory took a slot 29 times, the same as with no links.
+- **Next:** a formula that knows someone was gone.
+
+### 7. Nov 24 to 27. The `returning` formula
+
+- **Tried:** a link pulls harder the longer the person was out of view. We picked its settings on one world and scored it once on 8 worlds it had never seen.
+- **Result on replay:** at 97 reunions the old memory came back 52 times. No links 14, chained 13, ACT-R 31. This was our second pick of settings. The first scored 19.
+- **Result live:** two worlds had 14 reunions and the old memory came to mind at 6. The formula changed what came to mind on 6 of 1,672 turns. Worlds shrink to 2 or 3 beings by turn 150.
+- **Also:** Ben's memory store now runs apart from the sim and gave the recorded picks on all 5,217 turns checked.
+- **Next:** a world with more reunions.
+
+### 8. Nov 28 to Dec 1. Staged reunions with two villages
+
+- **Tried:** two villages that spend 15 turns together and 40 apart.
+- **Result:** telling the beings to walk failed twice. They "monitored" the food and starved, then stayed to "coordinate". So the world moves them. The first village world had 88 reunions and almost nothing else (1 gift, busy 0.1). Two tries with half the food were flat. A fourth with scarce food had 72 reunions and busy 3.6. At the 88 reunions only ACT-R brought the old memory back (63, against 8 for `returning` and 4 with no links), and it brings back two-turn-old memories too.
+- **Next:** stop building worlds and grade what we have.
+
+### 9. Nov 30 to Dec 1. A shorter, stricter grading list
+
+- **Tried:** hand out cards only from busy worlds (5 or more turns in 100 that are not a step), and only when the linked memory is not already in the story on the card.
+- **Result:** 115 cards became 62, then 30. In 32 of 58 scenes the link only brought back one of the last four turns, which tests a longer recent window and says nothing about links.
+- **Next:** grade the 30.
+
+### 10. Dec 1 to 3. Three people graded
+
+- **Result:** of 25 scenes the replaced memory won 7, the linked memory won 2, 2 were the same and 14 had no majority. Andre 9 to 9. Ryan 5 for the linked memory and 14 for the replaced one. `returning` lost with both. Two graders gave the same answer on 9 of 23 scenes. Ben has 18 cards left.
+- **So:** no support for the claim yet, and people do not agree on which memory helps.
+
+### 11. Dec 3. Asked why
+
+- **Tried:** count reunions between two beings with a past (one gave to, took from or asked the other for a child before they parted). Measure how long a memory lasts.
+- **Result:** every world has 0 to 4 of them. Beings who deal with each other stay together, and the ones who come back are strangers. A memory loses its place among the three that come to mind after about 10 turns and fades under the cutoff after 40 to 60.
+- **Also built:** one-command setup for teammates, a key check before a run, a page that reads a world in plain words and a model's short account of each run.
+
+### 12. Next
+
+- **Ben:** stage the deal, then the parting, then the return.
+- **Ryan:** longer lives, or a bigger model.
+- **The test:** at reunions with a past, does the old memory come to mind and what does the being do next.
+
+## By the numbers
+
+28 merged pull requests, about 100 commits, 30 recorded worlds, 330 cards, about 80 tests, three graders.

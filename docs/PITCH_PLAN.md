@@ -18,20 +18,7 @@ That is a real result. It is a negative finding with a diagnosis and a design fo
 
 ## The semester as iterations
 
-This is the "considerable progress" slide. Each row is something we believed, what we built to test it, and what it taught us. Dates are from the repo history.
-
-| When | What we built | What it taught us |
-| --- | --- | --- |
-| Sep 17 to 27 | Research notes, the proposal, two forgetting curves (Hou and ACT-R), the first memory graph | The nearest prior work forgets by time alone. Nobody ages a link on its own clock inside a multi-agent world. |
-| Late Sep | The associative engine, worked examples (the pinwheel) | In a built example a link keeps a memory reachable from turn 33 to 139 when similarity alone loses it. Only an example. |
-| Oct | Ben's stand-in model server, so the sim can run without the real model. The October roadmap | We had an engine and no real run. The roadmap named the gap. |
-| Nov 3 to 10 | Ben's proxy, so any model can drive the sim without patching it. First real worlds, the first grading page, cards shown as a short script | The first real runs showed where engine and sim did not fit: beings needed their last turn shown and links needed a second hop. People could not read raw logs, so cards became plain stories. |
-| Nov 16 to 17 | Ben's newer engine in use, free replay of any formula, Ryan's evaluation protocol and scoring, Ben's memory databases | Replay made formula comparison free. The newer engine tells a being who gave to it or took from it, which the claim needs. |
-| Nov 23 to 27 | ACT-R as a live formula, the `returning` formula, two worlds run with it | A formula is one small class and can be compared with the others for free. `returning` is strict: it changed what came to mind 6 times in 1,672 turns. |
-| Nov 28 to Dec 1 | The villages world (part for 40 turns, meet again), the busy rule, the rule against cards the story already shows | A calendar makes returns (88 and 72 against 6 to 12). It also removes hunger, and a world with no hunger has no gifts. At those returns only ACT-R brings the old memory back, and it brings back two-turn-old ones too. 32 of 58 swaps only tested a longer recent window, so we cut them. |
-| Dec 1 to 3 | Three graders' answers, the world page, returns with a past, memory by age | The grades are flat and graders disagree (9 of 23 the same). Returns with a past are 0 to 4 a world. The slots run out at 10 turns, long before forgetting at 40 to 60. |
-
-By the numbers: 27 merged pull requests, about 100 commits, 30 recorded worlds, 330 cards, about 80 tests, three graders.
+This is the "considerable progress" slide. The full list of what we tried and what happened, step by step with dates, is in [TIMELINE.md](TIMELINE.md). Its "At a glance" table is the slide.
 
 ## What we learned that we did not expect
 
