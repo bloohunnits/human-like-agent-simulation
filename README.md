@@ -10,6 +10,7 @@ CMSC473/673 project: Andre Atkins, Ben Sadorra and Ryan Shechtman. The [course p
 - **Graded:** all three of us graded cards. So far a linked memory does not beat the recent memory it replaced. The numbers are in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "First grades".
 - **Why:** the worlds give the claim almost no chance. Beings who come back after a long time are strangers. At most 4 returns in a world are between beings with a past.
 - **Open:** a world that is busy and has returns between beings with a past. That is a simulation tuning problem and anyone can work on it. See "Tune a world" below.
+- **What we tried so far:** every step and its result, in order, is in [docs/TIMELINE.md](docs/TIMELINE.md).
 - **The final talk:** the plan is in [docs/PITCH_PLAN.md](docs/PITCH_PLAN.md).
 
 ## Run it yourself
