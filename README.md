@@ -8,7 +8,7 @@ CMSC473/673 project: Andre Atkins, Ben Sadorra and Ryan Shechtman. The [course p
 
 - **Built:** a memory engine with ten formulas (`code/hou_memory/variants.py`), a sim that runs them live, a replay that scores any formula on a recorded world for free, and a grading page.
 - **Graded:** all three of us graded cards. So far a linked memory does not beat the recent memory it replaced. The numbers are in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "First grades".
-- **Open:** no world on the newer engine is both busy and full of returns. That is a simulation tuning problem and anyone can work on it. See "Tune a world" below.
+- **Open:** no world on the newer engine is both busy and full of returns. That is a simulation tuning problem and anyone can work on it. See "Tune a world" below. The newest try, the sectors world, is built and tested without a model but has not been run with one yet.
 
 ## Run it yourself
 
@@ -47,6 +47,7 @@ The claim needs a world where an old memory of someone can matter. `make report`
 | `returning_2` | 10.4 | 12 | The same, `returning` formula |
 | `villages_1` | 0.1 | 88 | Two villages that part and meet on a calendar |
 | `villages_2` | 3.6 | 72 | The calendar on the scarce-food settings |
+| `sectors_1` | not run yet | not run yet | Walled Feast and Famine sectors, and a move every 30 turns |
 
 - **Busy** is how many turns in 100 are a gift, a theft, a note or a child request and not a step. Under 5 the world is too quiet to grade.
 - **Returns** is how many times a being sees someone again after more than 20 turns apart.
@@ -64,12 +65,13 @@ How to try a setting:
 ```bash
 make run NAME=try2 TICKS=60 FLAGS="--food_spawn_rate 2 --init_agents 6"
 make run-villages NAME=try3 TICKS=60 FLAGS="--food_spawn_rate 1"
-make report RUNS="try2 try3"
+make run-sectors NAME=try4 TICKS=60 FLAGS="--max_agents 20"
+make report RUNS="try2 try3 try4"
 ```
 
-- The settings and why each one is there are in `HOU_SIM_ARGS` and `VILLAGE_SIM_ARGS` in `code/__main__.py`. `FLAGS` changes any of them for one run.
-- The rules of the world are small Python files: families in `code/hou_memory/lineage.py`, the village calendar in `code/hou_memory/villages.py`.
-- What was tried and why it failed is in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "The villages world". The short version: beings that are set down on food never go hungry, and a world with no hunger has no gifts and no children.
+- The settings and why each one is there are in `HOU_SIM_ARGS`, `VILLAGE_SIM_ARGS` and `SECTOR_SIM_ARGS` in `code/__main__.py`. `FLAGS` changes any of them for one run.
+- The rules of the world are small Python files: families in `code/hou_memory/lineage.py`, the village calendar in `code/hou_memory/villages.py`, the walled sectors in `code/hou_memory/sectors.py`.
+- What was tried and why it failed is in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "The villages world". The short version: beings that are set down on food never go hungry, and a world with no hunger has no gifts and no children. The sectors world is the next try at both, and is described under "The sectors world" in the same file.
 - When a world looks good, tell the team in the group chat. Its cards go on the grading list with `scripts/rescued_cards.py`.
 
 To compare formulas on a world you already ran, with no model and no cost:

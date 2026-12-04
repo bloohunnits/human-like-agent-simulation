@@ -18,6 +18,7 @@ so the grading tools and God Mode find them.
 
 import argparse
 import asyncio
+import importlib
 import json
 import os
 import sys
@@ -162,6 +163,10 @@ def main():
     overrides.setdefault("random_names", True)  # names from the pool above
     params = compose(preset, overrides)
     configure_memory(params, options, resume)
+    # A scenario that needs more than mechanics can reach (walls that stop
+    # sight, sectors.py) hands over its own grid world.
+    if params.run.scenario and hasattr(scenario := importlib.import_module(params.run.scenario), "world_class"):
+        runner_module.OpenGridWorld = scenario.world_class(ScarceGridWorld)
     asyncio.run(_run(params, resume))
 
 
