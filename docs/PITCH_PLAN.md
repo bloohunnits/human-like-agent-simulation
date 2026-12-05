@@ -1,6 +1,6 @@
 # Plan for the final talk
 
-Written 2026-12-03. The October roadmap put the talk in the week of 2026-12-07. If that still holds there are only days left, so this plan favors what we already have over new work. Two things are still needed from Andre: the rubric and the exact date and length. The rubric map at the bottom is blank until then.
+Written 2026-12-03. The October roadmap put the talk in the week of 2026-12-07. If that still holds there are only days left, so this plan favors what we already have over new work. The rubric arrived on 2026-12-05 and the deck and prep guide follow it, see [TALK_PREP.md](TALK_PREP.md).
 
 ## The idea in one breath
 
@@ -69,8 +69,4 @@ Porting to a different sim is not on this list. It would take the days we have a
 
 ## Rubric map
 
-Paste the rubric and fill this in. One row per rubric line, the slide that answers it, and the evidence.
-
-| Rubric line | Slide | Evidence |
-| --- | --- | --- |
-| | | |
+The rubric came in on 2026-12-05. The talk is 15 minutes at most. The map from each rubric line to a slide, the run of show, every number with its command and the questions to expect are in [TALK_PREP.md](TALK_PREP.md).
