@@ -11,7 +11,7 @@ CMSC473/673 project: Andre Atkins, Ben Sadorra and Ryan Shechtman. The [course p
 - **Why:** the worlds give the claim almost no chance. Beings who come back after a long time are strangers. At most 4 returns in a world are between beings with a past.
 - **Open:** a world that is busy and has returns between beings with a past. That is a simulation tuning problem and anyone can work on it. See "Tune a world" below.
 - **What we tried so far:** every step and its result, in order, is in [docs/TIMELINE.md](docs/TIMELINE.md). Every world, every change to the simulation and what we learned is in [docs/WORLD_LOG.md](docs/WORLD_LOG.md).
-- **The final talk:** the plan is in [docs/PITCH_PLAN.md](docs/PITCH_PLAN.md). The rubric map, run of show and questions to expect are in [docs/TALK_PREP.md](docs/TALK_PREP.md).
+- **The final talk:** the plan is in [docs/PITCH_PLAN.md](docs/PITCH_PLAN.md). The rubric map and run of show are in [docs/TALK_PREP.md](docs/TALK_PREP.md). Questions and answers to practice are in [docs/STUDY_GUIDE.md](docs/STUDY_GUIDE.md).
 
 ## Run it yourself
 

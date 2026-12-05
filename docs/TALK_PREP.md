@@ -1,43 +1,55 @@
 # Getting ready for the final talk
 
-Written 2026-12-05 from the rubric. The deck is at https://claude.ai/artifact/QhCtmJsYRFK5vzFQMjfM4Y (Andre shares access and exports the file to submit). Every number below can be printed again with the command next to it. The plan behind the story is in [PITCH_PLAN.md](PITCH_PLAN.md), the history in [TIMELINE.md](TIMELINE.md).
+Written 2026-12-05 from the rubric, for our slot on December 10. This is the first revision. The deck and this page change as we try things. The deck is at https://claude.ai/artifact/QhCtmJsYRFK5vzFQMjfM4Y (Andre shares access and exports the file to submit). The questions to practice are in [STUDY_GUIDE.md](STUDY_GUIDE.md). The history is in [TIMELINE.md](TIMELINE.md) and every world is in [WORLD_LOG.md](WORLD_LOG.md).
+
+## The story in five lines
+
+1. People are reminded by who they see. We built a memory that does this for LLM agents.
+2. Testing it needs a world where beings build a history, part and meet again. TerraLingua gives none of that out of the box.
+3. So most of the project was tuning the world. Every setting changed what happened, and real social behavior emerged.
+4. We got worlds with stakes and worlds with reunions, never both. Graded blind, the linked memory lost 2 to 7.
+5. The memory and the grading work. The world they need is still to be found, and we list what to try.
 
 ## The rubric, line by line
 
 | Rubric line | Points | Where we earn it | What to do |
 | --- | --- | --- | --- |
-| Under 15 minutes | 20 | The run of show adds up to 12:30 | Rehearse twice with a timer. Stop at 13:30 whatever happens |
-| Everyone present and takes part | 20 | Each of us speaks on at least three slides | Be there. Speaker names are on every slide and in the notes |
-| Remind us of the goal, short | 10 | Slide 2 | One minute, three sentences |
-| Final approach and how we arrived at it | 20 | Slides 3, 4 and 5 | Explain the formula in words. Say what each round exposed |
-| Explain every chart, give takeaways | part of the 20 | Slides 6, 8, 9 and 10 | Say what the axes and bars are before the takeaway |
-| What did not get done and why | 10 | Slide 11 | Say it plainly. Five rows, each with a reason |
-| Demonstration with inputs and outputs | 10 | Slide 6 | One real turn. Name the input, the scores and the output |
-| Answer technical questions | 10 | The questions section below | Each of us owns an area. Pass a question by name |
+| Under 15 minutes | 20 | The scripts in the speaker notes add up to about 13 minutes | Rehearse twice with a timer. Stop at 14:00 whatever happens |
+| Everyone present and takes part | 20 | Each of us speaks on at least four slides | Be there. The speaker's name is on every slide and in the notes |
+| Remind us of the goal, short | 10 | Slide 2 | Under a minute |
+| Final approach and how we arrived at it | 20 | Slides 3 and 4 (the memory), 6 to 9 (tuning the world), 10 (the grading) | Say what goes in and what comes out before any formula |
+| Explain every chart, give takeaways | part of the 20 | Slides 5, 7, 9, 11 and 12 | Say what the rows, bars and axes are before the takeaway |
+| What did not get done and why | 10 | Slides 13 and 14 | Six rows, each with a reason. Then what is left to try |
+| Demonstration with inputs and outputs | 10 | Slide 5, and the grading page on slide 10 | One real turn. Name the input, the scores and the output |
+| Answer technical questions | 10 | [STUDY_GUIDE.md](STUDY_GUIDE.md) | Each of us owns an area. Pass a question by name |
 
-Also asked: submit the deck file by the morning of our slot, one per group. If we change the deck after presenting, mark the changes in color.
+Also asked: submit the deck file by the morning of December 10, one per group. Label who speaks on which part (done, on each slide and in the notes). If we change the deck after presenting, mark the changes in color.
 
 ## Run of show
 
+The speaker split is a draft. Swap parts freely, then change the name on the slide and in the notes. Each slide's notes hold a script counted at 150 words a minute, and extra facts under "IF ASKED".
+
 | # | Slide | Who | Time | The sentence that must land |
 | --- | --- | --- | --- | --- |
-| 1 | Title | Andre | 0:20 | Does seeing someone again bring back the right memory? |
-| 2 | The goal | Andre | 1:00 | People are reminded by who they see. Agents are not. Our answer so far is no, and we know why |
-| 3 | How the memory decides | Andre | 1:15 | A memory keeps the larger of a direct score and a link score, and only three are shown |
-| 4 | The system | Ben | 1:00 | World, memory, replay, grading page. Replay makes comparing formulas free |
-| 5 | How we got here | Ben | 1:15 | Each round fixed what the one before exposed |
-| 6 | One real turn | Andre | 1:30 | The link lifted the old memory from 0.32 to 0.69 and it still missed the third slot by 0.01 |
-| 7 | The blind question | Ryan | 1:00 | One memory came through a link, the other is what it pushed out, and the grader cannot tell which |
-| 8 | The result | Ryan | 1:15 | The linked memory lost 2 to 7, and graders agreed on 9 of 23 |
-| 9 | Why: the worlds | Ben | 1:15 | The beings who come back are strangers. 27 of 30 worlds have no return with a past |
-| 10 | Why: the memory | Andre | 1:00 | Three slots fill in 10 turns. Forgetting takes 40 |
-| 11 | Not done, and why | Ryan | 1:15 | The instrument works. The test it was built for has not happened yet |
-| 12 | What we can claim | Andre | 0:45 | A negative result with a diagnosis and a design for the next test |
-| 13 | Questions | All | | |
+| 1 | Title | Andre | 0:15 | Does seeing someone again bring back the right memory? |
+| 2 | The goal | Andre | 0:45 | People are reminded by who they see. Agents are not |
+| 3 | What goes in and what comes out | Ben | 1:10 | The memory takes the scene and gives back three memories. The model takes one prompt and gives back one action and one message |
+| 4 | Two ways a memory can come to mind | Andre | 1:00 | It fits the moment and is fresh, or it is linked to someone in view. A link has to push another memory out |
+| 5 | One real turn | Andre | 1:20 | Seeing Dov lifted two 39-turn-old memories from 0.18 to 0.70. All they held was a hello |
+| 6 | What the claim needs from a world | Ben | 1:00 | A history, a parting and a return. Out of the box the world gave none |
+| 7 | Tuning the world | Ben | 1:15 | Every setting moved the world. None gave history and reunions together |
+| 8 | What emerged | Ben | 0:45 | Debt, property, meetings and family. Nobody told the beings to do any of it |
+| 9 | Stakes or reunions, never both | Ben | 1:00 | 27 of 30 worlds have no return with a past. The most in a busy world is 4 |
+| 10 | How we judged it | Ryan | 1:00 | A scene, two memories, one question. The grader cannot tell which memory is the linked one |
+| 11 | The result | Ryan | 1:10 | The linked memory lost 2 to 7, and graders agreed on 9 of 23 |
+| 12 | Why: three slots | Andre | 0:50 | Three slots fill in 10 turns. Forgetting takes 40 |
+| 13 | Not done, and why | Ryan | 0:50 | The memory and the grading work. The world they need has not happened yet |
+| 14 | What is left to try | Ryan | 0:50 | Stage the history, longer lives, a bigger model, another simulation |
+| 15 | Questions | All | | |
 
-Backups after slide 13: the ten formulas, replay numbers, cost and scale.
+Total about 13 minutes: Andre 4:10, Ben 5:10, Ryan 3:50. Backups after slide 15: the system, the ten formulas, replay numbers, cost and scale.
 
-Handoffs: say the next person's name. "Ben will show the system around it." It counts as taking part and it saves time.
+Handoffs: say the next person's name. "Ben will show what the claim needs from a world." It counts as taking part and it saves time.
 
 ## What all three of us must be able to explain
 
@@ -56,108 +68,50 @@ Handoffs: say the next person's name. "Ben will show the system around it." It c
 
 ## The numbers, and where each comes from
 
-| Number | What it is | Command |
-| --- | --- | --- |
-| 2 against 7 | Scenes won by the linked memory against the recent one, of 25 | `make results` |
-| 13 split, 2 same, 1 not graded | The other 16 scenes | `make results` |
-| 9 and 9 | Andre's picks, linked and recent | `make results` |
-| 5 and 14 | Ryan's picks, linked and recent | `make results` |
-| 9 of 23 | Scenes where Andre and Ryan gave the same answer. Chance alone gives about 8 | `make results` |
-| 5 of 14 | Ryan's picks for the recent memory where the reason given was "more recent" | `pairs_ryan.csv` |
-| 115 to 30 | Cards before and after the fairness rules | [TIMELINE.md](TIMELINE.md) step 9 |
-| 27 of 30 | Worlds with no return with a past | `make report RUNS="..."` |
-| 0, 0, 2, 4, 0 | Returns with a past in the five worlds on slide 9 | `make report` |
-| 45, 8, 3 | In 100 memories, how many are shown at age 1, 6 to 10 and 21 to 30 turns | `make ages` |
-| 82, 55, 13 | In 100, how many are still above the cutoff at 21 to 30, 31 to 40 and 41 to 60 turns | `make ages` |
-| 0.32, 0.69, 0.70 | Slide 6: the old memory without its link, with it, and the third slot | `/world`, `returning_2`, Child_AdaEsme2, turn 64 |
-| 52 of 97 | Reunions where `returning` brought the old memory back on replay. No links 14, chained 13, ACT-R 31 | [TIMELINE.md](TIMELINE.md) step 7 |
-| 30, 10, 330, $2 | Worlds, formulas, cards, cost of one 300-turn world | [WORLD_LOG.md](WORLD_LOG.md) |
+| Number | What it is | Slide | Command |
+| --- | --- | --- | --- |
+| 0.18 to 0.70, 0.18 to 0.69 | Iris's memories of turns 2 and 1, without the link and with it | 5 | `/world`, `returning_1`, Iris, turn 41 |
+| 99, 18, 0, 14 of 15 | First long worlds: steps in 100 actions, turns in 100 with someone in view, messages, deaths from hunger | 6 | [WORLD_LOG.md](WORLD_LOG.md) era 1 |
+| 18 to 86, 5 to 55 | Someone in view, and gifts and thefts a world, after the smaller map and longer sight | 7 | [WORLD_LOG.md](WORLD_LOG.md) era 2 |
+| 13 and 1, then 26, 28 and 30 | Thefts and gifts with food worth 5. Gifts, thefts and child requests with food worth 8 | 7 | `make report RUNS="newengine_1 newengine_2"` |
+| 4 to 88 | Returns with two food areas, then with villages on a calendar | 7 | `make report RUNS="newengine_3 villages_1"` |
+| 95 of 201 | Gifts that went to a child in the three busiest worlds | 8 | [INTEGRATION.md](INTEGRATION.md) |
+| 134 and 6, 111 and 12, 24 and 72, 1 and 88 | Gifts plus thefts, and returns, in `returning_1`, `returning_2`, `villages_2`, `villages_1` | 9 | `make report` |
+| 27 of 30 | Worlds with no return with a past | 9 | `make report RUNS="..."` |
+| 0, 2, 0, 4 | Returns with a past in the four worlds on slide 9 | 9 | `make report` |
+| 2 against 7 | Scenes won by the linked memory against the recent one, of 25 | 11 | `make results` |
+| 13 split, 2 same, 1 not graded | The other 16 scenes | 11 | `make results` |
+| 9 and 9 | Andre's picks, linked and recent | 11 | `make results` |
+| 5 and 14 | Ryan's picks, linked and recent | 11 | `make results` |
+| 9 of 23 | Scenes where Andre and Ryan gave the same answer. Chance alone gives about 8 | 11 | `make results` |
+| 5 of 14 | Ryan's picks for the recent memory where the reason given was "more recent" | 11 | `pairs_ryan.csv` |
+| 115 to 30 | Cards before and after the fairness rules | 10 | [TIMELINE.md](TIMELINE.md) step 9 |
+| 45, 8, 3 | In 100 memories, how many are shown at age 1, 6 to 10 and 21 to 30 turns | 12 | `make ages` |
+| 82, 55, 13 | In 100, how many are still above the cutoff at 21 to 30, 31 to 40 and 41 to 60 turns | 12 | `make ages` |
+| 0.32, 0.69, 0.70 | A near miss: an old memory without its link, with it, and the third slot | 12 | `/world`, `returning_2`, Child_AdaEsme2, turn 64 |
+| 52 of 97 | Reunions where `returning` brought the old memory back on replay. No links 14, chained 13, ACT-R 31 | 14 | [TIMELINE.md](TIMELINE.md) step 7 |
+| 30, 10, $2 | Worlds, formulas, cost of one 300-turn world | 7 | [WORLD_LOG.md](WORLD_LOG.md) |
 
-## Slide 6 in detail
+## Slide 5 in detail
 
-Everyone should be able to walk this slide, because it is the demonstration and it explains the result.
+Everyone should be able to walk this slide, because it is the demonstration.
 
-- **Input.** World `returning_2`, turn 64, the `returning` formula. Child_AdaEsme2 sees Child_FinnEsme2 for the first time in 30 turns. It gave them energy on turns 27, 29 and 30. It holds 41 memories.
-- **Recent memories (rows 1 to 4).** Similarity about 0.6 and almost no fade, so the direct score is about 0.6. The link adds 0.05.
-- **The old memory (row 5).** 30 turns old. Similarity 0.63 times fade 0.36 gives a direct score of 0.23. The link gives 0.58. That is the pull of someone gone 30 turns (0.78) times a 30-turn-old link (0.74), with no crowd penalty because it is the newest memory of that person.
-- **Score.** The larger of the two goes through the paper's recall formula, which keeps the order. So 0.58 becomes 0.69. Without the link the memory scores 0.32.
-- **Output.** Slots go to 0.75, 0.74 and 0.70. The old memory at 0.69 is fifth. The being stays put and thanks Child_FinnEsme2.
-- **Why row 30 is low.** The gift itself is another memory of the same person. Only one memory per person skips the crowd penalty, so the gift got a link score of 0.23.
-- **To show it live.** Run `make grade`, open http://127.0.0.1:5057/world, pick `returning_2`, click the line "Child_AdaEsme2 sees Child_FinnEsme2 again after 30 turns". It needs the world on your machine: `make worlds RUNS=returning_2`. The slide is the plan. The live page is only if there is time.
-
-## Questions they may ask
-
-The owner answers first. Anyone can add.
-
-### The memory (Andre)
-
-**How is similarity computed?** Cosine similarity between text embeddings of the memory and of what the being sees and hears now. The embedding model is all-MiniLM-L6-v2, run locally.
-
-**What exactly is the fade?** e to the minus (turns since last recall, over 25 times the memory's strength). Strength starts at 1 and grows each time the memory is recalled. This is the formula from Hou et al. Our numbers match theirs equation by equation.
-
-**How is our setup different from that paper?** They recall one memory when its probability passes 0.86. We show the top 3 above 0.15, because a being in a world needs more than one. We add links, which the paper does not have.
-
-**How is a link made and how does it fade?** When a memory is stored it is tied to each person, place and thing the sim tagged on that turn. A link passes e to the minus (age over 100). A link that wins a slot gets stronger.
-
-**What is the crowd penalty?** A person tied to more than 3 memories gets each route divided by 1 plus the log of (count over 3). It follows the fan effect in ACT-R.
-
-**Why take the larger score and not add them?** Adding makes recent memories win twice, since a recent memory is both similar and freshly linked. We tried adding (`noisy_or`) and counting every route (`all_routes`). They are among the ten formulas.
-
-**What does `returning` change?** The pull from a person is 1 minus e to the minus (turns away over 20). Someone here last turn pulls almost nothing. Someone back after 20 turns pulls at about two thirds. One memory per person skips the crowd penalty.
-
-**Did you tune on the test data?** We picked `returning`'s settings on one world and scored once on 8 worlds it had never seen. It was our second pick of settings. The first scored 19 of 97, the second 52. We say so on the backup slide.
-
-**Why three slots? Would more slots fix it?** Three keeps the prompt short. We have not run worlds with more. Replay can test it for free and it is the first thing we would try. More slots would let the old memory in, and then the question becomes whether the model uses it.
-
-**How does ACT-R compare?** We wrote the ACT-R equation as odds so it fits the same frame. On replay it brought the old memory back at 31 of 97 reunions. In the village world it did best (63 of 88), but it also brings back two-turn-old memories. Graded scenes from ACT-R went 2 linked, 2 recent, 9 split.
-
-### The worlds (Ben)
-
-**What is the simulation?** TerraLingua, an existing open simulation of LLM beings on a grid. We did not write it. We run a later release where a being is told who gave to it or stole from it. Our memory replaces its memory.
-
-**Which model, and why?** gpt-5-mini with low reasoning. A 300-turn world costs about $2. A bigger model was out of budget for 30 worlds.
-
-**How does the sim call the model?** Through a proxy, so the sim does not change when the model does.
-
-**Why did the village worlds fail?** Beings told to walk between villages said they would monitor the food, and starved. When the world moved them on a calendar we got 88 returns and 1 gift. With nothing at stake a return means nothing.
-
-**Why do beings with a past never part?** They deal with family. A being gives to its children and its children's other parent, and they move together. Whoever wanders off and comes back never dealt with you.
-
-**One world has 26 returns with a past. Why not use it?** `world_hou_fixes` is an older-engine world with a busy score of 1.9. Two pairs traded gifts in the first turns and then met every 22 to 25 turns. It is too quiet to grade.
-
-**Is replay really the same as running live?** It reproduces which three memories were picked on every recorded turn. Ben's memory store, which runs apart from the sim, matched 5,217 of 5,217 turns. What replay cannot show is what the being would have done with different memories.
-
-### The grading (Ryan)
-
-**Why human graders and not an LLM judge?** Believability is a human judgment. We built a judge model for single cards and we do not report it for pairs.
-
-**How do you know the test is blind?** No ages, no scores, no formula names on the card. Which memory is A or B is set per grader. The page saves a hash of the card text with each answer.
-
-**How much do graders agree?** Andre and Ryan gave the same answer on 9 of 23 scenes. Chance gives about 8. Cohen's kappa is 0.09. That is close to no agreement, and it is a finding. "Which memory helps" is not something people share a standard for yet.
-
-**Is 2 against 7 significant?** No. On the 9 scenes with a winner a sign test gives p of about 0.18. We say there is no support for the claim. We do not say links hurt.
-
-**Why only 25 scenes?** The fairness rules cut 115 cards to 30. A card is dropped when the world is quiet, when it is in the first 30 turns, or when the linked memory is already in the story on the card. In 32 of 58 scenes the link only brought back one of the last four turns.
-
-**Why are 13 scenes split?** Most scenes have two votes so far, and two votes that differ make no majority. Ben has 18 cards left.
-
-**What would a better measure be?** What the being does. At a return with a past, does it give back, or keep away from someone who stole from it? That needs worlds with such returns.
-
-### The result (anyone)
-
-**So did the project fail?** The claim was not supported. The system works, and we can say why the test was not fair: three slots, and strangers. A negative result with a measured cause is a result.
-
-**What is the one thing you would do next?** Stage a deal between two beings, part them for more than 20 turns, bring them back. Pick the world by busy and returns with a past, set before the run.
-
-**What would you do differently?** Check sooner that the worlds produce the situation the claim is about. We built the memory in September and only counted returns with a past in December.
-
-**What did each of you do?** Andre: the memory, formulas, replay, the worlds' rules, the pages. Ben: the proxy, the newer engine, the memory store and databases. Ryan: the evaluation protocol, the log and scoring tools, the behavior pilot. All three graded.
+- **Goes in.** World `returning_1`, turn 41, the `returning` formula. Iris sees Dov, Cleo and Ada. Dov says "Sorry, taking 1 energy from Jonas to avoid dying this turn. I'll repay at the meeting (0,-2)." Iris holds 41 memories. She last saw Dov 39 turns ago.
+- **The recent memory (turn 40).** 0.63 alike and almost no fade. It scores 0.72 with or without links and takes the first slot.
+- **The old memories (turns 2 and 1).** The turn 2 memory is 0.46 alike and has faded to 0.26, so its direct score is 0.12. Dov's pull after 39 turns away is 0.86. A 39-turn-old link passes 0.68. That gives a link score of 0.58 with no crowd penalty.
+- **Score.** The larger of the two goes through the paper's recall formula, which keeps the order. So 0.58 becomes 0.70. Without the link the memory scores 0.18. Turn 1 goes the same way, 0.18 to 0.69.
+- **What was pushed out.** The memories of turns 39 (0.69) and 26 (0.61). Without links the prompt would hold turns 40, 39 and 26.
+- **Comes out.** The prompt holds turns 40, 2 and 1. Iris moves up and says "Moving north toward the food at (0,1). If meeting starts at (0,-2) without me, I can head there after grabbing it."
+- **Takeaway.** The link did its job. But Iris and Dov had no history, so the best it could bring back was a hello from the first turns.
+- **To show it live.** Run `make grade`, open http://127.0.0.1:5057/world, pick `returning_1`, click the line "Iris sees Dov again after 39 turns. They have no past." It needs the world on your machine: `make worlds RUNS=returning_1`. The slide is the plan. The live page is only if there is time.
 
 ## Before the day
 
-- [ ] Andre exports the deck (Share, then Export, PowerPoint or PDF) and submits it by the morning of our slot.
-- [ ] Ben finishes his 18 cards if he can. Then rerun `make results` and update slides 8 and 11.
-- [ ] Two timed run-throughs. Aim for 12:30.
-- [ ] Each of us reads our questions section out loud once.
-- [ ] If we show the live page, `make worlds RUNS=returning_2` on the laptop that presents.
+- [ ] Agree on who speaks on which slide. Change the names on the slides and in the notes to match.
+- [ ] Each of us reads [STUDY_GUIDE.md](STUDY_GUIDE.md) once and answers the "Test yourself" list out loud.
+- [ ] Two timed run-throughs. Aim for 13:00.
+- [ ] Ben finishes his 18 cards if he can. Then rerun `make results` and update slides 11 and 13.
+- [ ] If we try anything new before the 10th (a staged history, a longer world, a bigger model), add it to slides 7, 13 and 14.
+- [ ] Andre exports the deck (Share, then Export, PowerPoint or PDF) and submits it by the morning of December 10.
+- [ ] If we show the live page, `make worlds RUNS=returning_1` on the laptop that presents.
 - [ ] If anything changes after we present, mark it in color before resubmitting.

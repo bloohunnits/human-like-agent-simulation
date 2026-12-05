@@ -69,4 +69,4 @@ Porting to a different sim is not on this list. It would take the days we have a
 
 ## Rubric map
 
-The rubric came in on 2026-12-05. The talk is 15 minutes at most. The map from each rubric line to a slide, the run of show, every number with its command and the questions to expect are in [TALK_PREP.md](TALK_PREP.md).
+The rubric came in on 2026-12-05. The talk is 15 minutes at most. The map from each rubric line to a slide, the run of show, and every number with its command are in [TALK_PREP.md](TALK_PREP.md). The questions to expect are in [STUDY_GUIDE.md](STUDY_GUIDE.md).
