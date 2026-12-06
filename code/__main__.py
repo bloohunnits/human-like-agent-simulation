@@ -11,6 +11,9 @@ from helpers import start_and_log_process as start
 
 TL_DIR = Path(__file__).resolve().parent / "terralingua"
 FORK_DIR = Path(__file__).resolve().parent / "terralingua-relational-memory"
+# Where the proxy listens. Two worlds at once need two proxies, so a second
+# world sets TL_PORT (scripts/trial.py does). It uses this port and the next.
+PORT = int(os.environ.get("TL_PORT", 9000))
 
 # Our memory runner on the newer engine (Ben's fork), starting from the paper's
 # core settings. It asks for the paper's DeepSeek model on ports 9000/9001, so
@@ -29,7 +32,7 @@ FORK_DIR = Path(__file__).resolve().parent / "terralingua-relational-memory"
 # continues mainly through births, and no births past 20 beings, the paper's
 # population, so a baby boom cannot run up the bill.
 HOU_SIM_ARGS = [
-    "paper_core", "--model", "DeepSeek-R1-32", "--ports", "[9000,9001]",
+    "paper_core", "--model", "DeepSeek-R1-32", "--ports", f"[{PORT},{PORT + 1}]",
     "--init_agents", "10", "--min_agents", "2", "--max_agents", "20", "--agent_lifespan", "100", "--reproduction_cost", "50",
     "--scenario", "lineage", "--two_parent_spawn",
     "--grid_size", "30", "--vision_radius", "6", "--food_zones", "[[8,8],[22,22]]",
@@ -75,6 +78,7 @@ def run_proxy(**kwargs) -> None:
 
     agent_conn = TerraLinguaAgent(
         model_name,
+        tl_ports=(PORT, PORT + 1),
         reasoning_effort=os.environ.get("REASONING_EFFORT"),
         base_url=api_url,
         api_key=api_key,
@@ -130,7 +134,7 @@ def run_anchor_sim(name: str, ticks: str) -> None:
     )
 
 
-def wait_for_proxy(port: int = 9000, timeout: float = 30) -> None:
+def wait_for_proxy(port: int = PORT, timeout: float = 30) -> None:
     """TerraLingua gives up if no model answers at startup"""
     deadline = time.time() + timeout
     while time.time() < deadline:
@@ -142,7 +146,7 @@ def wait_for_proxy(port: int = 9000, timeout: float = 30) -> None:
     raise RuntimeError("Proxy did not start, see logs/proxy.log")
 
 
-def check_model(log: str, port: int = 9000) -> None:
+def check_model(log: str, port: int = PORT) -> None:
     """One small question before the world starts. With a wrong key or an empty
     balance the sim still runs to the end, with every being failing every turn."""
     body = json.dumps({"model": "check", "messages": [{"role": "user", "content": 'Reply with only this JSON: {"ok": true}'}]})
@@ -169,8 +173,10 @@ if __name__ == "__main__":
         os.environ.setdefault("REASONING_EFFORT", "low")
 
     os.makedirs("logs", exist_ok=True)
-    PROXY_LOG = "logs/proxy.log"
-    TERRALINGUA_LOG = "logs/terralingua.log"
+    # A world on its own port keeps its own two logs, so worlds running at once do not share them
+    own = f"{sys.argv[1]}." if "TL_PORT" in os.environ and sys.argv[1:] else ""
+    PROXY_LOG = f"logs/{own}proxy.log"
+    TERRALINGUA_LOG = f"logs/{own}terralingua.log"
     p1 = start(run_proxy, PROXY_LOG)
     procs = [p1]
 

@@ -18,7 +18,7 @@ setup:
 # Every test on both engines. No key, no model, no cost.
 check:
 	for d in $(ENGINES); do (cd code/hou_memory && ../../$$d/.venv/bin/python -m unittest discover -p 'test_*.py') || exit 1; done
-	cd scripts && ../code/terralingua/.venv/bin/python -m unittest test_rescued_cards
+	cd scripts && ../code/terralingua/.venv/bin/python -m unittest test_rescued_cards test_trial
 
 # Proxy plus our memory runner on the newer engine: make run NAME=world7 TICKS=300
 # CONDITION=actr runs a formula from code/hou_memory/variants.py in place of chained
@@ -30,6 +30,14 @@ run: code/__main__.py
 # Same, with two villages that live apart and meet at gatherings (code/hou_memory/villages.py)
 run-villages: code/__main__.py
 	MEMORY_CONDITION=$(CONDITION) $(PYTHON) $< $(NAME) $(TICKS) villages $(FLAGS)
+
+# A short try at a world that is stopped as soon as a check fails, so a bad idea costs cents, not $2.
+# Several can run at once. Each leaves a record in trials/. How to use it: .claude/skills/reunion-trial/SKILL.md
+#   code/terralingua/.venv/bin/python scripts/trial.py --help
+# Every trial so far, also written to docs/REUNION_TRIALS.md:
+.PHONY: trials
+trials:
+	code/terralingua/.venv/bin/python scripts/trial.py --table
 
 # How a recorded world did: busy enough to grade, how many returns, what it cost.
 # make report RUNS="try1 returning_2"

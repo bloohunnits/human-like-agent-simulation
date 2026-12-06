@@ -1,0 +1,67 @@
+{
+ "name": "try_smoke_1",
+ "round": "2026-12-05",
+ "idea": "Smoke test of the trial runner: mixed parents, stopped at turn 3 by a check that cannot pass",
+ "villages": true,
+ "flags": [
+  "--max_agents",
+  "12",
+  "--scenario_options",
+  "{\"together\":8,\"apart\":24,\"mixed_parents\":true}"
+ ],
+ "turns_asked": 8,
+ "needs": [
+  "3:with_past:1"
+ ],
+ "max_cost": 0.15,
+ "started": "2026-12-05T19:30:10",
+ "ended": "2026-12-05T19:30:50",
+ "commit": "5d4066d",
+ "stop": "stopped early",
+ "why": "at turn 3, with_past was 0 and the check asked for at least 1",
+ "checks": [
+  {
+   "silent": false,
+   "turns": 1,
+   "alive": 8,
+   "busy": 25.0,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.01
+  },
+  {
+   "silent": false,
+   "turns": 3,
+   "alive": 8,
+   "busy": 8.3,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.03
+  }
+ ],
+ "now": {
+  "silent": false,
+  "turns": 3,
+  "alive": 8,
+  "busy": 8.3,
+  "gifts": 0,
+  "takes": 0,
+  "asks": 0,
+  "pairs": 0,
+  "returns": 0,
+  "with_past": 0,
+  "hungry": 0,
+  "cost": 0.03
+ },
+ "note": "Runner test only. The world started on its own port, was read while running and was stopped at turn 3 by the check. Nothing to learn about the world from 3 turns."
+}
