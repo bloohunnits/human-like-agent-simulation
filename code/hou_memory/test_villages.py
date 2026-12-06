@@ -13,14 +13,14 @@ except ImportError:  # needs the newer engine; run with code/terralingua-relatio
 TAGS = [f"being{i}" for i in range(8)]
 
 
-def world(options):
+def world(options, tags=TAGS):
     env = OpenGridWorld(grid_size=48, vision_radius=6, init_agent_energy=50, lifespan=400, init_food=100,
                         max_food_value=8.0, food_spawn_rate=2, food_zones=[tuple(options.meeting)],
                         log_path=tempfile.mkdtemp(), headless=True)
     env.exclusive_pos_occupancy = False  # these walkers cannot step around each other
     for rules in villages.build(options):
         env.attach(rules)
-    for i, tag in enumerate(TAGS):
+    for i, tag in enumerate(tags):
         env.add_agent(tag, f"B{i}", "text")
     env.restart_env(seed=3)
     return env
@@ -44,8 +44,8 @@ def live(env, turns, seen=None):
             moves[tag] = step_toward(env, tag, goal)
         env.step({t: {"action": "move", "params": {"direction": d}} for t, d in moves.items()})
         if seen is not None:
-            seen.append({(a, b) for a, b in product(TAGS, TAGS) if a in env.agent_pos and b in env.agent_pos
-                         and env.distance(env.agent_pos[a], env.agent_pos[b]) <= env.vision_radius})
+            seen.append({(a, b) for a, b in product(env.agent_pos, env.agent_pos)
+                         if env.distance(env.agent_pos[a], env.agent_pos[b]) <= env.vision_radius})
 
 
 class VillagesTest(unittest.TestCase):
@@ -139,6 +139,51 @@ class VillagesTest(unittest.TestCase):
         self.assertIn("different villages", guard.on_action(env, tag, "spawn", {"partner": env.agent_names[same]}))
         other = next(t for t in TAGS if home[t] != home[tag])
         self.assertIsNone(guard.on_action(env, tag, "spawn", {"partner": env.agent_names[other]}))
+
+    def test_pairs_meet_alone_and_keep_their_partner(self):
+        options = villages.Options(pairs=True, together=6, apart=22, meeting_food=False)
+        env = world(options, TAGS + ["being8"])  # five in the west, so one west being has no partner
+        rules, partners, pair_seen = env.mechanics[-1], {}, set()
+        for _ in range(2 * (options.together + options.apart) - 1):
+            seen = []
+            live(env, 1, seen)
+            if rules.state["phase"] != "together":
+                continue
+            home = rules.state["home"]
+            for tag in env.agent_registry:
+                others = {b for a, b in seen[0] if a == tag and b != tag}
+                pair = rules._pair(env, tag)
+                if pair is None:  # stays home, out of sight of everyone at the gathering
+                    self.assertLessEqual(env.distance(env.agent_pos[tag], options.homes[home[tag]]), options.stray)
+                    self.assertTrue(all(home[b] == home[tag] and rules._pair(env, b) is None for b in others))
+                    continue
+                self.assertEqual(others, {pair[1]})  # the partner and nobody else
+                self.assertNotEqual(home[pair[1]], home[tag])
+                self.assertLessEqual(env.distance(env.agent_pos[tag], options.pair_grounds[pair[0]]), villages.PAIR_STRAY)
+                self.assertEqual(partners.setdefault(tag, pair[1]), pair[1])
+                pair_seen.add(env.step_count // (options.together + options.apart))
+        self.assertEqual(pair_seen, {0, 1})  # two gatherings, the same partners at both
+        self.assertEqual(len(partners), 8)
+        self.assertEqual(rules.state["pairs"], [["being0", "being1"], ["being2", "being3"],
+                                                ["being4", "being5"], ["being6", "being7"]])
+        self.assertNotIn("being8", partners)
+
+    def test_a_pair_gathering_note_names_the_partner(self):
+        env = world(villages.Options(pairs=True, meeting_food=False), TAGS + ["being8"])
+        notes = env.step({})[-1]
+        self.assertEqual(notes["being0"]["Season"], "A gathering has begun. For 14 turns you are with B1 of the east "
+                                                    "village, away from everyone else. No food grows here.")
+        self.assertIn("you stay on your home ground", notes["being8"]["Season"])
+
+    def test_food_grows_on_every_pair_ground(self):
+        options = villages.Options(pairs=True)
+        env = world(options)
+        env.step({})
+        env.food.clear()
+        for _ in range(10):
+            env.step({})
+        near = {min(range(4), key=lambda i: env.distance(p, options.pair_grounds[i])) for p in env.food}
+        self.assertEqual(near, {0, 1, 2, 3})
 
 
 if __name__ == "__main__":

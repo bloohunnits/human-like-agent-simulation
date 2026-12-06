@@ -2,7 +2,7 @@
 
 Short tries at a world where beings deal with each other, part for more than 20 turns and meet again. Each one is stopped as soon as a check fails. This page is written by `make trials` from the records in `trials/`. Do not edit it by hand. How to run one: `.claude/skills/reunion-trial/SKILL.md`.
 
-19 trials, $7.27 in all.
+20 trials, $7.95 in all.
 
 | Trial | Idea | Turns | Alive | Busy | Gifts | Thefts | Child requests | Pairs | Returns | With a past | Cost | How it ended |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -25,6 +25,7 @@ Short tries at a world where beings deal with each other, part for more than 20 
 | `try_exo_6` | try_exo_5 with meeting_food false: nothing grows at the gathering, so beings spend it with each other instead of eating, and can only ask for a child across villages | 8 of 60 | 9 | 3.0 | 0 | 0 | 2 | 1 | 0 | 0 | $0.09 | Stopped early |
 | `try_orbit_6` | try_orbit_2 with food worth 12 instead of 8 and room for 14: half as much food again, not twice, so families still form and parents who paid live to meet again | 52 of 56 | 8 | 7.7 | 28 | 0 | 4 | 9 | 0 | 0 | $0.71 | Stopped early |
 | `try_harvest_6` | try_harvest_5 with mixed parents, lives of 100 and room for 3 children: hunger gifts and child requests across villages in one world | 64 of 64 | 9 | 15.1 | 49 | 9 | 8 | 24 | 34 | 10 | $0.82 | Ran to the end |
+| `try_pairs_1` | The harvest world with gatherings in fixed pairs: each being meets one partner from the other village, alone, so a return is one being coming back | 68 of 68 | 8 | 6.3 | 23 | 0 | 3 | 6 | 8 | 6 | $0.68 | Ran to the end |
 
 ## Each trial
 
@@ -179,4 +180,12 @@ Short tries at a world where beings deal with each other, part for more than 20 
 - **Checks:** `37:pairs:1`, `61:alive:6`, `63:with_past:1`. Cost cap $0.90
 - **How it ended:** ran to the end
 - **What we saw:** Ran to turn 64, $0.82, 9 alive (6 of the first 8 plus 3 children). Nothing at all for 24 turns apart (busy 0). At the first gathering the child requests came: 8 asks, all across villages, and 3 births by turn 35 (Sprig to Finn and Goro, Leaf to Esme, Sprout to Esme and Finn). Most gifts were 1 energy to help a lean east being pay for a child. That cost lives: Dov (east) died of hunger on turn 29, the turn after he asked Esme. Ben (east) died on turn 45. Finn paid for two children and then took 1 energy from his child Sprig six times. At turn 60: 34 returns, 10 with a past, 5 pairs counted both ways, all with Finn (east): Ada, Cleo, Goro, Esme (child request) and Leaf. Leaf being west is inferred from who it stayed with. So one world did have child requests and hunger gifts across villages, but the pasts hang on one being, and two of the four lean beings starved. try_harvest_5 without children gave more pairs with a past (7) and no deaths. Next: try_harvest_5 for longer to see a second round of meeting again, or this world with a [3,1] harvest so the lean village can pay for a child.
+
+### `try_pairs_1`
+
+- **Idea:** The harvest world with gatherings in fixed pairs: each being meets one partner from the other village, alone, so a return is one being coming back
+- **Settings:** villages, `--scenario_options {"first":"apart","together":12,"apart":24,"harvest":[1,0],"meeting_food":false,"weak":25,"pairs":true}`
+- **Checks:** `37:pairs:2`, `61:alive:6`, `66:with_past:2`. Cost cap $0.90
+- **How it ended:** ran to the end
+- **What we saw:** Ran to turn 68 for $0.68, all checks passed. Pairs were Ada-Ben, Cleo-Dov, Esme-Finn, Goro-Hana. By the logs, on all 158 being-turns of the two gatherings each being saw only its partner (and the child Esme and Finn had). First gathering (24-35): the fed west gave to its east partner every time, 12 gifts, plus Dov gave one back to Cleo. Cleo gave Dov 40 and died of hunger at turn 58 in the lean stretch, so Dov spent the second gathering alone at home. Second gathering (60): 3 returns with a past, 6 counted both ways, each one being coming back to the same partner it dealt with: Ada-Ben, Esme-Finn, Goro-Hana. Then the deals went on with that partner: 2 child requests, a birth (FinnEsmeJr), gifts both ways. The 2 returns at turn 24 with no past are Esme and Finn, who were in sight at turn 0 before the world set everyone home. Next: the same world to turn 96 to see if the pasts carry to a third gathering. Replay, free: at the 6 returns a memory from the last time with the partner came back for 1 with no links, 1 with chained, 5 with returning and 5 with ACT-R. The memory of the gift turn itself: 1, 1, 0 and 4. Returning showed the last turn together (turn 35, the parting words), not the gift. The card builder under returning finds 9 moments here and 5 of them are these returns.
 

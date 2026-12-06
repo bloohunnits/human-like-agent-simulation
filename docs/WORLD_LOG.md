@@ -200,7 +200,7 @@ So the statement "no world has more than 4" is true of the busy worlds only. One
 
 ### Era 7. Short trials for returns with a past (Dec 5)
 
-A new way of working: a world is run for 70 turns at most, read while it runs, and stopped at the first check it fails (`scripts/trial.py`). Several run at once. Every trial and its note is in [REUNION_TRIALS.md](REUNION_TRIALS.md). 19 trials cost $7.27, less than four full worlds.
+A new way of working: a world is run for 70 turns at most, read while it runs, and stopped at the first check it fails (`scripts/trial.py`). Several run at once. Every trial and its note is in [REUNION_TRIALS.md](REUNION_TRIALS.md). 20 trials cost $7.95, less than four full worlds.
 
 Three lines of ideas, each from a lesson above:
 
@@ -219,7 +219,20 @@ Three lines of ideas, each from a lesson above:
 - **Lesson:** a gift needs the giver to know who is in need. Under 20 energy the being itself is warned. Others are only told when it drops under `weak`, which was 10.
 - **Lesson:** children add deals and cost lives. With mixed parents on top, two of the four lean beings starved after paying for a child.
 - **What came to mind at those returns, by replay:** nothing about the gift. At the 14 returns in `try_harvest_5` and the 10 in `try_harvest_6`, no links, chained and `returning` brought back the memory of the deal 0 times. ACT-R did 3 times of 24, all in `try_harvest_6`. Under `returning` the memories shown at turn 60 were from turns 36 to 59, the stretch apart. Ben's memory "Esme gave you 5 energy" from turn 28 was as alike as the winners (0.75 against 0.74) and had faded to 0.30 against their 0.96. Four beings return at once and there are three slots, often two, because these memories are long and the prompt allows 600 tokens of them.
-- **Lesson:** a world with returns with a past is now there, and the memory still does not use them. The next change is in the memory (more room, or a place kept for someone who is back), and replay can test it on these two worlds for free.
+- **Lesson, corrected the same night:** we first read this as a job for the memory. It was the world. A full gathering brings four beings back at once into a scene that reads like the turns before it, and no link can win there.
+
+**Gatherings in pairs (`try_pairs_1`, 68 turns, $0.68).** The same world with `pairs` on: at a gathering each being is alone with one fixed partner from the other village, out of sight of everyone else. Each fed being gave to its partner (13 gifts). At turn 60 there were 6 returns with a past, each to that same partner, and they went on dealing: gifts both ways, two child requests, one birth.
+
+| At the 6 returns, by replay | No links | Chained | Returning | ACT-R |
+| --- | --- | --- | --- | --- |
+| A memory from the last time with the partner came back | 1 | 1 | 5 | 5 |
+| The memory of the gift turn came back | 1 | 1 | 0 | 4 |
+
+- **Why it works:** a memory of a pair gathering is 40 to 90 words and names one being. In the full gatherings it was 150 to 330 words and named up to seven.
+- **What is still off:** `returning` shows the last turn together (the parting words), not the gift. And the beings ran on chained, so they did not see these memories.
+- **The cards:** the card builder under `returning` finds 9 moments in this world and 5 are the returns. In the two harvest worlds it found 10 and none was a return. Cards about reunions need a world that stages them one at a time.
+- **Three free checks on the harvest worlds, same night:** storing each deal as its own short memory brought it back at 3 of 14 and 0 of 10 returns, as filler. Reading all 24 returns, the old gift helped more than the memory shown in none of them, because the scene was about something else. And returns to notes are not counted at all: 35 in `try_harvest_5`, 5 by the note's writer.
+- **Lesson:** a return has to be one being coming back, to a scene where that being is what matters.
 - **Not known yet:** whether the pasts carry to a third gathering, and whether a second world with the same settings does the same. It is one trial. All 24 returns come from two gatherings, so they are not 24 separate cases.
 
 ## Part 2. What we changed in the memory
@@ -365,7 +378,9 @@ What the audit of Oct 30 found about behavior, which still holds:
 
 ## Part 7. What nobody has run yet
 
-- A full world on the `try_harvest_5` settings, past the third gathering. The 68-turn trial is in Era 7.
+- A full world on the `try_pairs_1` settings with `returning` live, past the third gathering. The 68-turn trial is in Era 7.
+- Other ways to bring one being back at a time: partners that change, a visitor, a wall between two halves of the map.
+- Counting returns to things, and cards for them.
 - Long lives on the newer engine (`--agent_lifespan 300`).
 - A bigger model on the newer engine.
 - The same world twice, links on and off. The engine cannot repeat a world, so this needs several runs of each.
