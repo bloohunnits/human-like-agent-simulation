@@ -57,9 +57,22 @@ Read the notes in `docs/REUNION_TRIALS.md` for each one. In short:
 - **One food area has nothing that parts beings.** Twice the food: nobody hungry, nobody asks, one pair (`try_orbit_5`). Food worth 12: families and gifts are back, each family stays in sight of itself, no returns at all (`try_orbit_6`). The 2 returns with a past in `try_orbit_2` look like luck.
 - **`--food_spawn_rate` takes whole numbers only.** To give a little more food, raise `--food-value`.
 
-- **The memory did not use those returns.** By replay, at the 14 returns with a past in `try_harvest_5` the `returning` formula brought back the memory of the gift 0 times. Recent memories took the slots. That is a job for the memory, not for more trials of the world.
+- **The memory did not use those returns, and the reason was the world.** By replay, at the 14 returns with a past in `try_harvest_5` the `returning` formula brought back the memory of the gift 0 times. All 8 beings met at once, so each being saw four others come back together, every memory of the gathering named everyone, and the return read like the turns just before it. See the third round.
 
 Still open: whether the pasts in `try_harvest_5` carry to a third gathering (turn 96), and whether a second world with the same settings does the same. One good trial is a lead.
+
+## What the third round added (December 5, 1 trial, $0.68, and three free checks)
+
+- **A return has to be one being coming back.** `try_pairs_1` is the harvest world with `pairs` on: at a gathering each being is alone with one fixed partner from the other village. Every fed being gave to its partner. At the second gathering there were 6 returns with a past, each to the same partner. By replay, a memory from the last time with that partner came back at 1 of 6 with no links, 1 of 6 with chained and **5 of 6 with `returning`**. In the harvest worlds without pairs it was 0 of 24.
+- **Why pairs work.** A memory of a pair gathering is 40 to 90 words and names one being. A memory of a full gathering was 150 to 330 words and named up to seven, so the link from any one of them was split over a dozen memories.
+- **`returning` brings back the last turn together, not the deal.** It showed turn 35, the parting words. The gift was on turns 24 to 31. ACT-R brought back the gift turn at 4 of 6.
+- **The card builder only finds returns in a world like this.** Under `returning` it finds 9 moments in `try_pairs_1` and 5 are the returns. In the two harvest worlds it found 10 and none was a return.
+- **Storing each deal as its own short memory did not fix the full gatherings** (3 of 14 and 0 of 10, and the hits were short memories filling leftover room). A link adds about 0.2 to a score and look-alike recent turns score 0.7 to 0.8.
+- **A return only matters when the past bears on the choice now.** Reading the 24 returns of the harvest worlds, the old gift helped more than the memory shown in 0, and it was unclear in 8. Everyone was busy with a dispute the gift had nothing to do with. In pairs the partner is the whole scene.
+- **The game tells a being about one gift a turn.** When several beings give to one being on the same turn, only the last is in its feedback (`base_env.py`, in the engine we do not change). Pairs avoid this.
+- **Returns to things are not counted.** `try_harvest_5` had 35 returns to notes, 5 by the being that wrote the note. Under `returning` there, 22 of 28 memories picked only because of a link came through a note.
+
+Still open: beings in `try_pairs_1` ran on chained, so they never saw these memories. The next world is pairs with `returning` live, long enough for three or four gatherings.
 
 ## Lines of ideas that follow from this
 
@@ -68,3 +81,4 @@ Still open: whether the pasts in `try_harvest_5` carry to a third gathering (tur
 3. **Both together**, once each is understood alone.
 4. **One food area and short sight**, with no calendar: the pattern of `world_hou_fixes` on the newer engine (`--vision_radius 3` or `4`, one food zone, long lives).
 5. **Longer lives** (`--agent_lifespan 300`), so a pair with a past is alive to meet again.
+6. **Pairs.** `pairs` stages each gathering as one partner at a time. Next shapes of the same idea: partners that change each gathering, one visitor sent to the other village, or a wall between two halves of the map that opens on a calendar.

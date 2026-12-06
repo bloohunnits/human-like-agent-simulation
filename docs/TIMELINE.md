@@ -17,7 +17,7 @@ One row per step, in order. Dates are from the repo history. The long version, w
 | 9 | Nov 30 to Dec 1 | A shorter, stricter grading list | 115 cards down to 30 |
 | 10 | Dec 1 to 3 | Three people graded | Links did not win |
 | 11 | Dec 3 | Asked why | The beings who come back are strangers |
-| 12 | Dec 5 | Short trials that stop early, three lines of ideas at once | One setting gave 14 returns with a past in 68 turns |
+| 12 | Dec 5 | Short trials that stop early, three lines of ideas at once | One setting gave 14 returns with a past in 68 turns. Staged in pairs, the memory used them at 5 of 6 |
 | 13 | Next | A full world on that setting, then the test | Not run yet |
 
 ## Step by step
@@ -91,17 +91,19 @@ One row per step, in order. Dates are from the repo history. The long version, w
 
 ### 12. Dec 5. Short trials that stop early
 
-- **Tried:** 19 worlds of 70 turns at most, each stopped at the first check it failed, three lines of ideas running at once. Mixed parents (a child only across villages), the harvest (one village fed, one hungry, nothing grows where they meet) and one food area with short sight.
+- **Tried:** 20 worlds of 70 turns at most, each stopped at the first check it failed, three lines of ideas running at once. Mixed parents (a child only across villages), the harvest (one village fed, one hungry, nothing grows where they meet) and one food area with short sight.
 - **Result:** the harvest worked once fed beings were told who was weak. `try_harvest_5`: 14 returns with a past at the second gathering, all 8 beings alive, busy 15.1. Seven pairs, all across villages, each with a gift on record. The best busy world before had 4 in 300 turns. Mixed parents works when a pair asks, which is rare. One food area has nothing that parts beings.
-- **What the memory did there, by replay:** at those 14 returns `returning` brought back the memory of the gift 0 times. Recent memories took the slots. The world is no longer what is missing. See Era 7 in [WORLD_LOG.md](WORLD_LOG.md).
-- **Cost:** $7.27 for all 19. Four were stopped by a check by turn 11 for about ten cents each.
-- **Also built:** the trial runner, three new village settings and a skill so any teammate's agent can run trials. See [REUNION_TRIALS.md](REUNION_TRIALS.md).
+- **What the memory did there, by replay:** at those 14 returns `returning` brought back the memory of the gift 0 times. Recent memories took the slots. We first read that as a job for the memory. It was the world: everyone came back at once.
+- **Gatherings in pairs:** `try_pairs_1` sets each being down alone with one partner from the other village. 6 returns with a past, and at 5 of them `returning` brought back a memory of that partner (1 of 6 with no links). The card builder finds those returns. See Era 7 in [WORLD_LOG.md](WORLD_LOG.md).
+- **Cost:** $7.95 for all 20. Four were stopped by a check by turn 11 for about ten cents each.
+- **Also built:** the trial runner, four new village settings and a skill so any teammate's agent can run trials. See [REUNION_TRIALS.md](REUNION_TRIALS.md).
 
 ### 13. Next
 
-- **A full world** on the `try_harvest_5` settings, to see whether the pasts carry to a third gathering and beyond. It is one trial so far.
-- **The memory:** on replay of `try_harvest_5`, try more room for memories or a place kept for someone who is back. Free.
-- **The test:** at returns with a past, does the old memory come to mind and what does the being do next.
+- **A full world** on the `try_pairs_1` settings with `returning` live, so beings see the memories and there are three or four gatherings of returns.
+- **Cards from the returns** of that world. The card builder already finds them there.
+- **The memory:** `returning` brings back the last turn together, not the deal. Try on replay which memory of a returning being should be kept. Free.
+- **Things:** count returns to notes and other things, not only to beings.
 - **Ryan:** longer lives, or a bigger model.
 
 ## By the numbers
