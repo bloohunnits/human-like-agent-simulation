@@ -1,0 +1,99 @@
+{
+ "name": "try_orbit_1",
+ "round": "2026-12-05",
+ "idea": "One food area, sight of 3 steps and lives of 300 turns on the busy settings: beings lose sight of each other and come back to the same food",
+ "villages": false,
+ "flags": [
+  "--food_zones",
+  "[[15,15]]",
+  "--vision_radius",
+  "3",
+  "--agent_lifespan",
+  "300"
+ ],
+ "turns_asked": 70,
+ "needs": [
+  "25:pairs:2",
+  "50:returns:1",
+  "62:with_past:1"
+ ],
+ "max_cost": 0.7,
+ "started": "2026-12-05T19:32:47",
+ "ended": "2026-12-05T19:36:27",
+ "commit": "9774da6",
+ "stop": "failed",
+ "why": "the trial runner was cut off before the world ended",
+ "checks": [
+  {
+   "silent": false,
+   "turns": 1,
+   "alive": 10,
+   "busy": 10.0,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.01
+  },
+  {
+   "silent": false,
+   "turns": 11,
+   "alive": 11,
+   "busy": 3.6,
+   "gifts": 1,
+   "takes": 0,
+   "asks": 2,
+   "pairs": 2,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 2,
+   "cost": 0.12
+  },
+  {
+   "silent": false,
+   "turns": 20,
+   "alive": 11,
+   "busy": 5.3,
+   "gifts": 8,
+   "takes": 0,
+   "asks": 2,
+   "pairs": 2,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 9,
+   "cost": 0.22
+  },
+  {
+   "silent": false,
+   "turns": 31,
+   "alive": 9,
+   "busy": 6.5,
+   "gifts": 9,
+   "takes": 5,
+   "asks": 4,
+   "pairs": 5,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 11,
+   "cost": 0.36
+  }
+ ],
+ "now": {
+  "silent": false,
+  "turns": 31,
+  "alive": 9,
+  "busy": 6.4,
+  "gifts": 9,
+  "takes": 5,
+  "asks": 4,
+  "pairs": 5,
+  "returns": 0,
+  "with_past": 0,
+  "hungry": 11,
+  "cost": 0.38
+ },
+ "note": "Cut off at turn 31 when the agent running it was stopped to switch models. Up to then: 9 of 10 alive, 4 child requests, 5 pairs who dealt, no return yet. Worth repeating as it stood. Repeated as try_orbit_2."
+}

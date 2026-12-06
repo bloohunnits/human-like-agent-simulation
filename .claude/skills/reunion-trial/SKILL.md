@@ -29,7 +29,7 @@ $PY scripts/trial.py try_exo_2 --villages --turns 70 --round 2026-12-05 \
     -- --max_agents 14 --scenario_options '{"together":8,"apart":24,"mixed_parents":true}'
 ```
 
-Run it from the repo root, in the background, and read its output when it ends. A 70-turn trial takes about 10 minutes and costs $0.40 to $0.80. It prints one line every 10 turns.
+Run it from the repo root, in the background, and read its output when it ends. A 70-turn trial takes about 10 minutes and costs $0.40 to $0.80. It prints one line every 10 turns. If a record still says "running" after its process is gone, finish it with `$PY scripts/trial.py --close <name>`.
 
 - **Name.** `try_<line>_<number>`, new every time. A name is never reused, because every trial keeps its record, the failed ones too.
 - **Idea.** One sentence a teammate can read in a table: what is different and why it should help.
@@ -72,7 +72,7 @@ Put a check a turn or two after the moment it is about, because the runner looks
 ## Money
 
 - Trials in one round share one budget. The runner adds up every record in the round, counts a running trial at its cost cap, and refuses to start a trial that would go over. Use the `--round` and `--budget` you were given. Do not raise either.
-- `--max-cost` (default $0.80) stops a single trial.
+- `--max-cost` (default $0.80) stops a single trial. A trial costs about $0.0014 for each being on each turn, so 8 beings for 70 turns is about $0.80 and a world that grows to 13 beings costs half as much again. Before you start, check that the turn your last check is on fits under the cap. If it does not, shorten the calendar. A trial that hits its cap just before the turn that matters is money spent for nothing.
 - If a trial ends with "the model is not answering", the key or the balance is the problem. Stop and report it. The team adds credit at https://platform.openai.com/settings/organization/billing/
 - Do not run `make story` or pass `--story`. Do not start full worlds (`make run`, `make run-villages`). Do not click "story" on the world page. Those cost money outside the budget.
 - Never print the key in `code/terralingua/.env`.

@@ -1,0 +1,123 @@
+{
+ "name": "try_harvest_3",
+ "round": "2026-12-05",
+ "idea": "Same harvest world with a 12-turn gathering instead of 8: the lean village spends about 9 turns under 20 energy next to fed beings",
+ "villages": true,
+ "flags": [
+  "--scenario_options",
+  "{\"first\":\"apart\",\"together\":12,\"apart\":28,\"harvest\":[1,0],\"meeting_food\":false}"
+ ],
+ "turns_asked": 70,
+ "needs": [
+  "42:pairs:1",
+  "68:alive:6",
+  "69:with_past:1"
+ ],
+ "max_cost": 0.7,
+ "started": "2026-12-05T19:41:14",
+ "ended": "2026-12-05T19:44:47",
+ "commit": "5c169e5",
+ "stop": "stopped early",
+ "why": "at turn 42, pairs was 0 and the check asked for at least 1",
+ "checks": [
+  {
+   "silent": false,
+   "turns": 1,
+   "alive": 8,
+   "busy": 12.5,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.01
+  },
+  {
+   "silent": false,
+   "turns": 10,
+   "alive": 8,
+   "busy": 1.2,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.1
+  },
+  {
+   "silent": false,
+   "turns": 21,
+   "alive": 8,
+   "busy": 0.6,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.22
+  },
+  {
+   "silent": false,
+   "turns": 32,
+   "alive": 8,
+   "busy": 0.4,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 4,
+   "with_past": 0,
+   "hungry": 3,
+   "cost": 0.34
+  },
+  {
+   "silent": false,
+   "turns": 40,
+   "alive": 8,
+   "busy": 0.3,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 4,
+   "with_past": 0,
+   "hungry": 22,
+   "cost": 0.43
+  },
+  {
+   "silent": false,
+   "turns": 42,
+   "alive": 8,
+   "busy": 0.3,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 4,
+   "with_past": 0,
+   "hungry": 50,
+   "cost": 0.46
+  }
+ ],
+ "now": {
+  "silent": false,
+  "turns": 42,
+  "alive": 8,
+  "busy": 0.3,
+  "gifts": 0,
+  "takes": 0,
+  "asks": 0,
+  "pairs": 0,
+  "returns": 4,
+  "with_past": 0,
+  "hungry": 50,
+  "cost": 0.46
+ },
+ "note": "Stopped at turn 42 by pairs 0. East arrived at 22 and left at 11, west had 56 to 102, all 8 alive, all in sight of each other at the meeting ground for 12 turns. Still 0 gifts, 0 thefts, 0 asks, busy 0.3. Ben spent the gathering trying to step into Hana's cell. Dov kept walking west toward a food cluster that does not grow there. The hungry beings never looked at the fed ones as a source of energy, and nothing told the fed ones who was starving (weak is 10, so nobody was shown as weak). Next: the same world with weak 25, so the fed beings see the lean village as weak from the first turn of the gathering."
+}

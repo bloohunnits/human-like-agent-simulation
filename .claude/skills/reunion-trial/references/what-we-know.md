@@ -37,6 +37,18 @@ So the open question is narrow: **get two beings from different villages to deal
 - **The map wraps.** A being that walked west from the west village reached the east one. The villages now set a stray back (`stray`).
 - **Luck.** The same settings gave a world with 3 gifts and a world with 104. One good trial is a lead. Two is a result.
 
+## What the first round of trials added (December 5, 12 trials, $4.44)
+
+Read the notes in `docs/REUNION_TRIALS.md` for each one. In short:
+
+- **Mixed parents works when a pair asks.** `try_exo_3`: one pair from different villages asked on turns 1 and 2, parted, and each saw the other again at turn 32 with the request on record. Those are the first returns with a past in a village world. One lasting pair gives 2 at every gathering.
+- **Asking is a coin toss when food is plenty.** With lives of 400 turns nobody asked (`try_exo_1`). With lives of 100, one pair asked in one world and none in the next (`try_exo_3`, `try_exo_4`). Those worlds were quiet (busy 1.2 and 2.5), so they could not be graded anyway.
+- **Hunger alone does not start deals.** `try_harvest_2` and `_3`: the lean village got down to 11 energy next to fed beings and nobody gave or took.
+- **Fed beings give when they are told who is weak.** `try_harvest_4`, the same world with `weak` 25: 12 gifts, 7 pairs, 2 of the gifts from a west being to an east being at the gathering, all 8 alive. One trial, so a lead. It hit its cost cap 5 turns before the second gathering.
+- **Busy and a return with a past can share a world.** `try_orbit_2` (no calendar, one food area, sight 3, lives of 300): busy 28.6, 69 gifts, 14 pairs, 2 returns with a past at turn 46. Children make it busy, and they also took it to 13 beings, starved 5 and used up the cost cap by turn 49.
+- **No room for children, no life.** `try_orbit_3` (`--max_agents` equal to `--init_agents`): 26 turns of nothing.
+- **Cost.** A trial costs about $0.0014 for each being on each turn: 8 beings for 70 turns is about $0.80. Three trials hit the $0.70 cap just before the turn that mattered. Work out the cost first and set the calendar so the deciding turn fits.
+
 ## Lines of ideas that follow from this
 
 1. **Mixed parents.** `mixed_parents` lets a being ask for a child only with someone from the other village. Family is what makes beings deal, and the calendar then parts the two parents. Needs room for children (`--max_agents` above `--init_agents`) and enough food that a parent who paid 25 lives to the next gathering.

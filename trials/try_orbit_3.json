@@ -1,0 +1,101 @@
+{
+ "name": "try_orbit_3",
+ "round": "2026-12-05",
+ "idea": "try_orbit_2 with room for no extra beings (max 10): fewer births, so less hunger and a cheaper turn, so the world lives long enough for a second round of meeting again",
+ "villages": false,
+ "flags": [
+  "--food_zones",
+  "[[15,15]]",
+  "--vision_radius",
+  "3",
+  "--agent_lifespan",
+  "300",
+  "--max_agents",
+  "10"
+ ],
+ "turns_asked": 70,
+ "needs": [
+  "25:pairs:2",
+  "50:returns:1",
+  "62:with_past:1"
+ ],
+ "max_cost": 0.7,
+ "started": "2026-12-05T19:43:28",
+ "ended": "2026-12-05T19:46:10",
+ "commit": "5c169e5",
+ "stop": "stopped early",
+ "why": "at turn 26, pairs was 0 and the check asked for at least 2",
+ "checks": [
+  {
+   "silent": false,
+   "turns": 2,
+   "alive": 10,
+   "busy": 6.2,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.01
+  },
+  {
+   "silent": false,
+   "turns": 10,
+   "alive": 10,
+   "busy": 1.0,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.1
+  },
+  {
+   "silent": false,
+   "turns": 20,
+   "alive": 10,
+   "busy": 0.5,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.22
+  },
+  {
+   "silent": false,
+   "turns": 26,
+   "alive": 10,
+   "busy": 0.4,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.28
+  }
+ ],
+ "now": {
+  "silent": false,
+  "turns": 26,
+  "alive": 10,
+  "busy": 0.4,
+  "gifts": 0,
+  "takes": 0,
+  "asks": 0,
+  "pairs": 0,
+  "returns": 0,
+  "with_past": 0,
+  "hungry": 0,
+  "cost": 0.28
+ },
+ "note": "Dead quiet. Stopped at turn 26 by 25:pairs:2 (pairs 0). $0.28. With --max_agents 10 and 10 beings, no child request, no gift, no theft and nobody hungry in 26 turns. The whole feed is one note at turn 0. Busy fell from 6.2 to 0.4. I think the child request is off the menu when the world is full (not checked), and without children nobody pays 25 and nobody goes hungry, so nobody deals. This agrees with what-we-know: family and hunger drive the busy world. Capping births is the wrong way to cut cost. Next: back to try_orbit_2 with --init_agents 6, so children still come but each turn is cheaper and the world can reach a second round of meeting again inside $0.70."
+}

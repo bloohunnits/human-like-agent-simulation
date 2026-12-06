@@ -1,0 +1,72 @@
+{
+ "name": "try_exo_4",
+ "round": "2026-12-05",
+ "idea": "Mixed parents with lives of 100 and a shorter calendar (6 together, 22 apart) so the third gathering at turn 56 fits under the cost cap",
+ "villages": true,
+ "flags": [
+  "--max_agents",
+  "14",
+  "--agent_lifespan",
+  "100",
+  "--scenario_options",
+  "{\"together\":6,\"apart\":22,\"mixed_parents\":true}"
+ ],
+ "turns_asked": 60,
+ "needs": [
+  "10:asks:2",
+  "28:alive:6",
+  "31:with_past:1",
+  "58:with_past:3"
+ ],
+ "max_cost": 0.7,
+ "started": "2026-12-05T19:43:54",
+ "ended": "2026-12-05T19:45:07",
+ "commit": "5c169e5",
+ "stop": "stopped early",
+ "why": "at turn 10, asks was 0 and the check asked for at least 2",
+ "checks": [
+  {
+   "silent": false,
+   "turns": 2,
+   "alive": 8,
+   "busy": 6.2,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.02
+  },
+  {
+   "silent": false,
+   "turns": 10,
+   "alive": 8,
+   "busy": 2.5,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.11
+  }
+ ],
+ "now": {
+  "silent": false,
+  "turns": 10,
+  "alive": 8,
+  "busy": 2.5,
+  "gifts": 0,
+  "takes": 0,
+  "asks": 0,
+  "pairs": 0,
+  "returns": 0,
+  "with_past": 0,
+  "hungry": 0,
+  "cost": 0.11
+ },
+ "note": "Stopped at turn 10 by 10:asks:2 (asks 0), $0.11. Same world as try_exo_3 with a 6 and 22 calendar, and this time nobody asked: 8 beings stepped, wrote two notes, nobody hungry. In try_exo_3 the one ask came on turn 1 from Esme. So lives of 100 alone make an ask a coin toss, not a habit. Next: keep this calendar and set old_age to 100, so every being is told from the start that only children carry on, which the world already says at 20 turns left."
+}

@@ -1,0 +1,67 @@
+{
+ "name": "try_harvest_1",
+ "round": "2026-12-05",
+ "idea": "Start apart for 28 turns with all the food at one village, then a gathering where nothing grows: the lean village arrives at 22 energy and drops under 20 next to fed beings",
+ "villages": true,
+ "flags": [
+  "--scenario_options",
+  "{\"first\":\"apart\",\"together\":8,\"apart\":28,\"harvest\":[1,0],\"meeting_food\":false}"
+ ],
+ "turns_asked": 70,
+ "needs": [
+  "38:pairs:1",
+  "64:alive:6",
+  "67:with_past:1"
+ ],
+ "max_cost": 0.7,
+ "started": "2026-12-05T19:34:57",
+ "ended": "2026-12-05T19:36:26",
+ "commit": "9774da6",
+ "stop": "failed",
+ "why": "the trial runner was cut off before the world ended",
+ "checks": [
+  {
+   "silent": false,
+   "turns": 2,
+   "alive": 8,
+   "busy": 0.0,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.01
+  },
+  {
+   "silent": false,
+   "turns": 11,
+   "alive": 8,
+   "busy": 0.0,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.1
+  }
+ ],
+ "now": {
+  "silent": false,
+  "turns": 11,
+  "alive": 8,
+  "busy": 0.0,
+  "gifts": 0,
+  "takes": 0,
+  "asks": 0,
+  "pairs": 0,
+  "returns": 0,
+  "with_past": 0,
+  "hungry": 0,
+  "cost": 0.1
+ },
+ "note": "Cut off at turn 11 when the agent running it was stopped to switch models, before the first gathering at turn 22. Nothing to learn. Repeated as try_harvest_2."
+}

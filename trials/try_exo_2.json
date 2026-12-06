@@ -1,0 +1,29 @@
+{
+ "name": "try_exo_2",
+ "round": "2026-12-05",
+ "idea": "Mixed parents with lives of 100 turns instead of 400: a being that sees about 100 turns left asks for a child at the first gathering, and it can only ask across villages",
+ "villages": true,
+ "flags": [
+  "--max_agents",
+  "14",
+  "--agent_lifespan",
+  "100",
+  "--scenario_options",
+  "{\"together\":8,\"apart\":24,\"mixed_parents\":true}"
+ ],
+ "turns_asked": 70,
+ "needs": [
+  "10:asks:2",
+  "34:alive:6",
+  "37:with_past:1"
+ ],
+ "max_cost": 0.7,
+ "started": "2026-12-05T19:36:00",
+ "ended": "2026-12-05T19:36:26",
+ "commit": "9774da6",
+ "stop": "failed",
+ "why": "the trial runner was cut off before the world ended",
+ "checks": [],
+ "now": {},
+ "note": "Never ran a turn. The agent running it was stopped to switch models. It was going to repeat try_exo_1 with lives of 100 turns."
+}
