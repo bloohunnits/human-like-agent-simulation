@@ -1,0 +1,103 @@
+{
+ "name": "try_orbit_5",
+ "round": "2026-12-05b",
+ "idea": "try_orbit_2 with twice the food (spawn rate 2) and room for 14: parents who pay for a child live long enough to part and meet again",
+ "villages": false,
+ "flags": [
+  "--food_zones",
+  "[[15,15]]",
+  "--vision_radius",
+  "3",
+  "--agent_lifespan",
+  "300",
+  "--food_spawn_rate",
+  "2",
+  "--max_agents",
+  "14"
+ ],
+ "turns_asked": 56,
+ "needs": [
+  "25:pairs:2",
+  "45:alive:8",
+  "52:with_past:1"
+ ],
+ "max_cost": 0.9,
+ "started": "2026-12-05T19:52:29",
+ "ended": "2026-12-05T19:55:12",
+ "commit": "0dcc95e",
+ "stop": "stopped early",
+ "why": "at turn 26, pairs was 1 and the check asked for at least 2",
+ "checks": [
+  {
+   "silent": false,
+   "turns": 2,
+   "alive": 10,
+   "busy": 22.2,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.01
+  },
+  {
+   "silent": false,
+   "turns": 10,
+   "alive": 10,
+   "busy": 16.0,
+   "gifts": 4,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 1,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.1
+  },
+  {
+   "silent": false,
+   "turns": 22,
+   "alive": 9,
+   "busy": 12.3,
+   "gifts": 6,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 1,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.25
+  },
+  {
+   "silent": false,
+   "turns": 26,
+   "alive": 9,
+   "busy": 10.3,
+   "gifts": 6,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 1,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.29
+  }
+ ],
+ "now": {
+  "silent": false,
+  "turns": 26,
+  "alive": 9,
+  "busy": 10.3,
+  "gifts": 6,
+  "takes": 0,
+  "asks": 0,
+  "pairs": 1,
+  "returns": 0,
+  "with_past": 0,
+  "hungry": 0,
+  "cost": 0.29
+ },
+ "note": "Quiet. Stopped at turn 26 by 25:pairs:2 (pairs 1), $0.29. With twice the food nobody asked for a child, nobody stole and nobody was hungry: 0 asks against 15 in try_orbit_2, busy fell from 22 at turn 2 to 10.3. The one pair was Cleo and Iris: Cleo gave Iris 10, 5, 5, 5, 10 and 1 energy on turns 2 to 12 to buy a note, then starved on turn 13 still promising to repay. Everyone else wrote marker notes and stepped. I think plenty of food takes away the reason to start a family (not checked, and asks were a coin toss before too). So twice the food is too much. Next: an amount in between. food_spawn_rate is read as a whole number, so keep spawn 1 and raise --food-value from 8 to 12, half as much again."
+}

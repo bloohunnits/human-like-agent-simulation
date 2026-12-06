@@ -35,7 +35,7 @@ Note `--max_agents 8` with 8 beings: no child can be born until someone dies. Ra
 | `--grid_size N` | The map is N by N and wraps around | 30 busy, 48 villages |
 | `--vision_radius N` | How far a being sees | 6. At 3 on a big map nobody met |
 | `--food_zones [[x,y],...]` | Where food grows (the villages move it themselves) | |
-| `--food_spawn_rate N` | Pieces of food a turn, on average | 1 busy, 2 villages. A being burns 1 energy a turn |
+| `--food_spawn_rate N` | Pieces of food a turn, on average. Whole numbers only | 1 busy, 2 villages. A being burns 1 energy a turn |
 | `--food-value N` | Energy in a piece | 8. At 5 the world starved |
 | `--init_food N` | Energy of food on the map at the start | 100 |
 | `--memory-condition NAME` | The memory formula | `chained` is the usual. `returning` is ours. The formula does not change returns with a past much, so leave it unless told |

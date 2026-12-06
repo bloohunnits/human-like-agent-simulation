@@ -17,7 +17,8 @@ One row per step, in order. Dates are from the repo history. The long version, w
 | 9 | Nov 30 to Dec 1 | A shorter, stricter grading list | 115 cards down to 30 |
 | 10 | Dec 1 to 3 | Three people graded | Links did not win |
 | 11 | Dec 3 | Asked why | The beings who come back are strangers |
-| 12 | Next | Stage the deal, then the parting, then the return | Not run yet |
+| 12 | Dec 5 | Short trials that stop early, three lines of ideas at once | One setting gave 14 returns with a past in 68 turns |
+| 13 | Next | A full world on that setting, then the test | Not run yet |
 
 ## Step by step
 
@@ -88,11 +89,18 @@ One row per step, in order. Dates are from the repo history. The long version, w
 - **Result:** no busy world has more than 4 of them, and 27 of our 30 worlds have none. Beings who deal with each other stay together, and the ones who come back are strangers. A memory loses its place among the three that come to mind after about 10 turns and fades under the cutoff after 40 to 60.
 - **Also built:** one-command setup for teammates, a key check before a run, a page that reads a world in plain words and a model's short account of each run.
 
-### 12. Next
+### 12. Dec 5. Short trials that stop early
 
-- **Ben:** stage the deal, then the parting, then the return.
+- **Tried:** 19 worlds of 70 turns at most, each stopped at the first check it failed, three lines of ideas running at once. Mixed parents (a child only across villages), the harvest (one village fed, one hungry, nothing grows where they meet) and one food area with short sight.
+- **Result:** the harvest worked once fed beings were told who was weak. `try_harvest_5`: 14 returns with a past at the second gathering, all 8 beings alive, busy 15.1. Seven pairs, all across villages, each with a gift on record. The best busy world before had 4 in 300 turns. Mixed parents works when a pair asks, which is rare. One food area has nothing that parts beings.
+- **Cost:** $7.27 for all 19. Four were stopped by a check by turn 11 for about ten cents each.
+- **Also built:** the trial runner, three new village settings and a skill so any teammate's agent can run trials. See [REUNION_TRIALS.md](REUNION_TRIALS.md).
+
+### 13. Next
+
+- **A full world** on the `try_harvest_5` settings, to see whether the pasts carry to a third gathering and beyond. It is one trial so far.
+- **The test:** at returns with a past, does the old memory come to mind and what does the being do next.
 - **Ryan:** longer lives, or a bigger model.
-- **The test:** at reunions with a past, does the old memory come to mind and what does the being do next.
 
 ## By the numbers
 

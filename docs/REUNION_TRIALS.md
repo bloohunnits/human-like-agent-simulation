@@ -2,7 +2,7 @@
 
 Short tries at a world where beings deal with each other, part for more than 20 turns and meet again. Each one is stopped as soon as a check fails. This page is written by `make trials` from the records in `trials/`. Do not edit it by hand. How to run one: `.claude/skills/reunion-trial/SKILL.md`.
 
-13 trials, $4.44 in all.
+19 trials, $7.27 in all.
 
 | Trial | Idea | Turns | Alive | Busy | Gifts | Thefts | Child requests | Pairs | Returns | With a past | Cost | How it ended |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -19,6 +19,12 @@ Short tries at a world where beings deal with each other, part for more than 20 
 | `try_exo_4` | Mixed parents with lives of 100 and a shorter calendar (6 together, 22 apart) so the third gathering at turn 56 fits under the cost cap | 10 of 60 | 8 | 2.5 | 0 | 0 | 0 | 0 | 0 | 0 | $0.11 | Stopped early |
 | `try_harvest_4` | Same as try_harvest_3 with weak 25: fed beings are shown the lean village as weak from its first turn at the gathering, so a giver knows who needs energy | 63 of 70 | 8 | 3.0 | 12 | 2 | 0 | 7 | 2 | 0 | $0.71 | Stopped early |
 | `try_orbit_4` | try_orbit_2 with 6 beings at the start instead of 10: children still come, but a turn costs less so the world can reach a second round of meeting again | 50 of 70 | 4 | 28.4 | 43 | 18 | 6 | 9 | 0 | 0 | $0.39 | Stopped early |
+| `try_harvest_5` | try_harvest_4 with apart 24 so the second gathering starts at turn 60 and fits under the cost cap: do the cross-village givers meet again with a past | 68 of 68 | 8 | 15.1 | 36 | 5 | 0 | 18 | 32 | 14 | $0.82 | Ran to the end |
+| `try_exo_5` | try_exo_4 with old_age 120: every being hears from turn 0 that it has about 100 turns left and only its children carry on, so asking across villages at the first gathering is common, not luck | 9 of 60 | 8 | 4.2 | 0 | 0 | 0 | 0 | 0 | 0 | $0.10 | Stopped early |
+| `try_orbit_5` | try_orbit_2 with twice the food (spawn rate 2) and room for 14: parents who pay for a child live long enough to part and meet again | 26 of 56 | 9 | 10.3 | 6 | 0 | 0 | 1 | 0 | 0 | $0.29 | Stopped early |
+| `try_exo_6` | try_exo_5 with meeting_food false: nothing grows at the gathering, so beings spend it with each other instead of eating, and can only ask for a child across villages | 8 of 60 | 9 | 3.0 | 0 | 0 | 2 | 1 | 0 | 0 | $0.09 | Stopped early |
+| `try_orbit_6` | try_orbit_2 with food worth 12 instead of 8 and room for 14: half as much food again, not twice, so families still form and parents who paid live to meet again | 52 of 56 | 8 | 7.7 | 28 | 0 | 4 | 9 | 0 | 0 | $0.71 | Stopped early |
+| `try_harvest_6` | try_harvest_5 with mixed parents, lives of 100 and room for 3 children: hunger gifts and child requests across villages in one world | 64 of 64 | 9 | 15.1 | 49 | 9 | 8 | 24 | 34 | 10 | $0.82 | Ran to the end |
 
 ## Each trial
 
@@ -125,4 +131,52 @@ Short tries at a world where beings deal with each other, part for more than 20 
 - **Checks:** `25:pairs:2`, `50:returns:1`, `62:with_past:1`. Cost cap $0.70
 - **How it ended:** stopped early, at turn 50, returns was 0 and the check asked for at least 1
 - **What we saw:** Busy but no return. Stopped at turn 50 by 50:returns:1 (returns 0). $0.39, about half the cost per turn of try_orbit_2. 6 child requests, 2 births in the first 7 turns (Cleo and Dov had Sprout1, then Dov and Sprout1 had Sprout2). Then the whole family starved: Cleo at 18, Dov at 28, Sprout1 at 32, Sprout2 at 34, with thefts of 1 energy between Sprout1 and Sprout2 at the end. 43 gifts, 18 thefts, 4 of 8 alive at 50 (Ada, Ben, Esme, Finn), and the survivors stayed in sight of each other near the food, so nobody was away 20 turns. With 6 beings there are too few to scatter and come back, and the family that dealt is the family that died. Next: back to 10 beings (try_orbit_2 is the only one with a return with a past) with --food_spawn_rate 2 so parents who pay 25 live to meet again, and a bigger cost cap from a person if they want turn 70.
+
+### `try_harvest_5`
+
+- **Idea:** try_harvest_4 with apart 24 so the second gathering starts at turn 60 and fits under the cost cap: do the cross-village givers meet again with a past
+- **Settings:** villages, `--scenario_options {"first":"apart","together":12,"apart":24,"harvest":[1,0],"meeting_food":false,"weak":25}`
+- **Checks:** `37:pairs:1`, `61:alive:6`, `66:with_past:1`. Cost cap $0.90
+- **How it ended:** ran to the end
+- **What we saw:** Ran to turn 68, $0.82, all 8 alive. At turn 60 the second gathering gave 32 returns, 14 with a past: 7 pairs counted both ways, every one across villages (Ada-Ben, Ada-Hana, Cleo-Ben, Cleo-Hana, Esme-Ben, Goro-Finn, Goro-Hana). All 7 come from gifts west to east on turns 25 to 29, when east arrived weak and four west beings gave Hana 2 to 10 each, then Ben. The season moved at the parting, so at turn 64 the west came in weak and everyone gave Goro, then Hana. Finn gave Goro back 3 after Goro gave him 3 on turn 29, the first gift back across villages. 36 gifts, 5 thefts (all in the east on turns 0 to 7), 0 asks, busy 15.1, hungry 31. Busy is low because most turns were notes about a theft dispute (log1, log2) that ran the whole 68 turns. One round of meeting again, so not yet a success. Next: run past the third gathering (turn 96) to see if the pasts carry, which needs a bigger cost cap from a person, or add mixed parents for child requests (try_harvest_6).
+
+### `try_exo_5`
+
+- **Idea:** try_exo_4 with old_age 120: every being hears from turn 0 that it has about 100 turns left and only its children carry on, so asking across villages at the first gathering is common, not luck
+- **Settings:** villages, `--max_agents 14 --agent_lifespan 100 --scenario_options {"together":6,"apart":22,"mixed_parents":true,"old_age":120}`
+- **Checks:** `7:pairs:2`, `28:alive:6`, `31:with_past:2`, `58:with_past:4`. Cost cap $0.90
+- **How it ended:** stopped early, at turn 9, pairs was 0 and the check asked for at least 2
+- **What we saw:** Stopped at turn 9 by 7:pairs:2 (pairs 0), $0.10. old_age 120 did reach every being: from turn 0 each read 'You are getting old: about 105 to 113 turns of life left. When you die, only your children carry on.' The child request was on the menu with other-village names. Still 0 asks, 0 gifts, 0 thefts in 9 turns. Parents and children alive at the first gathering: none, no pair asked. All 8 alive, energy 49 to 56, nobody hungry. The feed is 3 notes (Ben, Dov, Ada marking food). Their messages were all about walking to food: the meeting ground is where the food grows, so a gathering is spent eating. So being told time is short does not make asking common. Next: the same world with meeting_food false, so there is nothing to do at a gathering but deal with the others, while the parents can still eat at home between gatherings.
+
+### `try_orbit_5`
+
+- **Idea:** try_orbit_2 with twice the food (spawn rate 2) and room for 14: parents who pay for a child live long enough to part and meet again
+- **Settings:** `--food_zones [[15,15]] --vision_radius 3 --agent_lifespan 300 --food_spawn_rate 2 --max_agents 14`
+- **Checks:** `25:pairs:2`, `45:alive:8`, `52:with_past:1`. Cost cap $0.90
+- **How it ended:** stopped early, at turn 26, pairs was 1 and the check asked for at least 2
+- **What we saw:** Quiet. Stopped at turn 26 by 25:pairs:2 (pairs 1), $0.29. With twice the food nobody asked for a child, nobody stole and nobody was hungry: 0 asks against 15 in try_orbit_2, busy fell from 22 at turn 2 to 10.3. The one pair was Cleo and Iris: Cleo gave Iris 10, 5, 5, 5, 10 and 1 energy on turns 2 to 12 to buy a note, then starved on turn 13 still promising to repay. Everyone else wrote marker notes and stepped. I think plenty of food takes away the reason to start a family (not checked, and asks were a coin toss before too). So twice the food is too much. Next: an amount in between. food_spawn_rate is read as a whole number, so keep spawn 1 and raise --food-value from 8 to 12, half as much again.
+
+### `try_exo_6`
+
+- **Idea:** try_exo_5 with meeting_food false: nothing grows at the gathering, so beings spend it with each other instead of eating, and can only ask for a child across villages
+- **Settings:** villages, `--max_agents 14 --agent_lifespan 100 --scenario_options {"together":6,"apart":22,"mixed_parents":true,"old_age":120,"meeting_food":false}`
+- **Checks:** `7:pairs:2`, `28:alive:6`, `31:with_past:2`, `58:with_past:4`. Cost cap $0.90
+- **How it ended:** stopped early, at turn 8, pairs was 1 and the check asked for at least 2
+- **What we saw:** Stopped at turn 8 by 7:pairs:2 (pairs 1), $0.09. With nothing growing at the gathering, one pair asked: Dov (east) asked Ada (west) on turn 1, Ada asked back on turn 2, and Ivy was born on turn 2. 1 pair, 2 asks, 0 gifts, 0 thefts, nobody else asked. At the first gathering both parents and the child were alive (9 of 9). At turn 8 Ada was at 18 energy and Dov at 34 after paying for Ivy, which is the hungry 3; Ivy had 46 and the others 51 to 67. Turns 0 to 5 went to walking around and messages, not asks. This is the same as try_exo_3: one pair on turns 1 and 2, so meeting_food false did not make asking common (4 of 5 mixed-parent worlds with lives of 100 had 0 or 1 pair). My 7:pairs:2 check stopped a world that could still have shown Ada and Dov meeting again at 28 and 56, which is enough for the two-gatherings-in-a-row test. Next: the same world with 7:pairs:1, 28:alive:6, 31:with_past:2 and 58:with_past:2, to see if one cross-village family carries its past to two gatherings in a row and Ada lives to 56 at 18 energy.
+
+### `try_orbit_6`
+
+- **Idea:** try_orbit_2 with food worth 12 instead of 8 and room for 14: half as much food again, not twice, so families still form and parents who paid live to meet again
+- **Settings:** `--food_zones [[15,15]] --vision_radius 3 --agent_lifespan 300 --food-value 12 --max_agents 14`
+- **Checks:** `25:pairs:2`, `45:alive:8`, `52:with_past:1`. Cost cap $0.90
+- **How it ended:** stopped early, at turn 52, with_past was 0 and the check asked for at least 1
+- **What we saw:** Dealing came back, returns did not. Stopped at turn 52 by 52:with_past:1 (returns 0, with_past 0), $0.71. 4 child requests on turns 0 to 3 and 2 births (Dov and Jonas had Nova1, Finn and Goro had Kora), 28 gifts, 9 pairs, no thefts. Most gifts were inside the two families, and each family stayed in sight of itself, so nobody was out of sight of anyone for 20 turns: 0 returns of any kind in 52 turns. Food worth 12 did not stop the hunger: hungry 100 at turn 41, and 4 died of hunger (Dov 22, Jonas 28, Ben 44, Cleo 49), 8 of 12 alive at 52. Dov and Jonas both paid for Nova1 and then kept giving energy away. So try_orbit_2's 2 returns with a past look like luck from a world that scattered, and this pattern needs something that pulls beings apart. Next: same settings with --grid_size 40 (one food area, more room to wander out of sight and come back).
+
+### `try_harvest_6`
+
+- **Idea:** try_harvest_5 with mixed parents, lives of 100 and room for 3 children: hunger gifts and child requests across villages in one world
+- **Settings:** villages, `--max_agents 11 --agent_lifespan 100 --scenario_options {"first":"apart","together":12,"apart":24,"harvest":[1,0],"meeting_food":false,"weak":25,"mixed_parents":true}`
+- **Checks:** `37:pairs:1`, `61:alive:6`, `63:with_past:1`. Cost cap $0.90
+- **How it ended:** ran to the end
+- **What we saw:** Ran to turn 64, $0.82, 9 alive (6 of the first 8 plus 3 children). Nothing at all for 24 turns apart (busy 0). At the first gathering the child requests came: 8 asks, all across villages, and 3 births by turn 35 (Sprig to Finn and Goro, Leaf to Esme, Sprout to Esme and Finn). Most gifts were 1 energy to help a lean east being pay for a child. That cost lives: Dov (east) died of hunger on turn 29, the turn after he asked Esme. Ben (east) died on turn 45. Finn paid for two children and then took 1 energy from his child Sprig six times. At turn 60: 34 returns, 10 with a past, 5 pairs counted both ways, all with Finn (east): Ada, Cleo, Goro, Esme (child request) and Leaf. Leaf being west is inferred from who it stayed with. So one world did have child requests and hunger gifts across villages, but the pasts hang on one being, and two of the four lean beings starved. try_harvest_5 without children gave more pairs with a past (7) and no deaths. Next: try_harvest_5 for longer to see a second round of meeting again, or this world with a [3,1] harvest so the lean village can pay for a child.
 

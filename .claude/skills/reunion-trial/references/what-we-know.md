@@ -49,6 +49,16 @@ Read the notes in `docs/REUNION_TRIALS.md` for each one. In short:
 - **No room for children, no life.** `try_orbit_3` (`--max_agents` equal to `--init_agents`): 26 turns of nothing.
 - **Cost.** A trial costs about $0.0014 for each being on each turn: 8 beings for 70 turns is about $0.80. Three trials hit the $0.70 cap just before the turn that mattered. Work out the cost first and set the calendar so the deciding turn fits.
 
+## What the second round added (December 5, 6 trials, $2.83)
+
+- **The harvest with `weak` 25 is the first setting that works.** `try_harvest_5` (start apart, all the food at one village, a 12-turn gathering where nothing grows, 24 turns apart, `weak` 25): **14 returns with a past at the second gathering, all 8 alive, busy 15.1**, in 68 turns for $0.82. The 14 are 7 pairs counted both ways, every pair across villages. Each past is a gift from a fed west being to a weak east being on turns 25 to 29. At the second gathering the west came in weak and got gifts back. The best any busy full world had was 4 in 300 turns.
+- **Adding mixed parents to it gave more asks and fewer pairs.** `try_harvest_6`: 8 child requests, all across villages, 3 births, 10 returns with a past. Paying for children starved 2 of the 4 east beings.
+- **Being told time is short does not make beings ask** (`try_exo_5`, `old_age` 120: no asks). In four mixed-parent worlds with plenty of food and lives of 100, two had one asking pair and two had none. Mixed parents is a helper for a world that is already busy. It does not drive one.
+- **One food area has nothing that parts beings.** Twice the food: nobody hungry, nobody asks, one pair (`try_orbit_5`). Food worth 12: families and gifts are back, each family stays in sight of itself, no returns at all (`try_orbit_6`). The 2 returns with a past in `try_orbit_2` look like luck.
+- **`--food_spawn_rate` takes whole numbers only.** To give a little more food, raise `--food-value`.
+
+Still open: whether the pasts in `try_harvest_5` carry to a third gathering (turn 96), and whether a second world with the same settings does the same. One good trial is a lead.
+
 ## Lines of ideas that follow from this
 
 1. **Mixed parents.** `mixed_parents` lets a being ask for a child only with someone from the other village. Family is what makes beings deal, and the calendar then parts the two parents. Needs room for children (`--max_agents` above `--init_agents`) and enough food that a parent who paid 25 lives to the next gathering.
