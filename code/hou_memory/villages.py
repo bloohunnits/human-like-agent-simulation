@@ -38,7 +38,9 @@ a reason to deal with each other first (docs/REUNION_TRIALS.md):
 - `pairs`: a gathering is in fixed pairs. The first west being is paired with
   the first east being, and so on. At each gathering a pair is set down on its
   own small ground, out of sight of the other pairs and of both homes, so a
-  return is one being coming back. A being with no partner alive stays home.
+  return is one being coming back. A being whose partner died gets a new one
+  at the next gathering, from those of the other village with no partner. A
+  being left over stays home.
   Sight counts the largest of the two offsets, so a ground at x 8 or 40 is 16
   columns from the homes at x 24: 6 of stray at home, 3 on a pair ground and
   6 of sight leave a free column. The pair grounds are 16 or more apart.
@@ -140,6 +142,18 @@ class Villages(Mechanic):
                 return (i, partner) if partner in env.agent_registry else None
         return None
 
+    def _mend(self, env):
+        """A being whose partner died gets a new one, from those of the other village with no partner."""
+        home, pairs = self.state["home"], self.state["pairs"]
+        whole = [all(t in env.agent_registry for t in pair) for pair in pairs]
+        paired = {t for pair, ok in zip(pairs, whole) if ok for t in pair}
+        free = ([t for t in home if t in env.agent_registry and home[t] == v and t not in paired] for v in (0, 1))
+        new = [list(pair) for pair in zip(*free)]
+        for i, ok in enumerate(whole):
+            if new and not ok:
+                pairs[i] = new.pop(0)
+        pairs.extend(new[:len(self.options.pair_grounds) - len(pairs)])
+
     def _ground(self, env, tag, phase):
         o = self.options
         if phase == "together" and o.pairs:
@@ -177,6 +191,8 @@ class Villages(Mechanic):
         if o.pairs and self.state["pairs"] is None:  # fixed once, from the first beings
             west, east = ([t for t in home if home[t] == v] for v in (0, 1))
             self.state["pairs"] = [list(p) for p in zip(west, east)][:len(o.pair_grounds)]
+        if o.pairs and turned and phase == "together":
+            self._mend(env)
         started = self.state["phase"] is None
         if turned:
             if self.state["phase"]:
