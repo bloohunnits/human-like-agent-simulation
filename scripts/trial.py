@@ -127,21 +127,22 @@ def free_port() -> int:
     raise SystemExit("No free port found.")
 
 
-def stop_group(pgid: int, grace: float = 20) -> None:
+def stop_group(proc: subprocess.Popen, grace: float = 20) -> None:
     """End the launcher, the proxy and the world. The world can outlive the
     launcher by many seconds and every turn it runs costs money, so wait for
-    the whole group and then force it."""
+    the whole group and then force it. On a Mac a group whose only member left
+    is a launcher that has ended but was not yet collected answers "not
+    permitted", which also means nothing is running."""
     for sig in (signal.SIGTERM, signal.SIGKILL):
-        try:
-            os.killpg(pgid, sig)
-        except ProcessLookupError:
-            return
         deadline = time.time() + grace
-        while time.time() < deadline:
+        while True:
+            proc.poll()  # collect the launcher once it has ended
             try:
-                os.killpg(pgid, 0)
-            except ProcessLookupError:
+                os.killpg(proc.pid, sig if deadline - time.time() > grace - 0.5 else 0)
+            except (ProcessLookupError, PermissionError):
                 return
+            if time.time() > deadline:
+                break
             time.sleep(0.5)
 
 
@@ -205,7 +206,7 @@ def run(args, flags: list[str]) -> int:
                 break
             time.sleep(10)
     finally:
-        stop_group(proc.pid)
+        stop_group(proc)
         if rec["stop"] == "running":
             rec["stop"], rec["why"] = "failed", "the trial runner was interrupted"
         rec["now"] = numbers(run_dir) or rec["now"]
@@ -257,6 +258,7 @@ if __name__ == "__main__":
     parser.add_argument("--max-cost", type=float, default=0.80, help="stop this trial at this many dollars (default 0.80)")
     parser.add_argument("--budget", type=float, default=float(os.environ.get("TRIAL_BUDGET", 5)), help="dollars for the whole round (default 5, or TRIAL_BUDGET)")
     parser.add_argument("--note", nargs=2, metavar=("NAME", "TEXT"), help="add what you saw to a finished trial")
+    parser.add_argument("--close", metavar="NAME", help="finish the record of a trial whose runner was cut off, from its world's logs")
     parser.add_argument("--feed", metavar="NAME", help="print what happened in a trial's world, line by line")
     parser.add_argument("--table", action="store_true", help="print every trial and write docs/REUNION_TRIALS.md")
     args = parser.parse_args(argv[:argv.index("--")] if "--" in argv else argv)
@@ -265,6 +267,19 @@ if __name__ == "__main__":
         rec = json.loads(path.read_text(encoding="utf-8"))
         rec["note"] = args.note[1]
         save(rec)
+    elif args.close:
+        import world
+        rec = json.loads((RECORDS / f"{args.close}.json").read_text(encoding="utf-8"))
+        if rec["stop"] != "running":
+            raise SystemExit(f"{args.close} is already closed: {rec['stop']}.")
+        rec["now"] = numbers(world.LOGS / args.close) or rec["now"]
+        why = failed([parse_need(n) for n in rec["needs"]], rec["now"], set()) if rec["now"] else None
+        rec["stop"], rec["why"] = ("stopped early", why) if why else ("failed", "the trial runner was cut off before the world ended")
+        rec["ended"] = datetime.now().isoformat(timespec="seconds")
+        if rec["now"] and (not rec["checks"] or rec["checks"][-1]["turns"] != rec["now"]["turns"]):
+            rec["checks"].append(rec["now"])
+        save(rec)
+        print(f"{args.close}: {rec['stop']}, {rec['why']}")
     elif args.feed:
         import world
         for e in world.read(world.LOGS / args.feed)["feed"]:
