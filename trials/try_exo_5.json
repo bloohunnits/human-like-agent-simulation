@@ -1,0 +1,72 @@
+{
+ "name": "try_exo_5",
+ "round": "2026-12-05b",
+ "idea": "try_exo_4 with old_age 120: every being hears from turn 0 that it has about 100 turns left and only its children carry on, so asking across villages at the first gathering is common, not luck",
+ "villages": true,
+ "flags": [
+  "--max_agents",
+  "14",
+  "--agent_lifespan",
+  "100",
+  "--scenario_options",
+  "{\"together\":6,\"apart\":22,\"mixed_parents\":true,\"old_age\":120}"
+ ],
+ "turns_asked": 60,
+ "needs": [
+  "7:pairs:2",
+  "28:alive:6",
+  "31:with_past:2",
+  "58:with_past:4"
+ ],
+ "max_cost": 0.9,
+ "started": "2026-12-05T19:52:20",
+ "ended": "2026-12-05T19:53:33",
+ "commit": "0dcc95e",
+ "stop": "stopped early",
+ "why": "at turn 9, pairs was 0 and the check asked for at least 2",
+ "checks": [
+  {
+   "silent": false,
+   "turns": 2,
+   "alive": 8,
+   "busy": 20.0,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.01
+  },
+  {
+   "silent": false,
+   "turns": 9,
+   "alive": 8,
+   "busy": 4.2,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.1
+  }
+ ],
+ "now": {
+  "silent": false,
+  "turns": 9,
+  "alive": 8,
+  "busy": 4.2,
+  "gifts": 0,
+  "takes": 0,
+  "asks": 0,
+  "pairs": 0,
+  "returns": 0,
+  "with_past": 0,
+  "hungry": 0,
+  "cost": 0.1
+ },
+ "note": "Stopped at turn 9 by 7:pairs:2 (pairs 0), $0.10. old_age 120 did reach every being: from turn 0 each read 'You are getting old: about 105 to 113 turns of life left. When you die, only your children carry on.' The child request was on the menu with other-village names. Still 0 asks, 0 gifts, 0 thefts in 9 turns. Parents and children alive at the first gathering: none, no pair asked. All 8 alive, energy 49 to 56, nobody hungry. The feed is 3 notes (Ben, Dov, Ada marking food). Their messages were all about walking to food: the meeting ground is where the food grows, so a gathering is spent eating. So being told time is short does not make asking common. Next: the same world with meeting_food false, so there is nothing to do at a gathering but deal with the others, while the parents can still eat at home between gatherings."
+}

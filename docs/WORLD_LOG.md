@@ -198,6 +198,30 @@ Returns with a past was added on Dec 3 and first measured on 7 worlds. Measured 
 
 So the statement "no world has more than 4" is true of the busy worlds only. One quiet world shows that a pair who deal early and then circle one food area will keep meeting.
 
+### Era 7. Short trials for returns with a past (Dec 5)
+
+A new way of working: a world is run for 70 turns at most, read while it runs, and stopped at the first check it fails (`scripts/trial.py`). Several run at once. Every trial and its note is in [REUNION_TRIALS.md](REUNION_TRIALS.md). 19 trials cost $7.27, less than four full worlds.
+
+Three lines of ideas, each from a lesson above:
+
+| Line | The idea | What happened |
+| --- | --- | --- |
+| Mixed parents | A child needs parents from different villages, so the calendar parts the two who asked | It works when a pair asks: 2 returns with a past in `try_exo_3`. With plenty of food asking is rare: of 4 worlds with lives of 100, 2 had one pair and 2 had none. Telling beings their time is short changed nothing |
+| The harvest | One village gets the food while apart, and nothing grows at the gathering. The season moves at each parting | Hunger alone started no deals, even at 11 energy next to fed beings. With `weak` 25, so fed beings are told who is weak, they gave: **`try_harvest_5` has 14 returns with a past at the second gathering, all 8 alive, busy 15.1** |
+| One food area | No calendar, sight of 3, long lives, as in `world_hou_fixes` | Busy, with families and gifts. Nothing parts the beings, so almost no returns. More food made it quiet |
+
+| World | What was new | Turns | Busy | Gifts | Thefts | Child requests | Returns | With a past | Alive | Cost |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `try_harvest_5` | Start apart, all the food at one village, 12 turns together where nothing grows, 24 apart, `weak` 25 | 68 | 15.1 | 36 | 5 | 0 | 32 | 14 | 8 of 8 | $0.82 |
+| `try_harvest_6` | The same with mixed parents, lives of 100 and room for 3 children | 64 | 15.1 | 49 | 9 | 8 | 34 | 10 | 9 of 11 | $0.82 |
+
+- **What happened in `try_harvest_5`:** the east village ate nothing for 24 turns and arrived at the gathering weak. Four west beings gave to Hana and Ben on turns 25 to 29. The villages parted. At turn 60 they met again: 7 pairs, every one across villages, each with a gift on record. This time the west came in weak and the east gave back.
+- **Lesson:** a gift needs the giver to know who is in need. Under 20 energy the being itself is warned. Others are only told when it drops under `weak`, which was 10.
+- **Lesson:** children add deals and cost lives. With mixed parents on top, two of the four lean beings starved after paying for a child.
+- **What came to mind at those returns, by replay:** nothing about the gift. At the 14 returns in `try_harvest_5` and the 10 in `try_harvest_6`, no links, chained and `returning` brought back the memory of the deal 0 times. ACT-R did 3 times of 24, all in `try_harvest_6`. Under `returning` the memories shown at turn 60 were from turns 36 to 59, the stretch apart. Ben's memory "Esme gave you 5 energy" from turn 28 was as alike as the winners (0.75 against 0.74) and had faded to 0.30 against their 0.96. Four beings return at once and there are three slots, often two, because these memories are long and the prompt allows 600 tokens of them.
+- **Lesson:** a world with returns with a past is now there, and the memory still does not use them. The next change is in the memory (more room, or a place kept for someone who is back), and replay can test it on these two worlds for free.
+- **Not known yet:** whether the pasts carry to a third gathering, and whether a second world with the same settings does the same. It is one trial. All 24 returns come from two gatherings, so they are not 24 separate cases.
+
 ## Part 2. What we changed in the memory
 
 | When | Change | Why | What it did |
@@ -341,7 +365,7 @@ What the audit of Oct 30 found about behavior, which still holds:
 
 ## Part 7. What nobody has run yet
 
-- A deal staged before a parting, so a return has a past (Ben).
+- A full world on the `try_harvest_5` settings, past the third gathering. The 68-turn trial is in Era 7.
 - Long lives on the newer engine (`--agent_lifespan 300`).
 - A bigger model on the newer engine.
 - The same world twice, links on and off. The engine cannot repeat a world, so this needs several runs of each.

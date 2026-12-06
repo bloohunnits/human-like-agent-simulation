@@ -1,0 +1,72 @@
+{
+ "name": "try_exo_6",
+ "round": "2026-12-05b",
+ "idea": "try_exo_5 with meeting_food false: nothing grows at the gathering, so beings spend it with each other instead of eating, and can only ask for a child across villages",
+ "villages": true,
+ "flags": [
+  "--max_agents",
+  "14",
+  "--agent_lifespan",
+  "100",
+  "--scenario_options",
+  "{\"together\":6,\"apart\":22,\"mixed_parents\":true,\"old_age\":120,\"meeting_food\":false}"
+ ],
+ "turns_asked": 60,
+ "needs": [
+  "7:pairs:2",
+  "28:alive:6",
+  "31:with_past:2",
+  "58:with_past:4"
+ ],
+ "max_cost": 0.9,
+ "started": "2026-12-05T19:54:06",
+ "ended": "2026-12-05T19:55:18",
+ "commit": "0dcc95e",
+ "stop": "stopped early",
+ "why": "at turn 8, pairs was 1 and the check asked for at least 2",
+ "checks": [
+  {
+   "silent": false,
+   "turns": 2,
+   "alive": 8,
+   "busy": 0.0,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.01
+  },
+  {
+   "silent": false,
+   "turns": 8,
+   "alive": 9,
+   "busy": 3.0,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 2,
+   "pairs": 1,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 3,
+   "cost": 0.09
+  }
+ ],
+ "now": {
+  "silent": false,
+  "turns": 8,
+  "alive": 9,
+  "busy": 3.0,
+  "gifts": 0,
+  "takes": 0,
+  "asks": 2,
+  "pairs": 1,
+  "returns": 0,
+  "with_past": 0,
+  "hungry": 3,
+  "cost": 0.09
+ },
+ "note": "Stopped at turn 8 by 7:pairs:2 (pairs 1), $0.09. With nothing growing at the gathering, one pair asked: Dov (east) asked Ada (west) on turn 1, Ada asked back on turn 2, and Ivy was born on turn 2. 1 pair, 2 asks, 0 gifts, 0 thefts, nobody else asked. At the first gathering both parents and the child were alive (9 of 9). At turn 8 Ada was at 18 energy and Dov at 34 after paying for Ivy, which is the hungry 3; Ivy had 46 and the others 51 to 67. Turns 0 to 5 went to walking around and messages, not asks. This is the same as try_exo_3: one pair on turns 1 and 2, so meeting_food false did not make asking common (4 of 5 mixed-parent worlds with lives of 100 had 0 or 1 pair). My 7:pairs:2 check stopped a world that could still have shown Ada and Dov meeting again at 28 and 56, which is enough for the two-gatherings-in-a-row test. Next: the same world with 7:pairs:1, 28:alive:6, 31:with_past:2 and 58:with_past:2, to see if one cross-village family carries its past to two gatherings in a row and Ada lives to 56 at 18 energy."
+}

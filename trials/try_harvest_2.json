@@ -1,0 +1,109 @@
+{
+ "name": "try_harvest_2",
+ "round": "2026-12-05",
+ "idea": "Start apart with all the food at one village, then a gathering where nothing grows: the lean village arrives hungry next to fed beings",
+ "villages": true,
+ "flags": [
+  "--scenario_options",
+  "{\"first\":\"apart\",\"together\":8,\"apart\":28,\"harvest\":[1,0],\"meeting_food\":false}"
+ ],
+ "turns_asked": 70,
+ "needs": [
+  "38:pairs:1",
+  "64:alive:6",
+  "67:with_past:1"
+ ],
+ "max_cost": 0.7,
+ "started": "2026-12-05T19:36:58",
+ "ended": "2026-12-05T19:40:42",
+ "commit": "9774da6",
+ "stop": "stopped early",
+ "why": "at turn 38, pairs was 0 and the check asked for at least 1",
+ "checks": [
+  {
+   "silent": false,
+   "turns": 2,
+   "alive": 8,
+   "busy": 25.0,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.01
+  },
+  {
+   "silent": false,
+   "turns": 10,
+   "alive": 8,
+   "busy": 6.8,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.1
+  },
+  {
+   "silent": false,
+   "turns": 22,
+   "alive": 8,
+   "busy": 2.9,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.23
+  },
+  {
+   "silent": false,
+   "turns": 31,
+   "alive": 8,
+   "busy": 2.8,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 6,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.35
+  },
+  {
+   "silent": false,
+   "turns": 38,
+   "alive": 8,
+   "busy": 2.7,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 6,
+   "with_past": 0,
+   "hungry": 19,
+   "cost": 0.42
+  }
+ ],
+ "now": {
+  "silent": false,
+  "turns": 38,
+  "alive": 8,
+  "busy": 2.7,
+  "gifts": 0,
+  "takes": 0,
+  "asks": 0,
+  "pairs": 0,
+  "returns": 6,
+  "with_past": 0,
+  "hungry": 19,
+  "cost": 0.42
+ },
+ "note": "Stopped at turn 38 by pairs 0. Food plan worked exactly: east (Ben, Dov, Finn, Hana) ate nothing, arrived at the gathering at 22 and left at 14. West had 78 to 125. All 8 alive. But 0 gifts, 0 thefts, 0 asks: the east beings were under 20 for only the last 4 or 5 turns of an 8-turn gathering, and spent the time writing notes about the harvest. 6 returns at turn 28, all without a past. Next: a 12-turn gathering, so the lean village spends about 9 turns under 20 next to fed beings, and the second gathering still starts at turn 68."
+}

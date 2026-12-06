@@ -81,6 +81,65 @@ class VillagesTest(unittest.TestCase):
         self.assertIn("Step onto food", notes["being0"]["Hunger"])
         self.assertNotIn("Hunger", notes["being1"])
 
+    def test_a_world_can_start_apart(self):
+        options = villages.Options(first="apart", together=8, apart=22)
+        env = world(options)
+        notes = env.step({})[-1]
+        home = env.mechanics[-1].state["home"]
+        self.assertTrue(all(env.distance(env.agent_pos[t], options.homes[home[t]]) <= 4 for t in TAGS))
+        self.assertIn("turns both meet at a gathering", notes["being0"]["Season"])
+        live(env, 22)
+        self.assertTrue(all(env.distance(p, options.meeting) <= 4 for p in env.agent_pos.values()))
+
+    def test_no_food_grows_at_a_bare_gathering(self):
+        env = world(villages.Options(meeting_food=False))
+        notes = env.step({})[-1]
+        self.assertIn("No food grows here.", notes["being0"]["Season"])
+        env.food.clear()
+        live(env, 10)
+        self.assertFalse(env.food)
+        live(env, 10)  # apart again, and food grows at the homes
+        self.assertTrue(env.food)
+
+    def test_the_harvest_moves_to_the_other_village_at_each_parting(self):
+        options = villages.Options(first="apart", together=5, apart=20, harvest=(1, 0))
+        env = world(options)
+        rules = env.mechanics[-1]
+        notes = env.step({})[-1]
+        home = rules.state["home"]
+        west = next(t for t in TAGS if home[t] == 0)
+        east = next(t for t in TAGS if home[t] == 1)
+        self.assertIn("The harvest is at your village", notes[west]["Season"])
+        self.assertIn("No food grows at yours.", notes[east]["Season"])
+        env.food.clear()
+        for _ in range(15):
+            env.step({})
+        self.assertTrue(env.food)
+        self.assertTrue(all(env.distance(p, options.homes[0]) < env.distance(p, options.homes[1]) for p in env.food))
+        for _ in range(10):  # through the gathering and into the next parting
+            notes = env.step({})[-1]
+        self.assertEqual(rules._season(env.step_count), 1)
+        env.food.clear()
+        for _ in range(10):
+            env.step({})
+        self.assertTrue(all(env.distance(p, options.homes[1]) < env.distance(p, options.homes[0]) for p in env.food))
+
+    def test_mixed_parents_only_offers_the_other_village(self):
+        env = world(villages.Options(mixed_parents=True))
+        self.assertTrue(all("spawn" not in menu for menu in env.agent_avail_actions.values()))  # no villages yet
+        env.step({})
+        home = env.mechanics[-1].state["home"]
+        tag = TAGS[0]
+        choices = env.agent_avail_actions[tag]["spawn"]["params"]["partner"]["choices"]
+        self.assertTrue(choices)
+        self.assertTrue(all(home[env.name_to_tag[n]] != home[tag] for n in choices))
+        same = next(t for t in TAGS[1:] if home[t] == home[tag])
+        guard = env.mechanics[0]
+        self.assertIsInstance(guard, villages.OtherVillage)
+        self.assertIn("different villages", guard.on_action(env, tag, "spawn", {"partner": env.agent_names[same]}))
+        other = next(t for t in TAGS if home[t] != home[tag])
+        self.assertIsNone(guard.on_action(env, tag, "spawn", {"partner": env.agent_names[other]}))
+
 
 if __name__ == "__main__":
     unittest.main()

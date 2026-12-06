@@ -1,0 +1,69 @@
+{
+ "name": "try_exo_1",
+ "round": "2026-12-05",
+ "idea": "Mixed parents with room for 6 children: a child request is always across villages, so the parents part and meet again",
+ "villages": true,
+ "flags": [
+  "--max_agents",
+  "14",
+  "--scenario_options",
+  "{\"together\":8,\"apart\":24,\"mixed_parents\":true}"
+ ],
+ "turns_asked": 70,
+ "needs": [
+  "10:asks:2",
+  "34:alive:6",
+  "37:with_past:1"
+ ],
+ "max_cost": 0.7,
+ "started": "2026-12-05T19:32:21",
+ "ended": "2026-12-05T19:36:26",
+ "commit": "9774da6",
+ "stop": "stopped early",
+ "why": "at turn 11, asks was 0 and the check asked for at least 2",
+ "checks": [
+  {
+   "silent": false,
+   "turns": 1,
+   "alive": 8,
+   "busy": 0.0,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.01
+  },
+  {
+   "silent": false,
+   "turns": 11,
+   "alive": 8,
+   "busy": 0.0,
+   "gifts": 0,
+   "takes": 0,
+   "asks": 0,
+   "pairs": 0,
+   "returns": 0,
+   "with_past": 0,
+   "hungry": 0,
+   "cost": 0.12
+  }
+ ],
+ "now": {
+  "silent": false,
+  "turns": 11,
+  "alive": 8,
+  "busy": 0.0,
+  "gifts": 0,
+  "takes": 0,
+  "asks": 0,
+  "pairs": 0,
+  "returns": 0,
+  "with_past": 0,
+  "hungry": 0,
+  "cost": 0.13
+ },
+ "note": "Stopped at turn 11 by the check 10:asks:2 (asks was 0). Cost $0.12. All 8 beings only stepped for 11 turns: 0 gifts, 0 thefts, 0 child requests, busy 0.0. The child request was on every being's menu on turns 2 to 8 with only other-village names in it, so mixed_parents works and nobody used it. Each being read 'Remaining lifespan: 411' and walked to food. In villages_2 (lives of 100) Goro asked at turn 0 with 68 turns left and Hana at turn 1 with 110 left. So I think long lives are why nobody asks. Next: the same world with --agent_lifespan 100. Runner fault: it crashed while stopping the world (PermissionError in stop_group, os.killpg(pgid, 0)), so this record still says 'running' with no end time and the round counts it at its $0.70 cap. The world itself did stop, I checked the process list."
+}

@@ -55,7 +55,9 @@ The claim needs a world where an old memory of someone can matter. `make report`
 - **Returns** is how many times a being sees someone again after more than 20 turns apart.
 - **Returns with a past** is how many of those are between two beings where one gave to, took from or asked the other for a child before they parted. Only these give an old memory something to say.
 
-That last column is the finding. Beings who deal with each other stay together, and the beings who come back are strangers. **The goal is a world that is busy at 5 or more with at least 20 returns with a past.** No busy world has more than 4. One quiet older world has 26, see [docs/WORLD_LOG.md](docs/WORLD_LOG.md).
+That last column is the finding. Beings who deal with each other stay together, and the beings who come back are strangers. **The goal is a world that is busy at 5 or more with at least 20 returns with a past.** No busy full world has more than 4. One quiet older world has 26, see [docs/WORLD_LOG.md](docs/WORLD_LOG.md).
+
+**New on December 5:** a 68-turn trial, `try_harvest_5`, has 14 returns with a past with all 8 beings alive and busy at 15.1. It is one short trial, so the next step is a full world on its settings. Every trial is in [docs/REUNION_TRIALS.md](docs/REUNION_TRIALS.md). To run trials yourself, or have your Claude agent run them, see [.claude/skills/reunion-trial/SKILL.md](.claude/skills/reunion-trial/SKILL.md).
 
 These numbers are fair to pick a world on. They count chances for an old memory to matter. They never look at which formula won or at a grade, and the bars were set before the world was run.
 
