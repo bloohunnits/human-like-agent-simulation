@@ -93,12 +93,14 @@ One row per step, in order. Dates are from the repo history. The long version, w
 
 - **Tried:** 19 worlds of 70 turns at most, each stopped at the first check it failed, three lines of ideas running at once. Mixed parents (a child only across villages), the harvest (one village fed, one hungry, nothing grows where they meet) and one food area with short sight.
 - **Result:** the harvest worked once fed beings were told who was weak. `try_harvest_5`: 14 returns with a past at the second gathering, all 8 beings alive, busy 15.1. Seven pairs, all across villages, each with a gift on record. The best busy world before had 4 in 300 turns. Mixed parents works when a pair asks, which is rare. One food area has nothing that parts beings.
+- **What the memory did there, by replay:** at those 14 returns `returning` brought back the memory of the gift 0 times. Recent memories took the slots. The world is no longer what is missing. See Era 7 in [WORLD_LOG.md](WORLD_LOG.md).
 - **Cost:** $7.27 for all 19. Four were stopped by a check by turn 11 for about ten cents each.
 - **Also built:** the trial runner, three new village settings and a skill so any teammate's agent can run trials. See [REUNION_TRIALS.md](REUNION_TRIALS.md).
 
 ### 13. Next
 
 - **A full world** on the `try_harvest_5` settings, to see whether the pasts carry to a third gathering and beyond. It is one trial so far.
+- **The memory:** on replay of `try_harvest_5`, try more room for memories or a place kept for someone who is back. Free.
 - **The test:** at returns with a past, does the old memory come to mind and what does the being do next.
 - **Ryan:** longer lives, or a bigger model.
 

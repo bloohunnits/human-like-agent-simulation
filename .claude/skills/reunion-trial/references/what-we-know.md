@@ -57,6 +57,8 @@ Read the notes in `docs/REUNION_TRIALS.md` for each one. In short:
 - **One food area has nothing that parts beings.** Twice the food: nobody hungry, nobody asks, one pair (`try_orbit_5`). Food worth 12: families and gifts are back, each family stays in sight of itself, no returns at all (`try_orbit_6`). The 2 returns with a past in `try_orbit_2` look like luck.
 - **`--food_spawn_rate` takes whole numbers only.** To give a little more food, raise `--food-value`.
 
+- **The memory did not use those returns.** By replay, at the 14 returns with a past in `try_harvest_5` the `returning` formula brought back the memory of the gift 0 times. Recent memories took the slots. That is a job for the memory, not for more trials of the world.
+
 Still open: whether the pasts in `try_harvest_5` carry to a third gathering (turn 96), and whether a second world with the same settings does the same. One good trial is a lead.
 
 ## Lines of ideas that follow from this

@@ -218,7 +218,9 @@ Three lines of ideas, each from a lesson above:
 - **What happened in `try_harvest_5`:** the east village ate nothing for 24 turns and arrived at the gathering weak. Four west beings gave to Hana and Ben on turns 25 to 29. The villages parted. At turn 60 they met again: 7 pairs, every one across villages, each with a gift on record. This time the west came in weak and the east gave back.
 - **Lesson:** a gift needs the giver to know who is in need. Under 20 energy the being itself is warned. Others are only told when it drops under `weak`, which was 10.
 - **Lesson:** children add deals and cost lives. With mixed parents on top, two of the four lean beings starved after paying for a child.
-- **Not known yet:** whether the pasts carry to a third gathering, and whether a second world with the same settings does the same. It is one trial.
+- **What came to mind at those returns, by replay:** nothing about the gift. At the 14 returns in `try_harvest_5` and the 10 in `try_harvest_6`, no links, chained and `returning` brought back the memory of the deal 0 times. ACT-R did 3 times of 24, all in `try_harvest_6`. Under `returning` the memories shown at turn 60 were from turns 36 to 59, the stretch apart. Ben's memory "Esme gave you 5 energy" from turn 28 was as alike as the winners (0.75 against 0.74) and had faded to 0.30 against their 0.96. Four beings return at once and there are three slots, often two, because these memories are long and the prompt allows 600 tokens of them.
+- **Lesson:** a world with returns with a past is now there, and the memory still does not use them. The next change is in the memory (more room, or a place kept for someone who is back), and replay can test it on these two worlds for free.
+- **Not known yet:** whether the pasts carry to a third gathering, and whether a second world with the same settings does the same. It is one trial. All 24 returns come from two gatherings, so they are not 24 separate cases.
 
 ## Part 2. What we changed in the memory
 
