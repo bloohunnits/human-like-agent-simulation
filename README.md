@@ -121,8 +121,8 @@ Then open http://127.0.0.1:5057/rescued and type your first name (Andre, Ben or 
 - The first start downloads a small language model and takes a minute or two. Wait for the line "Rescued set and judge".
 - The page shows how many cards are left and saves each answer as you go. Stop any time and start the server again later: it opens on your next card.
 - `make grade` starts the same server once `make setup` has run. The same server has the page that reads a world, at `/world`.
-- `make results` prints what the grades say so far: each grader, each formula, how often graders agree, and the scenes where they split with each reason. To add a teammate's grades, put their two files in `output/analysis/rescued/anchor_v4/`.
-- Your answers are saved on your own machine in `output/analysis/rescued/anchor_v4/` as `pairs_<name>.csv` and `ratings_<name>.csv`. They are not in git. When you finish, send those two files to Andre.
+- `make results` prints what the grades say so far: each grader, each formula, how often graders agree, and the scenes where they split with each reason. It first loads everyone's grades from `shared_grading/`, so run `git pull` before it.
+- Your answers are saved on your own machine in `output/analysis/rescued/anchor_v4/` as `pairs_<name>.csv` and `ratings_<name>.csv`. When you finish, or any time you want the team to have them, run `make share-grades NAME=yourname`, then commit and push `shared_grading/`. The file is named `<name>_<set>_<DDMM>.tar.gz` with the day of your last grade, and a newer one replaces your older one.
 - To pick up new cards later, run `git pull` and start the server again. Finished cards stay finished.
 - Do not open the page with `?admin` until you are done. That view shows which memory is which.
 
