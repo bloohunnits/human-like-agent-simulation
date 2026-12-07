@@ -244,7 +244,7 @@ Three lines of ideas, each from a lesson above:
 
 - **What went wrong:** five of the first eight beings starved (turns 72, 96, 103, 146, 147). The lean village gets no food for 48 turns in a row (a gathering, the lean stretch, then the next gathering). The pairs thinned out and the last gathering had no pair with a past.
 - **What the hunger made:** starving beings took 1 energy at a time and promised to repay. One wrote a note, "Owe Ben 1 energy".
-- **The cards:** a new set, `pairs_v1`, 33 cards, 14 of them on a return with a past. It is built with `--returns-first`, which takes returns with a past first and joins a scene from one being's moments only. Grade it at http://127.0.0.1:5057/rescued?set=pairs_v1 after `make grade`.
+- **The cards:** a new set, `pairs_v1`. From this world it has 33 cards, 14 of them on a return with a past. The second pairs world below added 29 more, every one on a return, so the set is 62 cards with 43 on a return with a past, out of 50 such returns. It is built with `--returns-first`, which takes returns with a past first and joins a scene from one being's moments only. Grade it at http://127.0.0.1:5057/rescued?set=pairs_v1 after `make grade`.
 - **Lesson:** the settings need hunger that weakens and does not kill, so the same pairs meet four times.
 
 **The second full pairs world (`pairs_returning_3`, Dec 7, 180 turns, $1.86).** Two changes: food worth 12 and not 8, and `weak_on_sight`, so a weak being is announced to its partner when it comes back into sight. All 8 beings lived to the end. Busy 8.3, 94 gifts, 2 thefts. 32 returns with a past, 8 at each of turns 60, 96, 132 and 168. Nothing was tuned on this world.

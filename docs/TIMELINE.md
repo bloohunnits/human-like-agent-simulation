@@ -106,7 +106,7 @@ One row per step, in order. Dates are from the repo history. The long version, w
 - **What went wrong:** five of eight beings starved, so the last gathering had no pair with a past.
 - **A second world, `pairs_returning_3`** ($1.86): food worth 12 and a weak being announced when it comes back into sight. All 8 beings lived. 32 returns with a past. A memory of the partner shown at 22 with `returning`, 6 with no links. Nothing was tuned on it.
 - **Both worlds:** 35 of 50 returns with `returning`, 13 of 50 with no links.
-- **Cards:** `pairs_v1`, 33 cards, 14 on a return with a past. The grading page opens it at `/rescued?set=pairs_v1`.
+- **Cards:** `pairs_v1`, 62 cards from the two worlds, 43 of them on a return with a past. The grading page opens it at `/rescued?set=pairs_v1`.
 - **Grades:** all three graders finished `anchor_v4`. Grades are now shared in `shared_grading/` (`make share-grades NAME=you`), and `make results` loads everyone's.
 
 ### 14. Next

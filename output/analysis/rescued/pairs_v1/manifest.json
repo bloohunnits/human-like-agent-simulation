@@ -9,6 +9,16 @@
       "plan_notes": false,
       "memory_window": 1,
       "not_step_per_100": 12.7
+    },
+    {
+      "run": "pairs_returning_3",
+      "run_dir": "/Users/marshall/dev/human-like-agent-simulation/code/terralingua/logs_dev/logs/pairs_returning_3",
+      "engine": "terralingua-relational-memory",
+      "actor_model": "gpt-5-mini",
+      "actor_effort": "low",
+      "plan_notes": false,
+      "memory_window": 1,
+      "not_step_per_100": 8.3
     }
   ],
   "variant": [
@@ -19,7 +29,7 @@
     "returning"
   ],
   "repo": {
-    "commit": "0788ee844adb97641b7b8c4bf902d1059e26f6ee",
+    "commit": "7c4e0adc5c7330091cc2dae698008b857b4db31c",
     "dirty": true
   },
   "engine": {
@@ -28,15 +38,15 @@
   },
   "memory_text_format": "raw_json_v1",
   "history_lines": 4,
-  "anchor_moments": 1000,
-  "cards": 108,
+  "anchor_moments": 103,
+  "cards": 216,
   "kinds": {
-    "rescued": 62,
-    "displaced": 46
+    "rescued": 126,
+    "displaced": 90
   },
   "splits": {
-    "held_out": 44,
-    "tuning": 64
+    "held_out": 89,
+    "tuning": 127
   },
   "returns_first": true
 }
