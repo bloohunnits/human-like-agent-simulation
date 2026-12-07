@@ -7,20 +7,20 @@ Written 2026-12-05 from the rubric, for our slot on December 10. This is the fir
 1. People are reminded by who they see. We built a memory that does this for LLM agents.
 2. Testing it needs a world where beings build a history, part and meet again. TerraLingua gives none of that out of the box.
 3. So most of the project was tuning the world. Every setting changed what happened, and real social behavior emerged.
-4. We got worlds with stakes and worlds with reunions, never both. Graded blind, the linked memory lost 2 to 7.
-5. The memory and the grading work. The world they need is still to be found, and we list what to try.
+4. For 30 worlds we got stakes or reunions, never both. Staged one partner at a time, we got both, and a memory of the partner came back at 35 of 50 returns against 13 with no links.
+5. Graded blind on the earlier worlds, the linked memory lost 5 to 9. The cards from the new worlds are not graded yet, and we list what to try.
 
 ## The rubric, line by line
 
 | Rubric line | Points | Where we earn it | What to do |
 | --- | --- | --- | --- |
-| Under 15 minutes | 20 | The scripts in the speaker notes add up to about 13 minutes | Rehearse twice with a timer. Stop at 14:00 whatever happens |
+| Under 15 minutes | 20 | The scripts in the speaker notes add up to about 14 minutes | Rehearse twice with a timer. Stop at 14:30 whatever happens |
 | Everyone present and takes part | 20 | Each of us speaks on at least four slides | Be there. The speaker's name is on every slide and in the notes |
 | Remind us of the goal, short | 10 | Slide 2 | Under a minute |
-| Final approach and how we arrived at it | 20 | Slides 3 and 4 (the memory), 6 to 9 (tuning the world), 10 (the grading) | Say what goes in and what comes out before any formula |
-| Explain every chart, give takeaways | part of the 20 | Slides 5, 7, 9, 11 and 12 | Say what the rows, bars and axes are before the takeaway |
-| What did not get done and why | 10 | Slides 13 and 14 | Six rows, each with a reason. Then what is left to try |
-| Demonstration with inputs and outputs | 10 | Slide 5, and the grading page on slide 10 | One real turn. Name the input, the scores and the output |
+| Final approach and how we arrived at it | 20 | Slides 3 and 4 (the memory), 6 to 10 (tuning the world), 11 (the grading) | Say what goes in and what comes out before any formula |
+| Explain every chart, give takeaways | part of the 20 | Slides 5, 7, 9, 10, 12 and 13 | Say what the rows, bars and axes are before the takeaway |
+| What did not get done and why | 10 | Slides 14 and 15 | Six rows, each with a reason. Then what is left to try |
+| Demonstration with inputs and outputs | 10 | Slide 5, and the grading page on slide 11 | One real turn. Name the input, the scores and the output |
 | Answer technical questions | 10 | [STUDY_GUIDE.md](STUDY_GUIDE.md) | Each of us owns an area. Pass a question by name |
 
 Also asked: submit the deck file by the morning of December 10, one per group. Label who speaks on which part (done, on each slide and in the notes). If we change the deck after presenting, mark the changes in color.
@@ -40,14 +40,15 @@ The speaker split is a draft. Swap parts freely, then change the name on the sli
 | 7 | Tuning the world | Ben | 1:15 | Every setting moved the world. None gave history and reunions together |
 | 8 | What emerged | Ben | 0:45 | Debt, property, meetings and family. Nobody told the beings to do any of it |
 | 9 | Stakes or reunions, never both | Ben | 1:00 | 27 of 30 worlds have no return with a past. The most in a busy world is 4 |
-| 10 | How we judged it | Ryan | 1:00 | A scene, two memories, one question. The grader cannot tell which memory is the linked one |
-| 11 | The result | Ryan | 1:10 | The linked memory lost 2 to 7, and graders agreed on 9 of 23 |
-| 12 | Why: three slots | Andre | 0:50 | Three slots fill in 10 turns. Forgetting takes 40 |
-| 13 | Not done, and why | Ryan | 0:50 | The memory and the grading work. The world they need has not happened yet |
-| 14 | What is left to try | Ryan | 0:50 | Stage the history, longer lives, a bigger model, another simulation |
-| 15 | Questions | All | | |
+| 10 | Staged one partner at a time, we got both | Ben | 1:00 | Returns with a past went from 4 to 18 and 32. A memory of the partner came back at 35 of 50, against 13 with no links |
+| 11 | How we judged it | Ryan | 1:00 | A scene, two memories, one question. The grader cannot tell which memory is the linked one |
+| 12 | The result | Ryan | 1:10 | On the earlier worlds the linked memory lost 5 to 9, and no two graders agreed on more than 9 of 23 |
+| 13 | Why: three slots | Andre | 0:50 | Three slots fill in 10 turns. Forgetting takes 40 |
+| 14 | Not done, and why | Ryan | 0:50 | The memory and the grading work. The world they need arrived this week, and its cards are not graded yet |
+| 15 | What is left to try | Ryan | 0:50 | Grade the staged reunions, then longer lives, a bigger model, another simulation |
+| 16 | Questions | All | | |
 
-Total about 13 minutes: Andre 4:10, Ben 5:10, Ryan 3:50. Backups after slide 15: the system, the ten formulas, replay numbers, cost and scale.
+Total about 14 minutes: Andre 4:10, Ben 6:10, Ryan 3:50. Backups after slide 16: the system, the ten formulas, replay numbers, cost and scale.
 
 Handoffs: say the next person's name. "Ben will show what the claim needs from a world." It counts as taking part and it saves time.
 
@@ -79,17 +80,24 @@ Handoffs: say the next person's name. "Ben will show what the claim needs from a
 | 134 and 6, 111 and 12, 24 and 72, 1 and 88 | Gifts plus thefts, and returns, in `returning_1`, `returning_2`, `villages_2`, `villages_1` | 9 | `make report` |
 | 27 of 30 | Worlds with no return with a past | 9 | `make report RUNS="..."` |
 | 0, 2, 0, 4 | Returns with a past in the four worlds on slide 9 | 9 | `make report` |
-| 2 against 7 | Scenes won by the linked memory against the recent one, of 25 | 11 | `make results` |
-| 13 split, 2 same, 1 not graded | The other 16 scenes | 11 | `make results` |
-| 9 and 9 | Andre's picks, linked and recent | 11 | `make results` |
-| 5 and 14 | Ryan's picks, linked and recent | 11 | `make results` |
-| 9 of 23 | Scenes where Andre and Ryan gave the same answer. Chance alone gives about 8 | 11 | `make results` |
-| 5 of 14 | Ryan's picks for the recent memory where the reason given was "more recent" | 11 | `pairs_ryan.csv` |
-| 115 to 30 | Cards before and after the fairness rules | 10 | [TIMELINE.md](TIMELINE.md) step 9 |
-| 45, 8, 3 | In 100 memories, how many are shown at age 1, 6 to 10 and 21 to 30 turns | 12 | `make ages` |
-| 82, 55, 13 | In 100, how many are still above the cutoff at 21 to 30, 31 to 40 and 41 to 60 turns | 12 | `make ages` |
-| 0.32, 0.69, 0.70 | A near miss: an old memory without its link, with it, and the third slot | 12 | `/world`, `returning_2`, Child_AdaEsme2, turn 64 |
-| 52 of 97 | Reunions where `returning` brought the old memory back on replay. No links 14, chained 13, ACT-R 31 | 14 | [TIMELINE.md](TIMELINE.md) step 7 |
+| 4, 18, 32 | Returns with a past: the best of the 30 earlier worlds, then `pairs_returning_1` and `pairs_returning_3` | 10 | `make report RUNS="pairs_returning_1 pairs_returning_3"` |
+| 5 of 8, $1.60 | Beings that starved in `pairs_returning_1`, and its cost | 10 | `make report RUNS="pairs_returning_1 pairs_returning_3"` |
+| 8 of 8, 94, $1.86 | Beings alive at the end of `pairs_returning_3`, its gifts, and its cost | 10 | `make report RUNS="pairs_returning_1 pairs_returning_3"` |
+| 13 against 35 of 50 | Staged returns where a memory from the last time with the partner was shown on the return turn, no links against `returning`. ACT-R 39 | 10 and 15 | [WORLD_LOG.md](WORLD_LOG.md) Era 7 |
+| 5 and 13 of 50 | Staged returns where the memory of the gift itself came back, no links and `returning` (IF ASKED) | 10 | [WORLD_LOG.md](WORLD_LOG.md) Era 7 |
+| 5 against 9 | Scenes won by the linked memory against the recent one, of 25, on the earlier worlds | 12 | `make results` |
+| 7 split, 3 same, 1 not shown | The other 11 scenes. Split means the three graders disagree | 12 | `make results` |
+| 0.42 | Sign test on the 14 scenes with a winner | 12 | `make results` |
+| 9 and 9 | Andre's picks, linked and recent | 12 | `make results` |
+| 5 and 14 | Ryan's picks, linked and recent | 12 | `make results` |
+| 4 and 7 | Ben's picks, linked and recent. 12 same or neither | 12 | `make results` |
+| 8, 9 and 3 | Scenes where two graders gave the same answer: Andre and Ben (of 22), Andre and Ryan (of 23), Ben and Ryan (of 22) | 12 | `make results` |
+| 5 of 14 | Ryan's picks for the recent memory where the reason given was "more recent" | 12 | `pairs_ryan.csv` |
+| 115 to 30 | Cards before and after the fairness rules | 11 | [TIMELINE.md](TIMELINE.md) step 9 |
+| 45, 8, 3 | In 100 memories, how many are shown at age 1, 6 to 10 and 21 to 30 turns | 13 | `make ages` |
+| 82, 55, 13 | In 100, how many are still above the cutoff at 21 to 30, 31 to 40 and 41 to 60 turns | 13 | `make ages` |
+| 0.32, 0.69, 0.70 | A near miss: an old memory without its link, with it, and the third slot | 13 | `/world`, `returning_2`, Child_AdaEsme2, turn 64 |
+| 52 of 97 | Reunions where `returning` brought the old memory back on replay. No links 14, chained 13, ACT-R 31 | 15 | [TIMELINE.md](TIMELINE.md) step 7 |
 | 30, 10, $2 | Worlds, formulas, cost of one 300-turn world | 7 | [WORLD_LOG.md](WORLD_LOG.md) |
 
 ## Slide 5 in detail
@@ -109,9 +117,11 @@ Everyone should be able to walk this slide, because it is the demonstration.
 
 - [ ] Agree on who speaks on which slide. Change the names on the slides and in the notes to match.
 - [ ] Each of us reads [STUDY_GUIDE.md](STUDY_GUIDE.md) once and answers the "Test yourself" list out loud.
-- [ ] Two timed run-throughs. Aim for 13:00.
-- [ ] Ben finishes his 18 cards if he can. Then rerun `make results` and update slides 11 and 13.
-- [ ] If we try anything new before the 10th (a staged history, a longer world, a bigger model), add it to slides 7, 13 and 14.
+- [ ] Two timed run-throughs. Aim for 14:00.
+- [x] Ben finishes his 18 cards. Done. `make results` is final and slide 12 shows it.
+- [ ] All three grade the staged reunions: `make grade`, then http://127.0.0.1:5057/rescued?set=pairs_v1. Push with `make share-grades NAME=yourname`, which puts the grades in `shared_grading/`.
+- [ ] Then run `make results SET=pairs_v1` and update slides 12, 14 and 15.
+- [ ] If we try anything new before the 10th (a longer world, a bigger model), add it to slides 7, 14 and 15.
 - [ ] Andre exports the deck (Share, then Export, PowerPoint or PDF) and submits it by the morning of December 10.
 - [ ] If we show the live page, `make worlds RUNS=returning_1` on the laptop that presents.
 - [ ] If anything changes after we present, mark it in color before resubmitting.

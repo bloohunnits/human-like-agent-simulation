@@ -463,10 +463,12 @@ def main():
                 t["first"] = (t["tag"], as_tick(t["rec"]["tick"])) in back
         turns += run_turns
         runs.append(info)
+    split_of = {}  # a kept card keeps its split, so new moments do not move old cards between practice and test
     if args.keep:
         kept = defaultdict(list)
         for old in args.keep:
             for c in load_jsonl(old / "cards.jsonl"):
+                split_of.setdefault(c["card_id"], c["sealed"].get("split"))
                 kept[(c["sealed"]["run"], c["sealed"]["agent_tag"], c["sealed"]["tick"])].append(
                     (c["sealed"]["memory_id"], c["sealed"]["kind"]))
         for turn in turns:
@@ -479,7 +481,7 @@ def main():
             pair = [build_card(turn["run"], turn, mem_id, kind, args.history, turn["condition"] or "unknown")
                     for mem_id, kind in cards_of(turn)]
             for card in pair:
-                card["sealed"]["split"] = "held_out" if i % 10 in HELD_OUT_SLOTS else "tuning"
+                card["sealed"]["split"] = split_of.get(card["card_id"]) or ("held_out" if i % 10 in HELD_OUT_SLOTS else "tuning")
                 if args.variant:  # the formulas that brought this memory to mind here
                     card["sealed"]["picked_by"] = [f for f, pick in turn["picks"].items()
                                                    if card["sealed"]["memory_id"] in pick["selected"]]

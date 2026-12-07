@@ -103,6 +103,37 @@ class WitnessTest(unittest.TestCase):
         seen.on_step(env, {})  # weak is told once, not every turn
         self.assertFalse(any("weak" in text for _, _, text in env.notes))
 
+    def test_a_weak_being_is_seen_when_it_comes_back_into_sight(self):
+        seen, env = Witness(Options(weak=25, weak_on_sight=True)), World()
+        env.agent_energy["b2"] = 5  # Cleo weakens far away, where nobody sees it
+        seen.on_step(env, {})
+        self.assertEqual(env.notes, [])
+        env.agent_pos["b2"], env.step_count = (6, 6), 1  # she walks up to Ada and Ben
+        seen.on_step(env, {})
+        self.assertEqual(sorted(env.notes), [("b0", "You saw", "Cleo looks weak from hunger."),
+                                             ("b1", "You saw", "Cleo looks weak from hunger.")])
+        env.notes, env.step_count = [], 2
+        seen.on_step(env, {})  # still in sight: not said again
+        self.assertEqual(env.notes, [])
+        env.agent_pos["b2"], env.step_count = (20, 20), 3
+        seen.on_step(env, {})
+        env.agent_pos["b2"], env.step_count = (6, 6), 10  # back after 7 turns: too soon to say again
+        seen.on_step(env, {})
+        self.assertEqual(env.notes, [])
+        env.agent_pos["b2"], env.step_count = (20, 20), 11
+        seen.on_step(env, {})
+        env.agent_pos["b2"], env.step_count = (6, 6), 40  # back after 30 turns, still weak
+        seen.on_step(env, {})
+        self.assertEqual(len(env.notes), 2)
+
+    def test_without_weak_on_sight_nothing_is_said_on_return(self):
+        seen, env = Witness(Options(weak=25)), World()
+        env.agent_energy["b2"] = 5
+        seen.on_step(env, {})
+        env.agent_pos["b2"], env.step_count = (6, 6), 1
+        seen.on_step(env, {})
+        self.assertEqual(env.notes, [])
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -25,12 +25,17 @@ from terralingua.environment.actions import build_spawn_action
 from terralingua.environment.mechanic import Mechanic
 
 
+AWAY = 20  # turns out of sight after which a weak being is announced again, as world.py counts a return
+
+
 class Options(BaseModel):
     model_config = ConfigDict(extra="forbid")
     ask_window: int = Field(3, ge=1, description="Turns a partner has to ask back")
     old_age: int = Field(20, ge=0, description="Turns of life left when the reminder comes, 0 for none")
     witness: bool = Field(True, description="Tell beings in sight about gifts, thefts, births, deaths and hunger")
     weak: float = Field(10, ge=0, description="Energy below which others see a being as weak, 0 for never")
+    weak_on_sight: bool = Field(False, description="Also tell a being that someone is weak when that someone comes into "
+                                                   "its sight weak, the first time or after more than 20 turns away")
 
 
 class Lineage(Mechanic):
@@ -126,7 +131,7 @@ class Witness(Mechanic):
     def __init__(self, options: Options):
         super().__init__()
         self.options = options
-        self.state.update(weak=[])
+        self.state.update(weak=[], weak_seen={})
 
     def _tell(self, env, near_pos, skip, text):
         for tag in sorted(env.agent_registry):
@@ -164,6 +169,15 @@ class Witness(Mechanic):
                     weak.add(tag)
                 elif not low:
                     weak.discard(tag)
+            if self.options.weak_on_sight:  # weak beings that walk into sight are seen too, not only the moment they weaken
+                seen, now = self.state["weak_seen"], env.step_count
+                for tag in sorted(weak & set(env.agent_registry)):
+                    for viewer in env.agents_within(tag, env.vision_radius):
+                        key = f"{viewer} {tag}"
+                        if tag in self.state["weak"] and now - seen.get(key, -AWAY - 2) > AWAY + 1:
+                            env.note(viewer, "You saw", f"{name(tag)} looks weak from hunger.")
+                        seen[key] = now
+                self.state["weak_seen"] = {k: v for k, v in seen.items() if set(k.split()) <= set(env.agent_registry)}
             self.state["weak"] = sorted(weak & set(env.agent_registry))
 
 
