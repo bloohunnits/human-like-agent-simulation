@@ -50,9 +50,11 @@ ages:
 
 # What the grades say so far: each grader, each formula, how often graders agree, where they split and why.
 # First loads everyone's grades from shared_grading/, so after a git pull this shows the whole team.
+# The new return cards: make results SET=pairs_v1
+SET = anchor_v4
 results:
 	code/terralingua/.venv/bin/python scripts/grades.py
-	cd code/hou_memory && ../terralingua/.venv/bin/python judging.py
+	cd code/hou_memory && ../terralingua/.venv/bin/python judging.py $(SET)
 
 # Put your grades where the team can get them: make share-grades NAME=andre   then commit and push shared_grading/
 # Makes shared_grading/<name>_<set>_<DDMM>.tar.gz, with the day of your last grade. A few kilobytes, grades only.

@@ -24,6 +24,7 @@ import json
 import os
 import random
 import re
+import sys
 import time
 from collections import Counter, defaultdict
 from concurrent.futures import ThreadPoolExecutor
@@ -1102,11 +1103,12 @@ def results(card_set: str) -> dict:
     asked = pair_ratings(card_set)
     todo = [t for t in tasks(card_set) if "pair" in t]
     graders = {r: dict(Counter(rows[t["id"]]["answer"] for t in todo if t["id"] in rows)) for r, rows in asked.items()}
-    formulas, split = defaultdict(Counter), []
+    formulas, split, verdicts = defaultdict(Counter), [], Counter()
     for t in todo:
         votes = {r: rows[t["id"]] for r, rows in asked.items() if t["id"] in rows}
         top = Counter(v["answer"] for v in votes.values()).most_common(1)
         verdict = top[0][0] if top and top[0][1] > len(votes) / 2 else "no majority" if votes else "not answered"
+        verdicts[verdict] += 1
         for formula in t["pair"]["by"]:
             formulas[formula][verdict] += 1
         if len({v["answer"] for v in votes.values()}) > 1:
@@ -1118,19 +1120,22 @@ def results(card_set: str) -> dict:
         sided = [(x, y) for x, y in both if {x, y} <= {"linked", "pushed"}]
         agree.append({"a": a, "b": b, "n": len(both), "same": sum(x == y for x, y in both),
                       "sided": len(sided), "same_side": sum(x == y for x, y in sided)})
-    return {"scenes": len(todo), "graders": graders, "formulas": {f: dict(c) for f, c in formulas.items()}, "agree": agree, "split": split,
+    return {"scenes": len(todo), "graders": graders, "verdicts": dict(verdicts), "formulas": {f: dict(c) for f, c in formulas.items()}, "agree": agree, "split": split,
             "left": {r: sum(1 for c in queue(card_set, r) if not c.get("mine")) for r in RATERS}}
 
 
 if __name__ == "__main__":
-    r = results(ANCHOR_SET)
+    card_set = sys.argv[1] if len(sys.argv) > 1 else ANCHOR_SET  # make results SET=pairs_v1
+    r = results(card_set)
     names = {"linked": "linked", "pushed": "replaced", "both": "same", "neither": "neither", "no majority": "no majority", "not answered": "not answered"}
     row = lambda label, counts: print(f"  {label:<12}" + "".join(f"{counts.get(k, 0):>13}" for k in names))
-    print(f"{ANCHOR_SET}: {r['scenes']} scenes with a pair card. Which memory helps more?\n\n  {'':<12}" + "".join(f"{v:>13}" for v in names.values()))
+    print(f"{card_set}: {r['scenes']} scenes with a pair card. Which memory helps more?\n\n  {'':<12}" + "".join(f"{v:>13}" for v in names.values()))
     print("By grader")
     for grader, counts in r["graders"].items():
         row(grader, counts)
-    print("By formula, the answer most graders gave")
+    print("By scene, the answer most graders gave")
+    row("all scenes", r["verdicts"])
+    print("By formula, the answer most graders gave. A scene made by two formulas is counted under both")
     for formula, counts in r["formulas"].items():
         row(formula, counts)
     print("\nCards left: " + ", ".join(f"{k} {v}" for k, v in r["left"].items()))
