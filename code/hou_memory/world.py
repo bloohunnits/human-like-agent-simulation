@@ -136,7 +136,7 @@ def read(run_dir: Path) -> dict:
                     gaps[next(label for most, label in GAPS if tick - seen[other] <= most)] += 1
                     past = [d for d in deals[frozenset((who, other))] if d[0] <= seen[other]]  # before they parted
                     with_past, in_need = with_past + bool(past), in_need + hungry
-                    feed.append({"turn": tick, "kind": "return", "who": who, "tag": tag,
+                    feed.append({"turn": tick, "kind": "return", "who": who, "tag": tag, "past": bool(past),
                                  "text": f"{who} sees {other} again after {tick - seen[other]} turns."
                                          + (f" Before they parted, on turn {max(past)[0]}: {max(past)[1]}" if past else " They have no past.")})
                 seen[other] = tick

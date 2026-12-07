@@ -15,6 +15,13 @@ class SampleTests(unittest.TestCase):
         got = rc.sample_moments(turns, 5, "seed", pairs=False)
         self.assertEqual(sorted(t["rec"]["tick"] for t in got), [10, 20])
 
+    def test_a_return_is_taken_first_even_beside_another_moment(self):
+        # turn 21 is one turn from turn 20 and shares its memory, so only one of them is sampled
+        turns = [turn(20, ["m1"]), turn(21, ["m1"])]
+        self.assertEqual(len(rc.sample_moments(turns, 5, "seed", pairs=False)), 1)
+        turns[1]["first"] = True  # a return with a past, under --returns-first
+        self.assertEqual([t["rec"]["tick"] for t in rc.sample_moments(turns, 5, "seed", pairs=False)], [21])
+
 
 if __name__ == "__main__":
     unittest.main()

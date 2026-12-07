@@ -23,11 +23,13 @@ Moments in a world's first turns are skipped (--warmup): too little has
 happened by then for a memory to matter. --keep SET [SET ...] samples those
 sets' moments first, with the same cards, and copies their grades over.
 --swaps-first then takes the moments where a memory was pushed out, since
-those are the ones people compare side by side.
+those are the ones people compare side by side. --returns-first takes, like
+--keep, every moment on a return with a past (world.py) or the two turns
+after, and the grading page then joins a scene from one being's moments only.
 
 Usage: rescued_cards.py <run_dir> [--out DIR] [--history 8] [--min-age 0] [--anchor 60]
                         [--variant hou learned chained actr] [--warmup 30] [--keep SET ...]
-                        [--swaps-first]
+                        [--swaps-first] [--returns-first]
 where run_dir is a TerraLingua logs/<exp>/ folder.
 """
 import argparse
@@ -267,7 +269,7 @@ def sample_moments(turns, count, seed, pairs=True, swaps_first=False):
                         break
 
     for turn in pool:
-        if turn.get("kept"):
+        if turn.get("kept") or turn.get("first"):
             take(turn, must=True)  # a new formula's pick must not drop a card people graded
     if swaps_first:
         fill([t for t in pool if t["displaced"]])
@@ -412,6 +414,12 @@ def pool_formulas(run_dir, args):
     return list(moments.values()), info
 
 
+def return_moments(run_dir):
+    """(being, turn) for each return with a past and the two turns after."""
+    import world
+    return {(e["tag"], e["turn"] + d) for e in world.read(run_dir)["feed"] if e["kind"] == "return" and e["past"] for d in range(3)}
+
+
 def moment_of(turn):
     """What every formula brought to mind at one moment, for the Compare tab."""
     rec, by_id = turn["rec"], turn["by_id"]
@@ -435,6 +443,8 @@ def main():
                     help="replay the runs under these formulas from variants.py and card their picks")
     ap.add_argument("--swaps-first", action="store_true",
                     help="sample moments where a memory was pushed out before the rest, for pair cards")
+    ap.add_argument("--returns-first", action="store_true",
+                    help="take every moment on a return with a past first, and grade one being's moments as one scene")
     ap.add_argument("--warmup", type=int, default=WARMUP_TURNS, help="skip moments in a world's first turns")
     ap.add_argument("--keep", type=Path, nargs="+", help="earlier card sets: sample their moments first and copy their grades")
     args = ap.parse_args()
@@ -447,6 +457,10 @@ def main():
     turns, runs = [], []
     for run_dir in run_dirs:
         run_turns, info = pool_formulas(run_dir, args)
+        if args.returns_first:
+            back = return_moments(run_dir)
+            for t in run_turns:
+                t["first"] = (t["tag"], as_tick(t["rec"]["tick"])) in back
         turns += run_turns
         runs.append(info)
     if args.keep:
@@ -485,6 +499,7 @@ def main():
         "memory_text_format": MEMORY_TEXT_FORMAT, "history_lines": args.history, "anchor_moments": args.anchor,
         "cards": len(cards), "kinds": Counter(c["sealed"]["kind"] for c in cards),
         "splits": Counter(c["sealed"].get("split", "by hash") for c in cards),
+        **({"returns_first": True} if args.returns_first else {}),  # judging.scenes then joins one being's moments only
     }, indent=2) + "\n")
 
     if args.variant and moments:

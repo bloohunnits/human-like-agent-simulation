@@ -572,6 +572,12 @@ def carry_ratings(old_set: str, new_set: str) -> int:
     return moved
 
 
+def one_being(card_set: str) -> bool:
+    """A set built with --returns-first joins a scene from one being's moments only."""
+    path = set_dir(card_set) / "manifest.json"
+    return bool(json.loads(path.read_text(encoding="utf-8")).get("returns_first")) if path.exists() else False
+
+
 def gradable(card_set: str) -> list[dict]:
     """The cards people grade: the newer engine's, from worlds that are not quiet."""
     mark, off = engines(card_set), quiet(card_set)
@@ -589,10 +595,11 @@ def _moment(card: dict) -> tuple:
     return (s.get("run"), s.get("agent_tag"), s.get("tick")) if s.get("tick") is not None else (card["card_id"],)
 
 
-def scenes(cards: list[dict]) -> dict[tuple, str]:
+def scenes(cards: list[dict], same_being: bool = False) -> dict[tuple, str]:
     """moment -> scene. People standing together live the same turns, so their
     cards read almost alike. Moments in one world, a few turns apart, that
-    share most of their words are one scene, and a scene is graded once."""
+    share most of their words are one scene, and a scene is graded once.
+    With same_being, only one being's moments are joined."""
     words = {}
     for c in cards:
         if _moment(c) not in words:
@@ -610,7 +617,7 @@ def scenes(cards: list[dict]) -> dict[tuple, str]:
     timed = sorted(m for m in words if len(m) == 3)
     for i, a in enumerate(timed):
         for b in timed[i + 1:]:
-            if a[0] == b[0] and abs(a[2] - b[2]) <= SCENE_TURNS and \
+            if a[0] == b[0] and (not same_being or a[1] == b[1]) and abs(a[2] - b[2]) <= SCENE_TURNS and \
                     len(words[a] & words[b]) >= SCENE_ALIKE * len(words[a] | words[b]):
                 parent[find(b)] = find(a)
     first = defaultdict(list)
@@ -627,7 +634,7 @@ def pairs(card_set: str) -> list[dict]:
     picks = {(m["run"], m["agent_tag"], m["tick"]): m["picks"]
              for m in (json.loads(path.read_text(encoding="utf-8"))["moments"] if path.exists() else [])}
     cards = gradable(card_set)
-    scene = scenes(cards)
+    scene = scenes(cards, one_being(card_set))
     moments = defaultdict(list)
     for c in cards:
         moments[_moment(c)].append(c)
@@ -665,7 +672,7 @@ def tasks(card_set: str) -> list[dict]:
     Adding worlds to a set adds items. A new formula can change which swap a
     scene shows. An answer stays with its scene, so nobody is asked twice."""
     cards = gradable(card_set)
-    scene = scenes(cards)
+    scene = scenes(cards, one_being(card_set))
     swaps = defaultdict(list)
     for p in pairs(card_set):
         swaps[p["scene"]].append(p)
@@ -713,7 +720,7 @@ def queue(card_set: str, rater: str) -> list[dict]:
     finished, oldest first, then the ones left, pair cards first. A scene they
     graded before, on any card of any set, is not asked again."""
     rater = safe_name(rater).lower() if rater else ""
-    scene = scenes(gradable(card_set))
+    scene = scenes(gradable(card_set), one_being(card_set))
     seen = {scene[m] for m in graded_before(rater)[0] if m in scene}
     single, double = ratings(card_set).get(rater, {}), pair_ratings(card_set).get(rater, {})
     done, todo = [], []

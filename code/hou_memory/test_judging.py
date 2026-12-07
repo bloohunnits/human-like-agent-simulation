@@ -224,6 +224,13 @@ class Grades(unittest.TestCase):
         judging.save_rating("s", "andre", "card-1", "belongs")  # Andre graded the scene on its other card
         self.assertEqual([i["card_id"] for i in judging.queue("s", "andre")], ["card-2"])
 
+    def test_a_set_built_with_returns_first_joins_one_beings_moments_only(self):
+        at = dict(run="w", agent_name="Ada", kind="rescued")
+        cards = [self.old("card-0", agent_tag="a", tick=40, **at), self.old("card-1", agent_tag="b", tick=42, **at)]
+        self.path.write_text("".join(json.dumps(c) + "\n" for c in cards))
+        (self.path.parent / "manifest.json").write_text(json.dumps({"returns_first": True}))
+        self.assertEqual(sorted(i["card_id"] for i in judging.queue("s", "ben")), ["card-0", "card-1"])
+
     def test_a_moment_graded_in_an_earlier_set_is_not_asked_again(self):
         at = dict(run="w", agent_tag="a", agent_name="Ada", tick=40)
         self.path.write_text(json.dumps(card("card-old", **at)) + "\n")

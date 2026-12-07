@@ -146,7 +146,7 @@ async function api(p,d){const r=await fetch(p,d?{method:'POST',headers:{'Content
 const err=e=>$('error').textContent=e?(e.message||e):'',run=()=>meta.runs.find(r=>r.path===(admin?$('run').value:(meta.anchor||meta.runs[0].path))),set=()=>run()&&run().name,who=()=>$('rater').value.trim();
 const name=l=>meta.labels[l]||l;
 
-async function loadMeta(){meta=await api('/api/judge/meta');$('run').innerHTML=meta.runs.map(r=>`<option value="${esc(r.path)}">${esc(r.name)}</option>`).join('');
+async function loadMeta(){const asked=new URLSearchParams(location.search).get('set');meta=await api('/api/judge/meta'+(asked?'?set='+encodeURIComponent(asked):''));$('run').innerHTML=meta.runs.map(r=>`<option value="${esc(r.path)}">${esc(r.name)}</option>`).join('');
   const saved=keep.get('rescued.run');if(saved&&meta.runs.some(r=>r.path===saved))$('run').value=saved;
   $('question').textContent=meta.question;$('how-many').textContent=`There are ${meta.goal} cards. Each one is asked once, and when they are answered you are done. Stop whenever you like: your place is saved under your name.`;
   const ps=Object.keys(meta.prompts);$('prompt').innerHTML=ps.map(n=>`<option>${esc(n)}</option>`).join('');$('prompt').value=ps[ps.length-1];showPrompt();

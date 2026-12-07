@@ -72,7 +72,7 @@ Still open: whether the pasts in `try_harvest_5` carry to a third gathering (tur
 - **The game tells a being about one gift a turn.** When several beings give to one being on the same turn, only the last is in its feedback (`base_env.py`, in the engine we do not change). Pairs avoid this.
 - **Returns to things are not counted.** `try_harvest_5` had 35 returns to notes, 5 by the being that wrote the note. Under `returning` there, 22 of 28 memories picked only because of a link came through a note.
 
-Still open: beings in `try_pairs_1` ran on chained, so they never saw these memories. The next world is pairs with `returning` live, long enough for three or four gatherings.
+**The first full pairs world** (`pairs_returning_1`, 180 turns, `returning` live, $1.60): 18 returns with a past, a memory of the partner shown at 13 of 18 with `returning` and 7 of 18 with no links. Five of eight beings starved (the lean village gets no food for 36 turns in a row), so the last gathering had no pair with a past. Next: hunger that weakens and does not kill.
 
 ## Lines of ideas that follow from this
 
