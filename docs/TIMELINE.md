@@ -18,7 +18,8 @@ One row per step, in order. Dates are from the repo history. The long version, w
 | 10 | Dec 1 to 3 | Three people graded | Links did not win |
 | 11 | Dec 3 | Asked why | The beings who come back are strangers |
 | 12 | Dec 5 | Short trials that stop early, three lines of ideas at once | One setting gave 14 returns with a past in 68 turns. Staged in pairs, the memory used them at 5 of 6 |
-| 13 | Next | A full world on that setting, then the test | Not run yet |
+| 13 | Dec 6 and 7 | A full pairs world with `returning` live, cards from its returns | 18 returns with a past. A memory of the partner shown at 13 with our formula, 7 with no links |
+| 14 | Next | Grade the new cards, a second pairs world | Not done yet |
 
 ## Step by step
 
@@ -98,13 +99,20 @@ One row per step, in order. Dates are from the repo history. The long version, w
 - **Cost:** $7.95 for all 20. Four were stopped by a check by turn 11 for about ten cents each.
 - **Also built:** the trial runner, four new village settings and a skill so any teammate's agent can run trials. See [REUNION_TRIALS.md](REUNION_TRIALS.md).
 
-### 13. Next
+### 13. Dec 6 and 7. A full pairs world, cards from its returns, grades in git
 
-- **A full world** on the `try_pairs_1` settings with `returning` live, so beings see the memories and there are three or four gatherings of returns.
-- **Cards from the returns** of that world. The card builder already finds them there.
-- **The memory:** `returning` brings back the last turn together, not the deal. Try on replay which memory of a returning being should be kept. Free.
+- **Tried:** `pairs_returning_1`, 180 turns with `returning` live, $1.60.
+- **Result:** 18 returns with a past. By replay a memory of the partner was shown on the return turn at 13 of 18 with `returning`, 7 of 18 with no links.
+- **What went wrong:** five of eight beings starved, so the last gathering had no pair with a past.
+- **Cards:** `pairs_v1`, 33 cards, 14 on a return with a past. The grading page opens it at `/rescued?set=pairs_v1`.
+- **Grades:** all three graders finished `anchor_v4`. Grades are now shared in `shared_grading/` (`make share-grades NAME=you`), and `make results` loads everyone's.
+
+### 14. Next
+
+- **Grade `pairs_v1`.** It is the first set where the cards are about reunions.
+- **A second pairs world** with gentler hunger, to see the count hold.
+- **The memory:** `returning` brings back the last turn together more often than the deal. Try on replay which memory of a returning being should be kept. Free.
 - **Things:** count returns to notes and other things, not only to beings.
-- **Ryan:** longer lives, or a bigger model.
 
 ## By the numbers
 

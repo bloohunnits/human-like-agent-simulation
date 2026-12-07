@@ -683,7 +683,10 @@ def api_judge_meta():
         runs.append({"path": str(run_dir), "name": run_dir.name, "mtime": agent_logs.stat().st_mtime,
                      "ready": (judging.CARDS_ROOT / run_dir.name / "cards.jsonl").exists()})
     runs.sort(key=lambda r: (not r["ready"], -r["mtime"]))
-    anchor = judging.ANCHOR_SET if judging.ANCHOR_SET in judging.card_sets() else None
+    asked = request.args.get("set")  # ?set=pairs_v1 hands out another set's cards. Only a set folder's exact name.
+    if asked and asked not in judging.card_sets():
+        return _json_error(ValueError(f"No card set named {asked}."))
+    anchor = asked or (judging.ANCHOR_SET if judging.ANCHOR_SET in judging.card_sets() else None)
     if anchor:
         runs.insert(0, {"path": anchor, "name": anchor, "mtime": 0, "ready": True})
     return jsonify({"runs": runs, "prompts": judging.prompts(), "anchor": anchor,

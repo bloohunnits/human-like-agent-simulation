@@ -1,0 +1,42 @@
+{
+  "runs": [
+    {
+      "run": "pairs_returning_1",
+      "run_dir": "/Users/marshall/dev/human-like-agent-simulation/code/terralingua/logs_dev/logs/pairs_returning_1",
+      "engine": "terralingua-relational-memory",
+      "actor_model": "gpt-5-mini",
+      "actor_effort": "low",
+      "plan_notes": false,
+      "memory_window": 1,
+      "not_step_per_100": 12.7
+    }
+  ],
+  "variant": [
+    "hou",
+    "learned",
+    "chained",
+    "actr",
+    "returning"
+  ],
+  "repo": {
+    "commit": "0788ee844adb97641b7b8c4bf902d1059e26f6ee",
+    "dirty": true
+  },
+  "engine": {
+    "commit": "bf276dbe33e66b2c3b592df27df8ca42c489a4c7",
+    "dirty": true
+  },
+  "memory_text_format": "raw_json_v1",
+  "history_lines": 4,
+  "anchor_moments": 1000,
+  "cards": 108,
+  "kinds": {
+    "rescued": 62,
+    "displaced": 46
+  },
+  "splits": {
+    "held_out": 44,
+    "tuning": 64
+  },
+  "returns_first": true
+}

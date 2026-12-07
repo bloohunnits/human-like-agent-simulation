@@ -233,6 +233,19 @@ Three lines of ideas, each from a lesson above:
 - **The cards:** the card builder under `returning` finds 9 moments in this world and 5 are the returns. In the two harvest worlds it found 10 and none was a return. Cards about reunions need a world that stages them one at a time.
 - **Three free checks on the harvest worlds, same night:** storing each deal as its own short memory brought it back at 3 of 14 and 0 of 10 returns, as filler. Reading all 24 returns, the old gift helped more than the memory shown in none of them, because the scene was about something else. And returns to notes are not counted at all: 35 in `try_harvest_5`, 5 by the note's writer.
 - **Lesson:** a return has to be one being coming back, to a scene where that being is what matters.
+
+**The first full pairs world (`pairs_returning_1`, Dec 6, 180 turns, $1.60).** The same settings with `returning` live, so beings saw the memories. Five gatherings. Busy 12.7, 58 gifts, 30 thefts, 2 births. 18 returns with a past: 8 at turn 60, 6 at turn 96, 4 at turn 132.
+
+| At the 18 returns, by replay | No links | Chained | Returning | ACT-R |
+| --- | --- | --- | --- | --- |
+| A memory from the last time with the partner was shown on the return turn | 7 | 7 | 13 | 15 |
+| The same, within three turns | 11 | 11 | 15 | 18 |
+| The memory of the deal turn was shown | 4 | 4 | 5 | 6 |
+
+- **What went wrong:** five of the first eight beings starved (turns 72, 96, 103, 146, 147). The lean village gets no food for 36 turns in a row. The pairs thinned out and the last gathering had no pair with a past.
+- **What the hunger made:** starving beings took 1 energy at a time and promised to repay. One wrote a note, "Owe Ben 1 energy".
+- **The cards:** a new set, `pairs_v1`, 33 cards, 14 of them on a return with a past. It is built with `--returns-first`, which takes returns with a past first and joins a scene from one being's moments only. Grade it at http://127.0.0.1:5057/rescued?set=pairs_v1 after `make grade`.
+- **Lesson:** the settings need hunger that weakens and does not kill, so the same pairs meet four times.
 - **Not known yet:** whether the pasts carry to a third gathering, and whether a second world with the same settings does the same. It is one trial. All 24 returns come from two gatherings, so they are not 24 separate cases.
 
 ## Part 2. What we changed in the memory
@@ -378,7 +391,7 @@ What the audit of Oct 30 found about behavior, which still holds:
 
 ## Part 7. What nobody has run yet
 
-- A full world on the `try_pairs_1` settings with `returning` live, past the third gathering. The 68-turn trial is in Era 7.
+- A second full pairs world with gentler hunger, so pairs live to the fourth gathering. The first is in Era 7.
 - Other ways to bring one being back at a time: partners that change, a visitor, a wall between two halves of the map.
 - Counting returns to things, and cards for them.
 - Long lives on the newer engine (`--agent_lifespan 300`).
