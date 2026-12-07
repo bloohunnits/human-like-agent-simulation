@@ -54,7 +54,7 @@ For the villages (`code/hou_memory/villages.py`):
 | `meeting_food` | `true` | `false`: nothing grows at a gathering |
 | `harvest` | `[1,1]` | While apart, pieces the village in season gets for each piece the other gets. `[3,1]` is three to one. `[1,0]` gives the other village nothing. The season moves to the other village at each parting |
 | `mixed_parents` | `false` | `true`: a child needs parents from different villages |
-| `pairs` | `false` | `true`: a gathering is in fixed pairs, the first west being with the first east being and so on. Each pair is on its own ground at (8,10), (40,10), (8,38) or (40,38), out of sight of the other pairs and of both homes, with a stray of 3 there. A being without a partner alive stays home. 4 pairs at most |
+| `pairs` | `false` | `true`: a gathering is in fixed pairs, the first west being with the first east being and so on. Each pair is on its own ground at (8,10), (40,10), (8,38) or (40,38), out of sight of the other pairs and of both homes, with a stray of 3 there. A being whose partner died gets a new one at the next gathering, from those of the other village with no partner. A being left over stays home. 4 pairs at most |
 | `hungry` | 20 | Under this energy a being is told it is weak from hunger. 0 for never |
 | `stray` | 6 | A being farther than this from its ground is set back on it |
 | `homes`, `meeting` | `[[24,10],[24,38]]`, `[24,24]` | The grounds. They are out of sight of each other on a 48 map |

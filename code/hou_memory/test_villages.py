@@ -168,6 +168,24 @@ class VillagesTest(unittest.TestCase):
                                                 ["being4", "being5"], ["being6", "being7"]])
         self.assertNotIn("being8", partners)
 
+    def test_a_being_whose_partner_died_gets_a_new_one_at_the_next_gathering(self):
+        options = villages.Options(pairs=True, together=6, apart=22, meeting_food=False)
+        env = world(options, TAGS + ["being8"])  # five in the west, so one west being has no partner
+        rules = env.mechanics[-1]
+        live(env, 1)
+        home = rules.state["home"]
+        spare = next(t for t in env.agent_registry if rules._pair(env, t) is None)
+        dead, widow = next(pair if home[pair[0]] == home[spare] else pair[::-1] for pair in rules.state["pairs"])
+        others = {t: rules._pair(env, t)[1] for t in env.agent_registry if t not in (spare, dead, widow)}
+        env.kill(dead, "test")
+        live(env, options.together - 1)
+        self.assertIsNone(rules._pair(env, widow))  # alone for the rest of this gathering
+        live(env, options.apart + 1)
+        self.assertEqual(rules._pair(env, widow)[1], spare)
+        self.assertEqual(rules._pair(env, spare)[1], widow)
+        self.assertEqual({t: rules._pair(env, t)[1] for t in others}, others)  # the other pairs are as they were
+        self.assertLessEqual(env.distance(env.agent_pos[widow], env.agent_pos[spare]), env.vision_radius)
+
     def test_a_pair_gathering_note_names_the_partner(self):
         env = world(villages.Options(pairs=True, meeting_food=False), TAGS + ["being8"])
         notes = env.step({})[-1]

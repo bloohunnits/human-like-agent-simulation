@@ -18,7 +18,7 @@ setup:
 # Every test on both engines. No key, no model, no cost.
 check:
 	for d in $(ENGINES); do (cd code/hou_memory && ../../$$d/.venv/bin/python -m unittest discover -p 'test_*.py') || exit 1; done
-	cd scripts && ../code/terralingua/.venv/bin/python -m unittest test_rescued_cards test_trial
+	cd scripts && ../code/terralingua/.venv/bin/python -m unittest test_rescued_cards test_trial test_grades
 
 # Proxy plus our memory runner on the newer engine: make run NAME=world7 TICKS=300
 # CONDITION=actr runs a formula from code/hou_memory/variants.py in place of chained
@@ -49,9 +49,15 @@ ages:
 	code/terralingua/.venv/bin/python scripts/memory_by_age.py $(RUNS)
 
 # What the grades say so far: each grader, each formula, how often graders agree, where they split and why.
-# Reads every pairs_<name>.csv in output/analysis/rescued/anchor_v4/. To add someone's grades, put their two files there.
+# First loads everyone's grades from shared_grading/, so after a git pull this shows the whole team.
 results:
+	code/terralingua/.venv/bin/python scripts/grades.py
 	cd code/hou_memory && ../terralingua/.venv/bin/python judging.py
+
+# Put your grades where the team can get them: make share-grades NAME=andre   then commit and push shared_grading/
+# Makes shared_grading/<name>_<set>_<DDMM>.tar.gz, with the day of your last grade. A few kilobytes, grades only.
+share-grades:
+	code/terralingua/.venv/bin/python scripts/grades.py --pack $(NAME)
 
 # Same as report, plus a model's short account of what happened in each world (about a cent each)
 story:
