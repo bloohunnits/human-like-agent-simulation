@@ -74,6 +74,10 @@ Still open: whether the pasts in `try_harvest_5` carry to a third gathering (tur
 
 **The first full pairs world** (`pairs_returning_1`, 180 turns, `returning` live, $1.60): 18 returns with a past, a memory of the partner shown at 13 of 18 with `returning` and 7 of 18 with no links. Five of eight beings starved (the lean village gets no food for 36 turns in a row), so the last gathering had no pair with a past. Next: hunger that weakens and does not kill.
 
+**The setting that works for a full world** (`pairs_returning_3`, 180 turns, $1.86, all 8 alive, 32 returns with a past, 94 gifts): `--villages --memory-condition returning --food-value 12` with `--scenario_options '{"first":"apart","together":12,"apart":24,"harvest":[1,0],"meeting_food":false,"weak":25,"weak_on_sight":true,"pairs":true}'`. By replay a memory of the partner was shown at 22 of 32 returns with `returning`, 6 with no links.
+
+**Do not raise `weak` without `weak_on_sight`.** A being is announced as weak only on the turn it drops under the bar. With the bar at 35 that happened at home, the partners were never told, and nobody gave (`pairs_returning_2`, stopped at turn 37).
+
 ## Lines of ideas that follow from this
 
 1. **Mixed parents.** `mixed_parents` lets a being ask for a child only with someone from the other village. Family is what makes beings deal, and the calendar then parts the two parents. Needs room for children (`--max_agents` above `--init_agents`) and enough food that a parent who paid 25 lives to the next gathering.

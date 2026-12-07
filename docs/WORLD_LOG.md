@@ -246,6 +246,19 @@ Three lines of ideas, each from a lesson above:
 - **What the hunger made:** starving beings took 1 energy at a time and promised to repay. One wrote a note, "Owe Ben 1 energy".
 - **The cards:** a new set, `pairs_v1`, 33 cards, 14 of them on a return with a past. It is built with `--returns-first`, which takes returns with a past first and joins a scene from one being's moments only. Grade it at http://127.0.0.1:5057/rescued?set=pairs_v1 after `make grade`.
 - **Lesson:** the settings need hunger that weakens and does not kill, so the same pairs meet four times.
+
+**The second full pairs world (`pairs_returning_3`, Dec 7, 180 turns, $1.86).** Two changes: food worth 12 and not 8, and `weak_on_sight`, so a weak being is announced to its partner when it comes back into sight. All 8 beings lived to the end. Busy 8.3, 94 gifts, 2 thefts. 32 returns with a past, 8 at each of turns 60, 96, 132 and 168. Nothing was tuned on this world.
+
+| At the 32 returns, by replay | No links | Chained | Returning | ACT-R |
+| --- | --- | --- | --- | --- |
+| A memory from the last time with the partner was shown on the return turn | 6 | 6 | 22 | 24 |
+| The same, within three turns | 8 | 7 | 24 | 30 |
+| The memory of the deal turn was shown | 1 | 1 | 8 | 11 |
+
+- **Both full worlds together:** 50 returns with a past. A memory of the partner was shown at 35 with `returning` and at 13 with no links. ACT-R reaches 39 and changes the prompt about ten times as often (30 to 38 link picks in 100 turns, against 2 to 3).
+- **The try before it (`pairs_returning_2`, stopped at turn 37, $0.36):** the weak bar was raised to 35 and nobody gave. A being is announced as weak only on the turn it drops under the bar. At 35 that happened at home, so the partner was never told. That is why `weak_on_sight` exists.
+- **Why the parting words come back and not the deal:** for each being in view `returning` spares one memory from the crowd penalty, the one with the strongest link, and the newest link is always a little stronger. Sparing is worth 2.4 to 3.5 times the link score. On the two earlier pairs worlds a rule that spares a memory of a deal first ("deed") took the deal from 5 of 24 to 15 of 24. Run once on this world, which it had not seen, it gave 11 of 32 against 8, with 20 against 22 for any partner memory. A small gain, so it is not in `variants.py`.
+- **Lesson:** a need has to be seen at the moment of the return. The gift at one gathering is what makes the next return a return with a past, and the weak partner in view is what gives the old gift something to bear on.
 - **Not known yet:** whether the pasts carry to a third gathering, and whether a second world with the same settings does the same. It is one trial. All 24 returns come from two gatherings, so they are not 24 separate cases.
 
 ## Part 2. What we changed in the memory
@@ -391,7 +404,8 @@ What the audit of Oct 30 found about behavior, which still holds:
 
 ## Part 7. What nobody has run yet
 
-- A second full pairs world with gentler hunger, so pairs live to the fourth gathering. The first is in Era 7.
+- Grades on the return cards (`pairs_v1`). Both full pairs worlds are in Era 7.
+- A rule for which memory of a returning being to keep, tested on a world it was not tuned on. One try is in Era 7.
 - Other ways to bring one being back at a time: partners that change, a visitor, a wall between two halves of the map.
 - Counting returns to things, and cards for them.
 - Long lives on the newer engine (`--agent_lifespan 300`).
