@@ -10,7 +10,9 @@ People are reminded of things by who they see. An LLM agent is not: its memory p
 
 To test it we needed a world where agents build a history, part and meet again. We used an open simulation called TerraLingua and spent most of the project tuning it. We then showed people pairs of memories, blind, and asked which one helps more.
 
-So far the claim is not supported: the linked memory won 2 scenes and lost 7. We can show two reasons. Only three memories fit in the prompt, so an old memory has to beat three fresh ones. And our worlds almost never produce a reunion between two beings with a history.
+On the cards from our first 30 worlds the claim is not supported: the linked memory won 5 scenes and lost 9. We can show two reasons. Only three memories fit in the prompt, so an old memory has to beat three fresh ones. And those worlds almost never produced a reunion between two beings with a history.
+
+This week we staged reunions one partner at a time and got 18 and 32 of them in two worlds. There a memory of the partner came back at 35 of 50 returns, against 13 with no links. Those cards are not graded yet.
 
 ## Words we use
 
@@ -28,6 +30,7 @@ So far the claim is not supported: the linked memory won 2 scenes and lost 7. We
 | Return | A being sees someone again after more than 20 turns apart |
 | Return with a past | A return where one of the two gave to, took from or asked the other for a child before they parted |
 | Pair card | One scene and two memories, shown blind to a grader |
+| Pairs | A world where each being meets one fixed partner from the other village, alone |
 
 ## 1. The basics (everyone)
 
@@ -93,13 +96,13 @@ So far the claim is not supported: the linked memory won 2 scenes and lost 7. We
 
 **Did you tune on the test data?** We picked `returning`'s settings on one world and scored once on 8 worlds it had never seen. It was our second pick of settings. The first scored 19 of 97, the second 52. We say so on the backup slide.
 
-**Does any formula do what you wanted?** On replay, yes. At 97 reunions `returning` brought the old memory back 52 times. No links 14, chained 13, ACT-R 31.
+**Does any formula do what you wanted?** On replay, yes. At 97 reunions `returning` brought the old memory back 52 times. No links 14, chained 13, ACT-R 31. At the 50 staged reunions in the pairs worlds it showed a memory of the partner 35 times, against 13 with no links.
 
 **Why three slots? Would more slots fix it?** Three keeps the prompt short. We have not run worlds with more. Replay can test it for free. More slots would let the old memory in, and then the question becomes whether the model uses it.
 
 **What are the two clocks?** A memory stops being shown after about 10 turns, because newer ones take the three slots. It only fades under the cutoff after 40 to 60 turns. So an old memory is crowded out long before it is forgotten.
 
-**How does ACT-R compare?** We wrote the ACT-R equation as odds so it fits the same frame. On replay it brought the old memory back at 31 of 97 reunions. In the village world it did best (63 of 88), but it also brings back two-turn-old memories. Graded scenes from ACT-R went 2 linked, 2 recent, 9 split.
+**How does ACT-R compare?** We wrote the ACT-R equation as odds so it fits the same frame. On replay it brought the old memory back at 31 of 97 reunions. In the village world it did best (63 of 88), but it also brings back two-turn-old memories. Graded scenes from ACT-R went 4 linked, 4 recent, 2 same and 4 split. Scenes from `returning` went 1 linked, 4 recent and 1 split.
 
 **Is replay really the same as running live?** It reproduces which three memories were picked on every recorded turn. Ben's memory store, which runs apart from the simulation, matched 5,217 of 5,217 turns. What replay cannot show is what the being would have done with different memories.
 
@@ -133,11 +136,27 @@ So far the claim is not supported: the linked memory won 2 scenes and lost 7. We
 
 **What went wrong when you told beings what to do?** Every hint showed up as its own artifact. A hint to keep messages short gave 1,212 one-word messages out of 1,219. Told where food grows, beings stood beside it "monitoring" and 5 of 8 starved. So the village calendar moves beings itself.
 
-**Why could you not get stakes and reunions in one world?** Hunger makes beings deal with each other, but the ones who deal are family and family stays together. A calendar makes them part and return, but with plenty of food they stop dealing, and with scarce food most died (13 alive at turn 40, 5 at turn 80).
+**Why could you not get stakes and reunions in one world?** In our first 30 worlds, hunger made beings deal with each other, but the ones who dealt were family and family stays together. A calendar made them part and return, but with plenty of food they stopped dealing, and with scarce food most died (13 alive at turn 40, 5 at turn 80). Staging reunions one partner at a time fixed this. See the pairs questions below.
 
-**How many reunions with a past did you get?** 27 of 30 worlds have none. No busy world has more than 4. A fair test needs about 20.
+**How many reunions with a past did you get?** In the first 30 worlds, 27 have none and no busy world has more than 4. A fair test needs about 20. The two pairs worlds have 18 and 32.
 
 **One world has 26. Why not use it?** `world_hou_fixes` is an older-engine world with a busy score of 1.9. Two pairs traded gifts in the first turns and then met every 22 to 25 turns around one food area. It is too quiet to grade.
+
+**What is the pairs setting?** Two villages, and only one has food while they are apart. At a gathering each being is set down alone with one fixed partner from the other village, on ground where nothing grows. The fed one is told its partner looks weak, and it gives. They part for 24 turns and meet again, four times in a 180-turn world.
+
+**Why one partner at a time?** When all eight met at once, four beings came back together and every memory of the gathering named everyone. There the memory of the gift came back at 0 of 24 returns. A reunion has to be one being coming back, to a scene about that being.
+
+**What happened in the two pairs worlds?** Both ran 180 turns on `gpt-5-mini` with `returning` live. `pairs_returning_1` cost $1.60 and had 18 returns with a past. `pairs_returning_3` cost $1.86, used food worth 12 and told a being when its weak partner came back into sight. All 8 beings lived, they gave 94 gifts, and there were 32 returns with a past. Nothing was tuned on that world.
+
+**Why did the first pairs world lose five beings?** The lean village had no food for 48 turns in a row, so five of eight beings starved. The pairs thinned out and the last gathering had no pair with a past. So the second world raised food from 8 to 12, and everyone lived.
+
+**What did the memory do there?** By replay, a memory from the last time with the partner was shown on the return turn at 35 of 50 returns with `returning`, against 13 with no links. ACT-R got 39, but it changed the prompt about ten times as often.
+
+**Why does the deal come back less often than the parting words?** The memory of the gift itself came back at 13 of 50 returns with `returning` and 5 with no links. For each being in view, `returning` spares one memory from the crowd penalty, the one with the strongest link, and the newest link is always a little stronger. So it usually brings back the last turn together. A rule that spares a memory of a deal first, tried once on a world it was not tuned on, gave 11 of 32 against 8. That gain is small, so we did not adopt it.
+
+**Is this result graded?** No. The counts are by replay, which shows what came to mind and not whether it helped. The cards from these returns, `pairs_v1`, are built and out for grading. Their grades are the open question.
+
+**Was there a failed try?** Yes. `pairs_returning_2` stopped itself at turn 37 for 36 cents because nobody gave. The weak bar had been raised, so beings were announced as weak at home and the partner was never told.
 
 **Why TerraLingua and not another simulation?** It is open, has many agents, births and deaths, and notes that outlive their writers. We chose it early and did not compare simulations first. A simulation that starts agents with relationships might have been a shorter road. Smallville, from the Generative Agents paper (Park et al., 2023), starts agents with identities, relationships and daily routines. Concordia, from Google DeepMind, lets the designer give agents backstories and goals. We have not tried either.
 
@@ -159,13 +178,13 @@ So far the claim is not supported: the linked memory won 2 scenes and lost 7. We
 
 **Which cards did you grade?** Only from busy worlds, only after turn 30, and only when the linked memory is not already in the script on the card. That took 115 cards to 30. In 32 of 58 scenes the link had only brought back one of the last four turns, which tests a longer recent window and nothing about links.
 
-**Who graded?** The three of us. Andre and Ryan graded all 23 of their cards. Ben has graded 5.
+**Who graded?** The three of us. Each graded all 23 of their cards in the set from the earlier worlds (`anchor_v4`). The new set from the pairs worlds (`pairs_v1`) is not graded yet.
 
-**What was the result?** Of 25 scenes the recent memory won 7, the linked memory won 2, 2 were the same, 13 had no majority and 1 is not graded yet. Andre picked linked 9 times and recent 9 times. Ryan picked linked 5 and recent 14.
+**What was the result?** Of 25 scenes the recent memory won 9, the linked memory won 5, 3 were about the same, 7 had graders split and 1 was never shown to a grader. Andre picked linked 9 times and recent 9 times. Ryan picked linked 5 and recent 14. Ben picked linked 4, recent 7, and same or neither 12.
 
-**Is 2 against 7 significant?** No. On the 9 scenes with a winner a sign test gives p of about 0.18. We say there is no support for the claim. We do not say links hurt.
+**Is 5 against 9 significant?** No. On the 14 scenes with a winner a sign test gives p of about 0.42. We say there is no support for the claim. We do not say links hurt.
 
-**How much do graders agree?** Andre and Ryan gave the same answer on 9 of 23 scenes. Chance gives about 8. Cohen's kappa is 0.09. That is close to no agreement, and it is a finding. "Which memory helps" is not something people share a standard for yet.
+**How much do graders agree?** No two of us gave the same answer on more than 9 of 23 scenes. Andre and Ryan agreed on 9 of 23 (kappa 0.09), Andre and Ben on 8 of 22 (kappa 0.17), and Ben and Ryan on 3 of 22 (kappa below zero). That is close to no agreement, and it is a finding. "Which memory helps" is not something people share a standard for yet.
 
 **Why do graders disagree?** The two memories on a card often read alike. They share 42 in 100 words, because a memory is a whole turn and turns near each other look the same. On the card in the deck the three of us gave three different answers.
 
@@ -173,13 +192,13 @@ So far the claim is not supported: the linked memory won 2 scenes and lost 7. We
 
 **Why human graders and not an LLM judge?** We tried one. Two models agreed with each other at kappa 0.15 on 31 cards, so we used people.
 
-**Why are 13 scenes split?** Most scenes have two votes so far, and two votes that differ make no majority.
+**Why are 7 scenes split?** Because the three graders disagree, not because votes are missing. All three of us finished, and on those scenes our votes point different ways.
 
-**What would a better measure be?** What the being does. At a return with a past, does it give back, or keep away from someone who stole from it? That needs worlds with such returns. Ryan built an offline pilot for it and tested it on invented examples.
+**What would a better measure be?** What the being does. At a return with a past, does it give back, or keep away from someone who stole from it? The pairs worlds now have such returns, and nobody has measured this on them yet. Ryan built an offline pilot for it and tested it on invented examples.
 
 ## 6. The result and what is next (anyone)
 
-**So did the project fail?** The claim was not supported. The memory and the grading work, and we can say why the test was not fair: three slots, and beings with no history. A negative result with a measured cause is a result.
+**So did the project fail?** The claim was not supported. The memory and the grading work, and we can say why the test on the earlier worlds was not fair: three slots, and beings with no history. A negative result with a measured cause is a result. The pairs worlds fix the second cause, and their grades are the open question.
 
 **Did you know the world would be the hard part?** We knew from the start that the claim needs history and reunions, and we tuned for it from October. What came late was one number that counts it. Returns with a past was first measured on December 3.
 
@@ -187,11 +206,11 @@ So far the claim is not supported: the linked memory won 2 scenes and lost 7. We
 
 **What is left before the final paper?**
 
-1. Stage the history: a deal between two beings, then a parting of more than 20 turns, then a return. Designed, not run.
+1. Grade the staged reunions: the `pairs_v1` cards, at http://127.0.0.1:5057/rescued?set=pairs_v1 after `make grade`.
 2. Longer lives and longer worlds, so two beings can build a past (`--agent_lifespan 300` has not been run).
 3. A bigger model.
 4. Another simulation that starts agents with relationships.
-5. Finish the grades, then check what a being does after it remembers.
+5. Bring back the deal, not the parting words, then check what a being does after it remembers.
 
 **How will you know a new world is worth grading?** Before anyone grades, `make report` prints busy and returns with a past. Those numbers never look at which formula won, so picking a world by them is fair.
 
@@ -208,7 +227,7 @@ Cover the answers and say each one out loud in two sentences.
 5. What are the three things the claim needs from a world?
 6. Name three settings we changed and what each did.
 7. Name two behaviors that emerged.
-8. Why did we get stakes or reunions and never both?
+8. Why did the first 30 worlds give stakes or reunions and never both, and what changed that?
 9. What does a grader see on a card, and what is hidden?
 10. What was the result, and is it significant?
 11. What are the two reasons the linked memory lost?

@@ -242,7 +242,7 @@ Three lines of ideas, each from a lesson above:
 | The same, within three turns | 11 | 11 | 15 | 18 |
 | The memory of the deal turn was shown | 4 | 4 | 5 | 6 |
 
-- **What went wrong:** five of the first eight beings starved (turns 72, 96, 103, 146, 147). The lean village gets no food for 36 turns in a row. The pairs thinned out and the last gathering had no pair with a past.
+- **What went wrong:** five of the first eight beings starved (turns 72, 96, 103, 146, 147). The lean village gets no food for 48 turns in a row (a gathering, the lean stretch, then the next gathering). The pairs thinned out and the last gathering had no pair with a past.
 - **What the hunger made:** starving beings took 1 energy at a time and promised to repay. One wrote a note, "Owe Ben 1 energy".
 - **The cards:** a new set, `pairs_v1`, 33 cards, 14 of them on a return with a past. It is built with `--returns-first`, which takes returns with a past first and joins a scene from one being's moments only. Grade it at http://127.0.0.1:5057/rescued?set=pairs_v1 after `make grade`.
 - **Lesson:** the settings need hunger that weakens and does not kill, so the same pairs meet four times.
