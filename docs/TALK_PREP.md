@@ -10,11 +10,62 @@ Written 2026-12-05 from the rubric, for our slot on December 10. This is the fir
 4. For 30 worlds we got stakes or reunions, never both. Staged one partner at a time, we got both, and a memory of the partner came back at 35 of 50 returns against 13 with no links.
 5. Graded blind on the earlier worlds, the linked memory lost 5 to 9. The cards from the new worlds are not graded yet, and we list what to try.
 
+## The timeline in four beats
+
+From the team meeting on December 8. The world part of the talk (slides 6 to 10, then 14 and 15) is told as a timeline with four beats. Each slide in it carries its dates in the small line above the title. What an outsider would ask is in [QA_CHEAT_SHEET.md](QA_CHEAT_SHEET.md).
+
+**1. What emerged, and what a bigger model did (slides 6 and 8)**
+
+- **The smallest model, `gpt-5-nano` (Oct 26).** A step on 99 of 100 turns. Nobody spoke. 14 of 15 deaths were hunger, often beside food. Pushed with hints it said "hi" and "moving": 37 in 100 messages were different from each other.
+- **A bigger model, `gpt-5-mini` (Nov 2).** With the paper's own wording it spoke on 94 of 100 turns and 86 in 100 messages were different. Deals to split food, claims on ground, 4.6 notes left in 100 turns.
+- **What it did not change.** Mini almost never gave or stole (0.3 in 100 turns). One world invented a ritual at a well, guarded it, and 9 starved. Bigger meant more talk, not more stakes.
+- **The paper's own runs.** Its script names DeepSeek-R1 at 32 billion parameters, a reasoning model run on their machines. 98 in 100 messages different, 9 notes in 100 turns, a paragraph of reasoning each turn without being asked.
+- **Where the stakes came from.** The rules. Food worth 8 gave 26 gifts, 28 thefts and 30 child requests. Then debt, property, meeting spots and guarding a birth appeared.
+- **We never ran anything larger than Mini.** A Mini world costs $2 to $4. Nano on medium effort took 10.5 hours.
+
+**2. What we tried (slides 7, 9 and 10)**
+
+| When | What | What it gave |
+| --- | --- | --- |
+| Oct 28 to 30 | Smaller map, longer sight, personas, hints | Someone in view on 86 of 100 turns, from 18. Each hint showed up as its own artifact |
+| Nov 2 | The paper's wording on Mini | Real talk, almost no giving |
+| Nov 10 to 23 | Newer engine: scarce food, families, a being told who gave to it or stole from it | Stakes. Over 100 gifts and thefts a world |
+| Nov 24 to 27 | Our formula, `returning` | On replay the old memory came back at 52 of 97 reunions, 14 with no links. Live there were too few reunions |
+| Nov 28 to Dec 1 | Two villages on a calendar | 88 returns and 1 gift |
+| Dec 5 | 20 short trials, the harvest | 14 returns with a past in 68 turns, all at once, and the gift never came back |
+| Dec 5 to 7 | Gatherings in pairs | 18 and 32 returns with a past. A memory of the partner at 35 of 50, 13 with no links |
+| Dec 5 to 7 | Ben's two walled sectors with a move every 30 turns | Busy at 15.8 and 4 returns with a past in 120 turns ([SECTORS.md](SECTORS.md)) |
+
+**3. Why it did not work well (slides 9, 12 and 13)**
+
+- **The world.** Beings who deal with each other stay together. The ones who come back are strangers. 27 of 30 worlds have no return with a past.
+- **Three slots.** A memory stops being shown after about 10 turns. It is forgotten after 40 to 60. So an old memory has to beat three fresh ones.
+- **The stock link.** The newest memory of a being has the strongest link on 99 of 100 turns, so links bring back what was just seen.
+- **The grades.** The linked memory lost 5 to 9, and no two graders agreed on more than 9 of 23 scenes.
+- **Even staged.** Our formula brings back the parting words more often than the deal. The memory of the gift itself came back at 13 of 50 returns. Four beings gave back with no old gift in the prompt, so we cannot say the memory caused it.
+
+**4. What could be improved (slides 14 and 15)**
+
+- Grade the staged reunions (`pairs_v1`).
+- Keep the memory of the deal and not the parting words. A first rule gave 11 of 32 against 8 on a world it had not seen.
+- Longer lives and longer worlds, so a past can build before a parting.
+- A bigger model than Mini.
+- A simulation that starts agents with relationships.
+- A sharper question for graders, since they do not agree.
+- A test of what a being does after it remembers.
+
+**Updating the results while we grade**
+
+1. Grade at http://127.0.0.1:5057/rescued?set=pairs_v1 after `make grade`.
+2. `make share-grades NAME=yourname` puts your grades in `shared_grading/`. Push it.
+3. Anyone: `git pull`, then `make results SET=pairs_v1`.
+4. The numbers go on slide 12 (the result), slide 14 rows one and two, and slide 15 "Today". Then the same lines in this file and in [STUDY_GUIDE.md](STUDY_GUIDE.md).
+
 ## The rubric, line by line
 
 | Rubric line | Points | Where we earn it | What to do |
 | --- | --- | --- | --- |
-| Under 15 minutes | 20 | The scripts in the speaker notes add up to about 14 minutes | Rehearse twice with a timer. Stop at 14:30 whatever happens |
+| Under 15 minutes | 20 | The scripts in the speaker notes add up to about 14:15 | Rehearse twice with a timer. Stop at 14:30 whatever happens |
 | Everyone present and takes part | 20 | Each of us speaks on at least four slides | Be there. The speaker's name is on every slide and in the notes |
 | Remind us of the goal, short | 10 | Slide 2 | Under a minute |
 | Final approach and how we arrived at it | 20 | Slides 3 and 4 (the memory), 6 to 10 (tuning the world), 11 (the grading) | Say what goes in and what comes out before any formula |
@@ -38,7 +89,7 @@ The speaker split is a draft. Swap parts freely, then change the name on the sli
 | 5 | One real turn | Andre | 1:20 | Seeing Dov lifted two 39-turn-old memories from 0.18 to 0.70. All they held was a hello |
 | 6 | What the claim needs from a world | Ben | 1:00 | A history, a parting and a return. Out of the box the world gave none |
 | 7 | Tuning the world | Ben | 1:15 | Every setting moved the world. None gave history and reunions together |
-| 8 | What emerged | Ben | 0:45 | Debt, property, meetings and family. Nobody told the beings to do any of it |
+| 8 | What emerged, and what a bigger model changed | Ben | 1:00 | A bigger model brought real talk. Debt, property, meetings and family came from the rules |
 | 9 | Stakes or reunions, never both | Ben | 1:00 | 27 of 30 worlds have no return with a past. The most in a busy world is 4 |
 | 10 | Staged one partner at a time, we got both | Ben | 1:00 | Returns with a past went from 4 to 18 and 32. A memory of the partner came back at 35 of 50, against 13 with no links |
 | 11 | How we judged it | Ryan | 1:00 | A scene, two memories, one question. The grader cannot tell which memory is the linked one |
@@ -48,7 +99,7 @@ The speaker split is a draft. Swap parts freely, then change the name on the sli
 | 15 | What is left to try | Ryan | 0:50 | Grade the staged reunions, then longer lives, a bigger model, another simulation |
 | 16 | Questions | All | | |
 
-Total about 14 minutes: Andre 4:10, Ben 6:10, Ryan 3:50. Backups after slide 16: the system, the ten formulas, replay numbers, cost and scale.
+Total about 14:15: Andre 4:10, Ben 6:25, Ryan 3:50. Backups after slide 16: the system, the ten formulas, replay numbers, cost and scale.
 
 Handoffs: say the next person's name. "Ben will show what the claim needs from a world." It counts as taking part and it saves time.
 
@@ -76,7 +127,9 @@ Handoffs: say the next person's name. "Ben will show what the claim needs from a
 | 18 to 86, 5 to 55 | Someone in view, and gifts and thefts a world, after the smaller map and longer sight | 7 | [WORLD_LOG.md](WORLD_LOG.md) era 2 |
 | 13 and 1, then 26, 28 and 30 | Thefts and gifts with food worth 5. Gifts, thefts and child requests with food worth 8 | 7 | `make report RUNS="newengine_1 newengine_2"` |
 | 4 to 88 | Returns with two food areas, then with villages on a calendar | 7 | `make report RUNS="newengine_3 villages_1"` |
-| 95 of 201 | Gifts that went to a child in the three busiest worlds | 8 | [INTEGRATION.md](INTEGRATION.md) |
+| 37, 86, 98 | In 100 messages, how many are different from each other: Nano with our hints, Mini with the paper's wording, the paper's own runs | 8 | [WORLD_LOG.md](WORLD_LOG.md) era 3 |
+| 0.1, 4.6, 9 and 5.7, 0.3, 5.7 | Notes left, and gifts plus thefts, in 100 turns, for the same three | 8 | [WORLD_LOG.md](WORLD_LOG.md) era 3 |
+| 95 of 201 | Gifts that went to a child in the three busiest worlds (IF ASKED) | 8 | [INTEGRATION.md](INTEGRATION.md) |
 | 134 and 6, 111 and 12, 24 and 72, 1 and 88 | Gifts plus thefts, and returns, in `returning_1`, `returning_2`, `villages_2`, `villages_1` | 9 | `make report` |
 | 27 of 30 | Worlds with no return with a past | 9 | `make report RUNS="..."` |
 | 0, 2, 0, 4 | Returns with a past in the four worlds on slide 9 | 9 | `make report` |
