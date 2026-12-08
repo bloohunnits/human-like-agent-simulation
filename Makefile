@@ -31,6 +31,11 @@ run: code/__main__.py
 run-villages: code/__main__.py
 	MEMORY_CONDITION=$(CONDITION) $(PYTHON) $< $(NAME) $(TICKS) villages $(FLAGS)
 
+# Same, with two walled sectors and a move every 30 turns that splits beings with a past (code/hou_memory/sectors.py)
+# make run-sectors NAME=sectors_1 TICKS=200
+run-sectors: code/__main__.py
+	MEMORY_CONDITION=$(CONDITION) $(PYTHON) $< $(NAME) $(TICKS) sectors $(FLAGS)
+
 # A short try at a world that is stopped as soon as a check fails, so a bad idea costs cents, not $2.
 # Several can run at once. Each leaves a record in trials/. How to use it: .claude/skills/reunion-trial/SKILL.md
 #   code/terralingua/.venv/bin/python scripts/trial.py --help

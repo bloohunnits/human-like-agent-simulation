@@ -154,7 +154,10 @@ def view_of(obs):
         except ValueError:
             continue
         cells.append([row, col, [str(x) for x in contents]])
-    return {"radius": obs.get("vision_radius"), "cells": sorted(cells)}
+    view = {"radius": obs.get("vision_radius"), "cells": sorted(cells)}
+    if obs.get("walls"):  # only worlds with walls (sectors), so other cards keep their fingerprint
+        view["walls"] = obs["walls"]
+    return view
 
 
 def history_block(memories, tick, count):

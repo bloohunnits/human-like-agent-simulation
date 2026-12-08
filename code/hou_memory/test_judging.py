@@ -94,6 +94,11 @@ class Maps(unittest.TestCase):
         self.assertEqual(judging.map_text(view, "Ada"), [". B .", "n @ .", ". . f",
                                                          "Key: @ = Ada, B = Ben, f = food, n = note."])
 
+    def test_cells_past_a_wall_show_as_out_of_sight(self):
+        view = {"radius": 1, "cells": [[0, -1, ["Ben"]]], "walls": [{"side": "east", "after": 0}]}
+        self.assertEqual(judging.map_text(view, "Ada"), [". . #", "B @ #", ". . #",
+                                                         "Key: @ = Ada, B = Ben, f = food, n = note, # = past a wall, out of sight."])
+
     def test_maps_count_toward_the_grade_fingerprint(self):
         a = card(agent_name="Ada")
         a["views"] = {"then": None, "now": {"radius": 1, "cells": []}}

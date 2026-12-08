@@ -54,6 +54,30 @@ VILLAGE_SIM_ARGS = [
     "--grid_size", "48", "--food_zones", "[[24,24]]", "--food_spawn_rate", "2",
 ]
 
+# Two walled sectors (code/hou_memory/sectors.py), on top of the settings above.
+# Walls stop movement and sight and the edge does not wrap, so beings stay apart
+# until the world moves them. Every 30 turns, without warning, each sector sends
+# the same number of beings to the other, picked from the pairs who gave, stole
+# or had children together since the last move, so beings with a past meet
+# again later. The engine grows the food in one tight patch at the centre of
+# each sector, beside its landmark (sectors.py sets the patches from the grid
+# size, so --grid_size can change), so beings gather there and the hungry see
+# the fed. 1 piece a turn, worth 8 each: about 80% of what 10 beings burn, as
+# in the settings above. 100 energy of food at the start (about 12 pieces), not
+# 240, so hunger comes early: sectors_0_1 with 240 was under 20 energy on 14% of
+# turns, sectors_0_2 with 100 on 35%, close to returning_2's 40%. The memory
+# formula is returning, as in the busy base worlds; sectors_0_3 ran it with
+# busy 4.8 (docs/INTEGRATION.md). The hunger note is off in sectors.py. With food spread over the whole
+# sector instead, sectors_0 left beings alone on 44% of turns (docs/SECTORS.md). Lives of about 150 turns (the engine
+# varies them by up to 20%) bring births inside the run while each being still
+# lives through several moves, and 16 beings at most keeps births in check.
+# The grid is 32, not 48: in the scripted test, beings at 48 met again far less
+# often.
+SECTOR_SIM_ARGS = [
+    "--scenario", "sectors", "--init_agents", "10", "--max_agents", "16", "--agent_lifespan", "150", "--stagger-ages", "0.5",
+    "--grid_size", "32", "--init_food", "100", "--food_spawn_rate", "1", "--memory-condition", "returning",
+]
+
 # The settings of the graded anchor_v1 worlds, on the older engine in code/terralingua.
 # They were launched as chained, but the config file then reset the chained
 # values, so what they really ran was learned. That is what this reproduces.
@@ -101,11 +125,16 @@ def run_terralingua(**kwargs) -> None:
 
 
 def replace_flags(base: list, extra: tuple) -> list:
-    """The engine takes each flag once, so a flag in extra replaces the one in base."""
+    """The engine takes each flag once, so a flag in extra replaces the one in base.
+    --x and --no-x are one setting, so FLAGS="--save_video" replaces --no-save_video."""
+    def key(flag: str) -> str:
+        return flag.split("=", 1)[0].removeprefix("--").removeprefix("no-")
+
+    given = {key(f) for f in extra if f.startswith("--")}
     out, i = [], 0
     while i < len(base):
         size = 2 if base[i].startswith("--") and i + 1 < len(base) and not base[i + 1].startswith("--") else 1
-        if base[i] not in extra:
+        if key(base[i]) not in given:
             out += base[i:i + size]
         i += size
     return out + list(extra)
@@ -162,7 +191,7 @@ def check_model(log: str, port: int = PORT) -> None:
 
 
 if __name__ == "__main__":
-    # usage: __main__.py [<exp_name> <ticks> [anchor | villages [flags] | flags]]   (or "fork" for the fork's paper_core demo)
+    # usage: __main__.py [<exp_name> <ticks> [anchor | villages [flags] | sectors [flags] | flags]]   (or "fork" for the fork's paper_core demo)
     try:
         from dotenv import load_dotenv
         load_dotenv(TL_DIR / ".env")
@@ -191,8 +220,10 @@ if __name__ == "__main__":
             ticks = args[1] if len(args) > 1 else "50"
             if args[2:] == ["anchor"]:
                 procs.append(start(run_anchor_sim, TERRALINGUA_LOG, name=name, ticks=ticks))
-            else:  # flags after the turns, or after "villages", change a setting for this run only
-                extra = tuple(replace_flags(VILLAGE_SIM_ARGS, tuple(args[3:]))) if args[2:3] == ["villages"] else tuple(args[2:])
+            else:  # flags after the turns, or after "villages" or "sectors", change a setting for this run only
+                scenarios = {"villages": VILLAGE_SIM_ARGS, "sectors": SECTOR_SIM_ARGS}
+                extra = (tuple(replace_flags(scenarios[args[2]], tuple(args[3:]))) if args[2:3] and args[2] in scenarios
+                         else tuple(args[2:]))
                 procs.append(start(run_hou_sim, TERRALINGUA_LOG, name=name, ticks=ticks, extra=extra))
         # Wait until the sim exits (or Ctrl+C); the proxy runs until stopped
         while procs[1].is_alive():
