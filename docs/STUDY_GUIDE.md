@@ -12,7 +12,7 @@ To test it we needed a world where agents build a history, part and meet again. 
 
 On the cards from our first 30 worlds the claim is not supported: the linked memory won 5 scenes and lost 9. We can show two reasons. Only three memories fit in the prompt, so an old memory has to beat three fresh ones. And those worlds almost never produced a reunion between two beings with a history.
 
-This week we staged reunions one partner at a time and got 18 and 32 of them in two worlds. There a memory of the partner came back at 35 of 50 returns, against 13 with no links. Those cards are not graded yet.
+This week we staged reunions one partner at a time and got 18 and 32 of them in two worlds. There a memory of the partner came back at 35 of 50 returns, against 13 with no links. The first grades on those cards are even: 7 linked, 8 recent, 3 about the same, from one grader on 18 of 54 scenes.
 
 ## Words we use
 
@@ -154,7 +154,13 @@ This week we staged reunions one partner at a time and got 18 and 32 of them in 
 
 **Why does the deal come back less often than the parting words?** The memory of the gift itself came back at 13 of 50 returns with `returning` and 5 with no links. For each being in view, `returning` spares one memory from the crowd penalty, the one with the strongest link, and the newest link is always a little stronger. So it usually brings back the last turn together. A rule that spares a memory of a deal first, tried once on a world it was not tuned on, gave 11 of 32 against 8. That gain is small, so we did not adopt it.
 
-**Is this result graded?** No. The counts are by replay, which shows what came to mind and not whether it helped. The cards from these returns, `pairs_v1`, are built and out for grading. Their grades are the open question.
+**Is this result graded?** Partly. The counts above are by replay, which shows what came to mind and not whether it helped. Andre has graded 18 of the 54 scenes in `pairs_v1`: linked 7, recent 8, about the same 3. Ben and Ryan have not graded this set yet, so it is a pattern to test and not a result.
+
+**Where did the linked memory win?** Every one of the 7 wins is at a return. Where the linked memory is the gift itself (the being gave or was given energy) it won 4 of 4. Where it is another turn with the partner it won 3 of 10. Away from a return it won 0 of 4. Two wins to know: Finn sees Esme again at turn 60 and gets back the turn Esme gave him 10 energy, in place of a turn from 2 turns ago. Esme sees Finn again at turn 96 and gets back her own gift of 10 to him from 69 turns before.
+
+**How does a linked memory get back in?** It was not forgotten. On the 61 pair cards from returns the linked memory was 25 turns old at the median, and 60 of 61 still scored above the 0.15 cutoff alone. Newer memories had taken the three slots. The link lifts the median score from 0.45 to 0.74, which wins a slot back.
+
+**Did the linked memory change what a being did?** We cannot say yet. There are cases that look like it: Ada gets back the turn she gave Ben 5 energy and gives him 5 again with almost the same words. On the 45 turns where a link put a memory in the prompt, the reply reused three words in a row found only in that memory on 13 turns, against 5 for the memory it pushed out. But memories of the same meeting that were not shown matched about as often (12 of 93 against 10 of 62), so a being says the same kind of thing to the same partner either way. Giving did not go up: 1 of 9 with the gift memory shown, 4 of 15 with no memory of the partner. The test that settles it is the same turn run with and without the memory. It is not run.
 
 **Was there a failed try?** Yes. `pairs_returning_2` stopped itself at turn 37 for 36 cents because nobody gave. The weak bar had been raised, so beings were announced as weak at home and the partner was never told.
 
@@ -178,7 +184,7 @@ This week we staged reunions one partner at a time and got 18 and 32 of them in 
 
 **Which cards did you grade?** Only from busy worlds, only after turn 30, and only when the linked memory is not already in the script on the card. That took 115 cards to 30. In 32 of 58 scenes the link had only brought back one of the last four turns, which tests a longer recent window and nothing about links.
 
-**Who graded?** The three of us. Each graded all 23 of their cards in the set from the earlier worlds (`anchor_v4`). The new set from the pairs worlds (`pairs_v1`) is not graded yet.
+**Who graded?** The three of us. Each graded all 23 of their cards in the set from the earlier worlds (`anchor_v4`). On the new set from the pairs worlds (`pairs_v1`) Andre has graded 18 of 54 scenes so far.
 
 **What was the result?** Of 25 scenes the recent memory won 9, the linked memory won 5, 3 were about the same, 7 had graders split and 1 was never shown to a grader. Andre picked linked 9 times and recent 9 times. Ryan picked linked 5 and recent 14. Ben picked linked 4, recent 7, and same or neither 12.
 
@@ -206,7 +212,7 @@ This week we staged reunions one partner at a time and got 18 and 32 of them in 
 
 **What is left before the final paper?**
 
-1. Grade the staged reunions: the `pairs_v1` cards, at http://127.0.0.1:5057/rescued?set=pairs_v1 after `make grade`.
+1. Finish grading the staged reunions (18 of 54 scenes done by one grader): the `pairs_v1` cards, at http://127.0.0.1:5057/rescued?set=pairs_v1 after `make grade`.
 2. Longer lives and longer worlds, so two beings can build a past (`--agent_lifespan 300` has not been run).
 3. A bigger model.
 4. Another simulation that starts agents with relationships.
