@@ -1,6 +1,6 @@
 # Study guide: questions and answers about our project
 
-Written 2026-12-05 for the final talk on December 10. Read it top to bottom once, then have someone ask you the questions out loud. The deck is at https://claude.ai/artifact/QhCtmJsYRFK5vzFQMjfM4Y. The run of show and the rubric map are in [TALK_PREP.md](TALK_PREP.md). Every number here can be printed again with the command in the table in that file.
+Written 2026-12-05 for the final talk on December 10. Read it top to bottom once, then have someone ask you the questions out loud. The deck is at https://claude.ai/artifact/QhCtmJsYRFK5vzFQMjfM4Y. The run of show and the rubric map are in [TALK_PREP.md](TALK_PREP.md). Every number here can be printed again with the command in the table in that file. The short answers for someone who has never seen the project are in [QA_CHEAT_SHEET.md](QA_CHEAT_SHEET.md).
 
 Each section has an owner who answers first in the room. Everyone should be able to answer the first two sections.
 
