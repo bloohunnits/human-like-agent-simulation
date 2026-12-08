@@ -34,6 +34,8 @@ Lead with these. They are the insight the rubric asks for.
 
 ## Slides
 
+This is the first plan, from December 3. The deck as it stands, slide by slide, is the run of show in [TALK_PREP.md](TALK_PREP.md).
+
 About 10 slides. "Have" means the figure or number exists today.
 
 | # | Slide | What it shows | Have? |

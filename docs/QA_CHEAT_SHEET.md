@@ -1,6 +1,6 @@
 # Cheat sheet: what an outsider would ask
 
-Written 2026-12-08 for the talk on December 10. Short answers to the questions someone who has never seen the project asks first: what it is made of, what goes in and out, how it fits together and what we found. The slide by slide questions are in [STUDY_GUIDE.md](STUDY_GUIDE.md). The numbers and their commands are in [TALK_PREP.md](TALK_PREP.md).
+Written 2026-12-08 for the talk on December 10. Short answers to the questions someone who has never seen the project asks first: what it is made of, what goes in and out, how it fits together and what we found. The slide by slide questions are in [STUDY_GUIDE.md](STUDY_GUIDE.md). The numbers and their commands are in [TALK_PREP.md](TALK_PREP.md). The deck has three backup slides taken from this page: the stack, a real prompt and reply, and the formulas written out.
 
 ## In three sentences
 
@@ -68,14 +68,50 @@ Every turn is written to the record. Two things read the record later, with no m
 - **Replay** runs another formula over the same turns and says which memories it would have picked.
 - **The card builder** turns moments into blind cards for people to grade. The grades go to `shared_grading/` and `make results` adds them up.
 
-## How the memory picks three
+## The formulas we used
 
-1. **Direct score.** How alike the memory is to the scene, times how much it has faded. Fade is from Hou, Tamoto and Miyashita (CHI 2024): it drops with time and each recall slows it.
-2. **Link score.** Each memory is tied to the beings, places and things that were there. Seeing one of them pulls on its memories. The pull is weaker for an old link and for a being tied to many memories.
-3. **The larger of the two wins.** The top three above 0.15 go into the prompt.
-4. **Our formula, `returning`.** The pull grows with how long the being was out of view, and one memory per being in view is spared the crowd penalty.
+Every formula ends the same way: the top three scores above 0.15 go into the prompt, within 600 tokens. A link only matters when it pushes another memory out of the three.
 
-A link only matters when it pushes another memory out of the three.
+**No links (`hou`), from the paper we build on.** Hou, Tamoto and Miyashita, CHI 2024.
+
+- `fade = exp(-t / (25 x g))`. `t` is the turns since the memory was last recalled. `g` grows by `tanh(t / 50)` at each recall, so a memory that keeps being recalled fades slower.
+- `direct = alike x fade`. `alike` is the cosine between the scene and the memory.
+
+**Ours (`returning`).**
+
+- `pull = 1 - exp(-turns away / 20)`. Someone here last turn pulls almost nothing. Someone back after 20 turns pulls at about two thirds.
+- `strength = exp(-link age / 100)`. A link that wins a slot is made stronger again.
+- `crowd = 1 / (1 + ln(n / 3))` when a being is in more than 3 memories, where `n` is how many. One memory per being in view skips it: the one with the strongest link.
+- `link = pull x strength x crowd`
+- `score = the larger of direct and link`
+
+**The last step for both.** `shown = (1 - exp(-score)) / (1 - exp(-1))`. This is the paper's recall formula. It keeps the order.
+
+**A worked case, from slide 5.** `alike` 0.46 times `fade` 0.26 is 0.12. `pull` 0.86 times `strength` 0.68 is 0.58. The larger is 0.58, which becomes 0.70. Without the link, 0.12 becomes 0.18.
+
+**ACT-R (`actr`), written as odds.** Honda et al., HAI 2025.
+
+- `history` is the sum of `age^-0.5` over each time the memory was written or recalled.
+- `match = exp(11 x (alike - average alike))`
+- `links = exp(sum of ln(memories x strength / n))`, one term per being in view.
+- `odds = history x match x links`. A memory is shown when its odds are over 1.
+- It multiplies where ours takes the larger, so it brings back more old memories and changes the prompt about ten times as often.
+
+**The other seven.** `gated`, `independent`, `learned`, `chained`, `noisy_or`, `all_routes` and `actr_solo` are earlier tries and baselines. `returning` is `chained` plus the pull and the spared memory. The graded cards were built from five: `hou`, `learned`, `chained`, `actr` and `returning`. All ten are in `code/hou_memory/variants.py`.
+
+## The grader we built, and how it works
+
+No model judges anything. People do, and they cannot tell which memory came from a link.
+
+1. **Record.** Every turn saves the three memories that went into the prompt, and the three that plain forgetting would have picked.
+2. **Find the swaps.** Replay five formulas over the record, with no model. Keep each moment where a link brought in a memory the being did not already have and pushed a recent one out.
+3. **Keep the fair ones.** Busy worlds only, after turn 30. Drop a card when the linked memory is already in the story on the card, since that only tests a longer recent window. One card per scene. That took 115 cards down to 30. The new set takes returns with a past first.
+4. **Grade blind.** A card shows the scene (two small maps and the last few turns written as a script), then memory A and memory B in shuffled order, with no ages and no scores. One question: which memory helps this being more right now? Four answers: A, B, about the same, neither. A reason is optional.
+5. **Add up.** Each grader's answers are saved on their own machine with the time. `make share-grades NAME=you` packs them into `shared_grading/`. `make results` gives the answer most graders gave for each scene, a sign test on the decided scenes and how often each pair of graders agrees.
+
+- **Where it runs.** `make grade`, then http://127.0.0.1:5057/rescued for the first set and `/rescued?set=pairs_v1` for the staged reunions. The same app has `/world`, which reads a whole world in plain words.
+- **Why pairs.** Our first cards showed one memory and asked if it belongs. Almost everything looked fine alone. A pair forces a choice between the link and what it cost.
+- **Why not a model as judge.** We tried. Two models agreed with each other at kappa 0.15 on 31 cards.
 
 ## Questions about the world
 
@@ -105,7 +141,7 @@ A link only matters when it pushes another memory out of the three.
 
 **Why did you stage the reunions? Is that cheating?** The claim is about a reunion between two beings with a history. Left alone, beings who deal with each other stay together, and the ones who come back are strangers. Staging makes the situation happen. It does not tell the beings what to do or pick which memory comes back. The settings were chosen by counts that never look at a formula or a grade, and the second world was not used to tune anything.
 
-**How do you judge "helps more"?** A blind card: one scene, two memories, one question. The grader cannot tell which memory came from a link. Three graders, each scene asked once.
+**How do you judge "helps more"?** A blind card: one scene, two memories, one question. The grader cannot tell which memory came from a link. Three graders, each scene asked once. The steps are under "The grader we built".
 
 **Do the graders agree?** Not well. No two gave the same answer on more than 9 of 23 scenes. That is a finding too: people do not agree on which memory helps.
 
