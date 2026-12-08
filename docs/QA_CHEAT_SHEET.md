@@ -1,6 +1,6 @@
 # Cheat sheet: what an outsider would ask
 
-Written 2026-12-08 for the talk on December 10. Short answers to the questions someone who has never seen the project asks first: what it is made of, what goes in and out, how it fits together and what we found. The slide by slide questions are in [STUDY_GUIDE.md](STUDY_GUIDE.md). The numbers and their commands are in [TALK_PREP.md](TALK_PREP.md).
+Written 2026-12-08 for the talk on December 10. Short answers to the questions someone who has never seen the project asks first: what it is made of, what goes in and out, how it fits together and what we found. The slide by slide questions are in [STUDY_GUIDE.md](STUDY_GUIDE.md). The numbers and their commands are in [TALK_PREP.md](TALK_PREP.md). The deck has two backup slides taken from this page: the stack, and a real prompt and reply.
 
 ## In three sentences
 
