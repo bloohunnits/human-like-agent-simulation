@@ -250,6 +250,9 @@ def turn(run_dir: Path, tag: str, tick: int) -> dict:
     if food:
         near = min(food)[0]
         saw.append(f"{len(food)} piece{'' if len(food) == 1 else 's'} of food in sight, the nearest {near} step{'' if near == 1 else 's'} away.")
+    for wall in obs.get("walls") or []:  # sectors worlds only
+        steps = wall.get("after", 0)
+        saw.append(f"Wall to the {wall.get('side')}, " + (f"{steps} step{'' if steps == 1 else 's'} away." if steps else "right beside them."))
     heard = _literal(obs.get("incoming_broadcasts") or obs.get("message"), {})
     heard = [f'{k}: "{str(v).strip()}"' for k, v in heard.items()] if isinstance(heard, dict) else [str(heard)]
     mind = []

@@ -49,7 +49,7 @@ The claim needs a world where an old memory of someone can matter. `make report`
 | `returning_1` | 18.4 | 6 | 0 | The same, `returning` formula |
 | `returning_2` | 10.4 | 12 | 2 | The same, `returning` formula |
 | `villages_1` | 0.1 | 88 | 4 | Two villages that part and meet on a calendar |
-| `sectors_1` | not run yet | not run yet | Walled Feast and Famine sectors, and a move every 30 turns |
+| `sectors_1` | 15.8 | 14 | 4 | Two walled sectors, and a move every 30 turns that splits beings with a past. 120 turns, not 300 ([docs/SECTORS.md](docs/SECTORS.md)) |
 
 - **Busy** is how many turns in 100 are a gift, a theft, a note or a child request and not a step. Under 5 the world is too quiet to grade.
 - **Returns** is how many times a being sees someone again after more than 20 turns apart.
@@ -81,12 +81,18 @@ Three ways in, one for each of us to own:
    MODEL_NAME=<model> make run NAME=bigmodel1 TICKS=30
    ```
 
+The sectors world is a fourth try at the same thing (`code/hou_memory/sectors.py`). Two walled sectors, and every 30 turns, without warning, a move sends beings with a past to the other sector. `sectors_1` had the most returns with a past of any busy world, but its beings died off from turn 60. What it did and why is in [docs/SECTORS.md](docs/SECTORS.md):
+
+   ```bash
+   make run-sectors NAME=sectors2 TICKS=120
+   ```
+
 How to work on any of them:
 
 - Every run ends with its numbers and a short account of what happened, written by a model for about a cent. `NO_STORY=1` skips the account.
 - Open http://127.0.0.1:5057/world (after `make grade`) to see why a world fell short. Each return line says whether the two have a past and what it was.
-- The settings and why each one is there are in `HOU_SIM_ARGS` and `VILLAGE_SIM_ARGS` in `code/__main__.py`. `FLAGS` changes any of them for one run.
-- What was tried and why it failed is in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "The villages world".
+- The settings and why each one is there are in `HOU_SIM_ARGS`, `VILLAGE_SIM_ARGS` and `SECTOR_SIM_ARGS` in `code/__main__.py`. `FLAGS` changes any of them for one run.
+- What was tried and why it failed is in [docs/INTEGRATION.md](docs/INTEGRATION.md) under "The villages world" and "The sectors world", and for sectors in [docs/SECTORS.md](docs/SECTORS.md).
 - When a world passes both bars, tell the team. Its cards go on the grading list with `scripts/rescued_cards.py`.
 
 To compare formulas on a world you already ran, with no model and no cost:

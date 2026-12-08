@@ -23,5 +23,13 @@ class SampleTests(unittest.TestCase):
         self.assertEqual([t["rec"]["tick"] for t in rc.sample_moments(turns, 5, "seed", pairs=False)], [21])
 
 
+class ViewTests(unittest.TestCase):
+    def test_a_view_keeps_walls_only_when_the_world_has_them(self):
+        obs = {"vision_radius": 6, "observation": {"(0, 1)": ["Ben"]}}
+        self.assertEqual(rc.view_of(obs), {"radius": 6, "cells": [[0, 1, ["Ben"]]]})  # unchanged, so fingerprints hold
+        walls = [{"side": "east", "after": 3}]
+        self.assertEqual(rc.view_of({**obs, "walls": walls})["walls"], walls)
+
+
 if __name__ == "__main__":
     unittest.main()

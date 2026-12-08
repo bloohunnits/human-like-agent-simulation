@@ -31,7 +31,7 @@ run: code/__main__.py
 run-villages: code/__main__.py
 	MEMORY_CONDITION=$(CONDITION) $(PYTHON) $< $(NAME) $(TICKS) villages $(FLAGS)
 
-# Same, with walled Feast and Famine sectors and a move every 30 turns (code/hou_memory/sectors.py)
+# Same, with two walled sectors and a move every 30 turns that splits beings with a past (code/hou_memory/sectors.py)
 # make run-sectors NAME=sectors_1 TICKS=200
 run-sectors: code/__main__.py
 	MEMORY_CONDITION=$(CONDITION) $(PYTHON) $< $(NAME) $(TICKS) sectors $(FLAGS)

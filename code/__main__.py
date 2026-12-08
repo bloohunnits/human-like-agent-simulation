@@ -54,19 +54,28 @@ VILLAGE_SIM_ARGS = [
     "--grid_size", "48", "--food_zones", "[[24,24]]", "--food_spawn_rate", "2",
 ]
 
-# Walled sectors of feast and famine (code/hou_memory/sectors.py), on top of
-# the settings above. Walls stop movement and sight and the edge does not wrap,
-# so beings stay apart until the world moves them. Every 30 turns it sends
-# beings that were in sight of each other to different sectors, so they meet
-# old acquaintances there. All food comes from the scenario: often in a Feast
-# sector, rarely in a Famine one, so the hungry have reason to beg, share or
-# steal. Lifespans of about 275 turns (the engine varies them by up to 20%)
-# outlast several moves, and 16 beings at most keeps births in check. The
-# grid is 32, not 48: in the scripted test, beings at 48 met again only 10-18
-# times in 300 turns, against 78-88 at 32 (things_to_review.md).
+# Two walled sectors (code/hou_memory/sectors.py), on top of the settings above.
+# Walls stop movement and sight and the edge does not wrap, so beings stay apart
+# until the world moves them. Every 30 turns, without warning, each sector sends
+# the same number of beings to the other, picked from the pairs who gave, stole
+# or had children together since the last move, so beings with a past meet
+# again later. The engine grows the food in one tight patch at the centre of
+# each sector, beside its landmark (sectors.py sets the patches from the grid
+# size, so --grid_size can change), so beings gather there and the hungry see
+# the fed. 1 piece a turn, worth 8 each: about 80% of what 10 beings burn, as
+# in the settings above. 100 energy of food at the start (about 12 pieces), not
+# 240, so hunger comes early: sectors_0_1 with 240 was under 20 energy on 14% of
+# turns, sectors_0_2 with 100 on 35%, close to returning_2's 40%. The memory
+# formula is returning, as in the busy base worlds; sectors_0_3 ran it with
+# busy 4.8 (docs/INTEGRATION.md). The hunger note is off in sectors.py. With food spread over the whole
+# sector instead, sectors_0 left beings alone on 44% of turns (docs/SECTORS.md). Lives of about 150 turns (the engine
+# varies them by up to 20%) bring births inside the run while each being still
+# lives through several moves, and 16 beings at most keeps births in check.
+# The grid is 32, not 48: in the scripted test, beings at 48 met again far less
+# often.
 SECTOR_SIM_ARGS = [
-    "--scenario", "sectors", "--init_agents", "10", "--max_agents", "16", "--agent_lifespan", "275", "--stagger-ages", "0.5",
-    "--grid_size", "32", "--init_food", "0", "--food_spawn_rate", "0", "--memory-condition", "learned",
+    "--scenario", "sectors", "--init_agents", "10", "--max_agents", "16", "--agent_lifespan", "150", "--stagger-ages", "0.5",
+    "--grid_size", "32", "--init_food", "100", "--food_spawn_rate", "1", "--memory-condition", "returning",
 ]
 
 # The settings of the graded anchor_v1 worlds, on the older engine in code/terralingua.

@@ -56,6 +56,16 @@ class WorldTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             world.turn(self.run, "being1", 5)
 
+    def test_a_sectors_world_says_where_the_walls_are(self):
+        logs = self.run / "agent_logs"
+        lines = (logs / "being0.jsonl").read_text(encoding="utf-8").splitlines()
+        rec = json.loads(lines[31])
+        rec["observation"]["walls"] = [{"side": "east", "after": 3}, {"side": "north", "after": 0}]
+        lines[31] = json.dumps(rec)
+        (logs / "being0.jsonl").write_text("\n".join(lines) + "\n", encoding="utf-8")
+        t = world.turn(self.run, "being0", 31)
+        self.assertEqual(t["saw"], ["Ben is 2 steps away.", "Wall to the east, 3 steps away.", "Wall to the north, right beside them."])
+
     def test_what_came_to_mind_is_read_from_the_memory_file_when_the_record_has_no_text(self):
         logs = self.run / "agent_logs"
         (logs / "being0_hou_memory.json").write_text(json.dumps({"memories": [

@@ -412,6 +412,12 @@ def visible_text(card: dict) -> str:
     return "\n".join(lines)
 
 
+def _past(wall: dict, row: int, col: int) -> bool:
+    """Whether a cell (rows grow downward) lies past a wall {"side", "after"} of a sectors world."""
+    after = wall.get("after", 0)
+    return {"north": row < -after, "south": row > after, "west": col < -after, "east": col > after}.get(wall.get("side"), False)
+
+
 def map_text(view: dict | None, who: str) -> list[str]:
     """The map people see, as a grid of letters for the judge. Top is up."""
     if not view:
@@ -435,8 +441,14 @@ def map_text(view: dict | None, who: str) -> list[str]:
                 mark = letters[item]
             if grid[row + r][col + r] in ".fn" or mark not in "fn":
                 grid[row + r][col + r] = mark
+    for wall in view.get("walls") or []:  # cells past a wall: the being cannot see them
+        for row in range(-r, r + 1):
+            for col in range(-r, r + 1):
+                if _past(wall, row, col):
+                    grid[row + r][col + r] = "#"
     grid[r][r] = "@"
     key = [f"@ = {who}"] + [f"{ch} = {name}" for name, ch in letters.items() if name != who] + ["f = food", "n = note"]
+    key += ["# = past a wall, out of sight"] if view.get("walls") else []
     return [" ".join(line) for line in grid] + ["Key: " + ", ".join(key) + "."]
 
 
