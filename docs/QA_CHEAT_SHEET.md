@@ -135,9 +135,11 @@ No model judges anything. People do, and they cannot tell which memory came from
 
 1. **On the first 30 worlds, people did not prefer the linked memory.** Of 25 scenes it won 5 and the recent memory won 9. Graders split on 7.
 2. **We can say why.** Only three memories fit, and they fill with the last few turns. A memory stops being shown after about 10 turns and is forgotten after 40 to 60. And 27 of 30 worlds had no return between two beings with a past.
-3. **Staged one partner at a time, the memory does its job.** In two worlds with 50 returns with a past, a memory of the partner was shown at 35 with our formula and 13 with no links. Those cards are not graded yet.
+3. **Staged one partner at a time, the memory does its job.** In two worlds with 50 returns with a past, a memory of the partner was shown at 35 with our formula and 13 with no links. The first grades there are even, 7 against 8 on 18 scenes from one grader. Every win is at a return, and the linked memory won 4 of 4 when it was the gift itself.
 
 **So does it work?** The mechanism works: it brings back a memory of the being who came back. Whether that memory helps more than the recent one is not shown.
+
+**Did a linked memory change what a being did?** We cannot say yet. Replies reuse words from the linked memory, but they reuse words from unshown memories of the same meeting about as often, and beings gave no more often when the gift memory was shown. The test is the same turn run with and without the memory. It is not run.
 
 **Why did you stage the reunions? Is that cheating?** The claim is about a reunion between two beings with a history. Left alone, beings who deal with each other stay together, and the ones who come back are strangers. Staging makes the situation happen. It does not tell the beings what to do or pick which memory comes back. The settings were chosen by counts that never look at a formula or a grade, and the second world was not used to tune anything.
 
