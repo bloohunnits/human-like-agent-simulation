@@ -2,7 +2,7 @@
 
 Short tries at a world where beings deal with each other, part for more than 20 turns and meet again. Each one is stopped as soon as a check fails. This page is written by `make trials` from the records in `trials/`. Do not edit it by hand. How to run one: `.claude/skills/reunion-trial/SKILL.md`.
 
-23 trials, $11.77 in all.
+24 trials, $16.51 in all.
 
 | Trial | Idea | Turns | Alive | Busy | Gifts | Thefts | Child requests | Pairs | Returns | With a past | Cost | How it ended |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
@@ -29,6 +29,7 @@ Short tries at a world where beings deal with each other, part for more than 20 
 | `pairs_returning_1` | A full world on the pairs settings with the returning formula live: five gatherings, each being alone with one partner from the other village | 180 of 180 | 5 | 12.7 | 58 | 30 | 4 | 19 | 20 | 18 | $1.60 | Ran to the end |
 | `pairs_returning_2` | The full pairs world again with hunger that weakens and does not kill: food worth 12 and not 8, and a being is called weak under 35 and not 25 | 37 of 180 | 8 | 0.3 | 0 | 0 | 0 | 0 | 2 | 0 | $0.36 | Stopped early |
 | `pairs_returning_3` | The full pairs world with food worth 12, and a weak being is announced when it comes back into sight, so the partner at each gathering is told | 180 of 180 | 8 | 8.3 | 94 | 2 | 0 | 16 | 32 | 32 | $1.86 | Ran to the end |
+| `pairs_terra_1` | The pairs_returning_3 world again with only the model changed, gpt-6.1-terra in place of gpt-5-mini, to see what a bigger model does at a reunion | 180 of 180 | 8 | 2.7 | 36 | 0 | 0 | 12 | 34 | 32 | $4.74 | Ran to the end |
 
 ## Each trial
 
@@ -215,4 +216,12 @@ Short tries at a world where beings deal with each other, part for more than 20 
 - **Checks:** `37:pairs:2`, `66:with_past:4`, `100:alive:6`, `140:alive:6`. Cost cap $2.40
 - **How it ended:** ran to the end
 - **What we saw:** Full world, 180 turns, $1.86, GPT-5 mini, returning live, food worth 12, weak 25 with weak_on_sight. All 8 beings alive at the end. 32 returns with a past, 8 at each of turns 60, 96, 132 and 168, every one a being seeing its own partner again. 94 gifts, 2 thefts, busy 8.3. Gifts went both ways across the seasons: the fed village gave at each gathering. Replay, free: at the 32 returns a memory from the last time with the partner was shown on the return turn for 6 with no links, 6 with chained, 22 with returning and 24 with ACT-R. Within three turns: 8, 7, 24 and 30. The memory of the deal turn itself: 1, 1, 8 and 11. This world was not used to tune anything. A rule chosen beforehand on the two earlier pairs worlds (spare the memory of a deal, called deed) was run here once: deal memory 11 against 8 for stock returning, any partner memory 20 against 22, same number of link picks. A small gain, not the tripling seen on the worlds it was tuned on.
+
+### `pairs_terra_1`
+
+- **Idea:** The pairs_returning_3 world again with only the model changed, gpt-6.1-terra in place of gpt-5-mini, to see what a bigger model does at a reunion
+- **Settings:** villages, `--scenario_options {"first":"apart","together":12,"apart":24,"harvest":[1,0],"meeting_food":false,"weak":25,"weak_on_sight":true,"pairs":true} --memory-condition returning --food-value 12`
+- **Checks:** `37:pairs:2`, `66:with_past:4`, `100:alive:6`, `140:alive:6`. Cost cap $7.00
+- **How it ended:** ran to the end
+- **What we saw:** Full world, 180 turns, $4.74, 10 minutes, gpt-6.1-terra on low effort, returning live. Same settings as pairs_returning_3 with only the model changed. gpt-5-mini was shut down by OpenAI, so this is a newer generation and not only a larger model. All 8 beings alive at the end and never under 20 energy. 32 returns with a past, 8 at each of turns 60, 96, 132 and 168. 36 gifts worth 630 energy, median 20 (the mini world: 94 gifts worth 433, median 3). No thefts, 3 notes, busy 2.7 against 8.3. Replay, free, reproduced the recording on 1440 of 1440 being-turns: at the 32 returns a memory from the last time with the partner was shown on the return turn for 3 with no links, 29 with returning and 29 with ACT-R (mini world: 6, 22, 24). The memory of the deal turn itself: 1, 2 and 20 (mini world: 1, 8, 11). Not graded. Nothing was tuned on it.
 

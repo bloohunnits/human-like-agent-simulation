@@ -31,7 +31,9 @@ LOGS = judging.ROOT / "code/terralingua/logs_dev/logs"
 AWAY = 20      # turns apart before seeing someone again counts as a return
 SPAN = 20      # turns per row of the table
 HUNGRY = 20    # the energy under which the world tells a being it is weak from hunger
-PRICE = {"gpt-5-mini": (0.25, 2.00)}  # dollars per million tokens in and out
+# Dollars per million tokens in and out. A model that is not listed has no cost, so a cost cap cannot stop it.
+# gpt-5-mini was shut down by OpenAI in December 2026. Its price stays so older worlds still show their cost.
+PRICE = {"gpt-5-mini": (0.25, 2.00), "gpt-6-luna": (0.10, 0.50), "gpt-6.1-terra": (1.00, 5.00), "gpt-6.2-sol": (2.00, 10.00)}
 GAPS = ((40, "21 to 40"), (80, "41 to 80"), (10 ** 9, "over 80"))  # turns apart, for the count of returns
 KINDS = {"give": "gift", "take": "take", "spawn": "child", "reproduce": "child"}
 _cache = {}
