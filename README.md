@@ -128,6 +128,7 @@ Then open http://127.0.0.1:5057/rescued and type your first name (Andre, Ben or 
 - The page shows how many cards are left and saves each answer as you go. Stop any time and start the server again later: it opens on your next card.
 - `make grade` starts the same server once `make setup` has run. The same server has the page that reads a world, at `/world`.
 - `make results` prints what the grades say so far: each grader, each formula, how often graders agree, and the scenes where they split with each reason. It first loads everyone's grades from `shared_grading/`, so run `git pull` before it.
+- `make figures` rebuilds every figure and table in the Results section of the final report into `output/figures/`, with no model and no cost. The top of `scripts/figures.py` says which figure is which and which worlds to download first.
 - Your answers are saved on your own machine in `output/analysis/rescued/anchor_v4/` as `pairs_<name>.csv` and `ratings_<name>.csv`. When you finish, or any time you want the team to have them, run `make share-grades NAME=yourname`, then commit and push `shared_grading/`. The file is named `<name>_<set>_<DDMM>.tar.gz` with the day of your last grade, and a newer one replaces your older one.
 - To pick up new cards later, run `git pull` and start the server again. Finished cards stay finished.
 - Do not open the page with `?admin` until you are done. That view shows which memory is which.

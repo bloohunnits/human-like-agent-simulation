@@ -11,6 +11,10 @@ Each figure is written to output/figures/ and the counts behind it are printed.
   models      models.tex      what beings did in a world, by model and settings
   example     example.tex     one staged reunion: the scene, both memories, what the being did and its note to itself
 
+In the report these are Figure 6 (grades), Figure 7 (recall), Figure 8 (situations), Table 1 (models) and
+Figure 9 (example), as numbered on 2026-12-14. Their labels in the LaTeX source are fig:grades, fig:recall,
+fig:situation, tab:models and fig:example. example.tex needs \\usepackage{array}.
+
 The grades come from shared_grading/ (make share-grades NAME=you). recall replays recorded worlds, which
 are not in git: make worlds RUNS="pairs_returning_1 pairs_returning_3" gets them. Only grades needs no world.
 """
@@ -250,7 +254,7 @@ def fig_example() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "example.tex").write_text(
         f"% Made by scripts/figures.py from {STAGED_SET}: {run}, {who}, turn {turn}. Do not edit by hand.\n"
-        "\\begin{tabular}{@{}p{0.24\\linewidth}p{0.72\\linewidth}@{}}\n\\hline\n"
+        "\\begin{tabular}{@{}>{\\raggedright\\arraybackslash}p{0.24\\linewidth}p{0.72\\linewidth}@{}}\n\\hline\n"
         + "".join(f"\\textbf{{{tex(a)}}} & {tex(b)} \\\\\n\\hline\n" for a, b in rows) + "\\end{tabular}\n", encoding="utf-8")
     for a, b in rows:
         print(f"example     {a}: {b}")
