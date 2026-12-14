@@ -18,7 +18,7 @@ setup:
 # Every test on both engines. No key, no model, no cost.
 check:
 	for d in $(ENGINES); do (cd code/hou_memory && ../../$$d/.venv/bin/python -m unittest discover -p 'test_*.py') || exit 1; done
-	cd scripts && ../code/terralingua/.venv/bin/python -m unittest test_rescued_cards test_trial test_grades
+	cd scripts && ../code/terralingua/.venv/bin/python -m unittest test_rescued_cards test_trial test_grades test_figures
 
 # Proxy plus our memory runner on the newer engine: make run NAME=world7 TICKS=300
 # CONDITION=actr runs a formula from code/hou_memory/variants.py in place of chained
@@ -60,6 +60,13 @@ SET = anchor_v4
 results:
 	code/terralingua/.venv/bin/python scripts/grades.py
 	cd code/hou_memory && ../terralingua/.venv/bin/python judging.py $(SET)
+
+# The figures in the final report, rebuilt from the grades and the recorded worlds into output/figures/. No model, about 8 minutes.
+# Only some: make figures FIGURES="grades example"   (see the top of scripts/figures.py)
+.PHONY: figures
+figures:
+	code/terralingua/.venv/bin/python scripts/grades.py
+	code/terralingua/.venv/bin/python scripts/figures.py $(FIGURES)
 
 # Put your grades where the team can get them: make share-grades NAME=andre   then commit and push shared_grading/
 # Makes shared_grading/<name>_<set>_<DDMM>.tar.gz, with the day of your last grade. A few kilobytes, grades only.
